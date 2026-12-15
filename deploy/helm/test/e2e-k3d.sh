@@ -25,7 +25,7 @@ fi
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 CLUSTER=${CLUSTER:-artex-e2e}
 NS=artex-e2e
-REL=artex # the chart's objects are named artex-*
+REL=telisik # the chart's objects are named telisik-*
 SA=system:serviceaccount:$NS:$REL-runner
 KUBECONFIG=$(mktemp)
 export KUBECONFIG
@@ -104,7 +104,7 @@ case $(helm version --short) in
 v3.*) args+=(--atomic) ;;
 *) args+=(--rollback-on-failure) ;;
 esac
-helm upgrade --install "$REL" "$ROOT/deploy/helm/artex" -n "$NS" "${args[@]}" --wait --timeout 10m
+helm upgrade --install "$REL" "$ROOT/deploy/helm/telisik" -n "$NS" "${args[@]}" --wait --timeout 10m
 if [ "$created" = 0 ]; then # the images keep their tag: restart on the new ones
 	kubectl -n "$NS" delete pods,services,networkpolicies -l artex.managed_by=artex-runner
 	kubectl -n "$NS" rollout restart "deployment/$REL-panel" "deployment/$REL-runner"
