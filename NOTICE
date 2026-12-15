@@ -1,0 +1,52 @@
+Telisik
+Copyright 2026 PT Visionet Data Internasional (modifications)
+
+Telisik is based on ARTEX by Autumn-27 and BaaRai, licensed under AGPL-3.0.
+Modified by PT Visionet Data Internasional since December 2026.
+
+  Original project: https://github.com/Autumn-27/ARTEX
+  Base used: https://github.com/BaaRai/ARTEX, main after v0.7.2
+             (commit 62841c20)
+  License: GNU Affero General Public License v3.0, see the LICENSE file
+
+The LICENSE file and every copyright notice of the original authors are
+kept unchanged. As required by section 5(a) of the AGPL-3.0, this file
+states that the work was modified and when. The complete record of each
+change is the git history of this repository; upstream commits up to
+62841c20 are kept unchanged.
+
+Third-party components are listed in THIRD_PARTY_LICENSES.md.
+
+Modifications by PT Visionet Data Internasional
+-----------------------------------------------
+December 2026
+  - Renamed the product from ARTEX to Telisik in user-visible text: web
+    console (title, texts, all six translations, package name), Go
+    messages shown to users, chat bots, MCP clients and the model, the
+    assessment User-Agent (now Telisik-Assessment/1.0), scripts,
+    Dockerfiles, compose files, the browser extension, and documentation.
+  - Changed the Go module path from github.com/Autumn-27/artex to
+    github.com/alifsuryadi/telisik.
+  - Replaced the Norma dependency (github.com/Autumn-27/norma, replaced by
+    github.com/BaaRai/Norma v0.4.14) with Nalar
+    (github.com/alifsuryadi/nalar v0.5.0), a rebranded Norma v0.4.14.
+  - Renamed the Helm chart from artex to telisik (deploy/helm/telisik).
+  - Moved the upstream release and bot workflows to
+    .github/workflows-disabled.
+  - Changed the vulnerability reporting channel in SECURITY.md and the
+    Terms of Use dialog wording to name Telisik.
+  - Added this NOTICE, THIRD_PARTY_LICENSES.md, third_party/nalar/ and the
+    Credits section in README.md.
+
+Kept unchanged on purpose, for compatibility with existing installations:
+  - The built-in login username ARTEX (seeded by db/migrations/0029 and
+    used as the JWT subject).
+  - All ARTEX_* environment variables, NORMA_* variables and the
+    os.TempDir()/norma directory used by Nalar.
+  - Database name and user defaults (artex), SQL migrations and the stored
+    __artex_enc envelope key.
+  - Cookie and browser storage keys (artex_token, artex.*), X-ARTEX-*
+    headers, iptables chains, Kubernetes/Docker labels and annotations,
+    container image, compose service and binary names (cmd/artex-*), and
+    paths such as /opt/artex.
+  - Go code comments, CHANGELOG.md history and the logo artwork.
