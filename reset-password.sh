@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# ARTEX admin password reset script
+# Telisik admin password reset script
 #
 # The login username is fixed as ARTEX; the password is stored as a bcrypt hash on
 # the ARTEX row of the users table (in the auth.password_hash setting on a database
@@ -8,7 +8,7 @@
 # transaction increments auth.password_version and revokes the account's sessions.
 # This script uses pgcrypto to generate the bcrypt hash
 # in-database, compatible with the backend (x/crypto/bcrypt). The running process
-# reads that version only at startup, so ARTEX must be restarted after a reset.
+# reads that version only at startup, so Telisik must be restarted after a reset.
 #
 # Two deployments:
 #   local (default) — host connects to the database directly with psql. Connection
@@ -223,7 +223,7 @@ if [[ "$MODE" == "local" ]]; then
 
   info "target database: $target"
   if [[ "$ASSUME_YES" -ne 1 ]]; then
-    read -r -p "Reset the ARTEX password in this database? [y/N] " ans
+    read -r -p "Reset the password of user ARTEX in this database? [y/N] " ans
     [[ "$ans" == "y" || "$ans" == "Y" ]] || die "cancelled"
   fi
 
@@ -276,7 +276,7 @@ else
 
   info "target: psql -U $DUSER -d $DNAME inside container $CONTAINER (exec=$EXEC_KIND)"
   if [[ "$ASSUME_YES" -ne 1 ]]; then
-    read -r -p "Reset the ARTEX password in this container database? [y/N] " ans
+    read -r -p "Reset the password of user ARTEX in this container database? [y/N] " ans
     [[ "$ans" == "y" || "$ans" == "Y" ]] || die "cancelled"
   fi
 
@@ -296,4 +296,4 @@ else
 fi
 
 unset ARTEX_RESET_NEWPASS
-echo "✓ ARTEX admin password has been reset. Restart ARTEX, then log in with username ARTEX and the new password. Sessions from before the restart stop working."
+echo "✓ Telisik admin password has been reset. Restart Telisik, then log in with username ARTEX and the new password. Sessions from before the restart stop working."
