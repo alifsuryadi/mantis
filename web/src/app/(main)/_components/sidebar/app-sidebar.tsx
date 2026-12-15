@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { useShallow } from "zustand/react/shallow";
 
+import { Wordmark } from "@/components/brand/wordmark";
 import {
   Sidebar,
   SidebarContent,
@@ -41,13 +42,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
-              <Link prefetch={false} href="/function/tasks">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <picture className="contents">
-                  <source srcSet="/logo.webp" type="image/webp" />
-                  <img src="/logo.png" alt="Telisik" width={40} height={40} className="shrink-0" />
-                </picture>
-                <span className="font-semibold text-base">{APP_CONFIG.name}</span>
+              <Link prefetch={false} href="/function/tasks" aria-label={APP_CONFIG.name}>
+                <Wordmark className="text-sidebar-foreground" />
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

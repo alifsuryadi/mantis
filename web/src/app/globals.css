@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Telisik type: DM Sans for reading, Source Serif 4 for titles. Bundled, so offline installs keep them. */
+@import "@fontsource-variable/dm-sans/wght.css";
+@import "@fontsource-variable/dm-sans/wght-italic.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
 
 /* Theme preset styles: these override CSS variables based on the selected data-theme-preset */
 @import "../styles/presets/brutalist.css";
@@ -49,83 +54,94 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
+  --font-display: "Source Serif 4 Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
-/* Default theme styles (used when no data-theme-preset is set or when 'default' is selected).
-These serve as the fallback; there is no separate default.css file. */
+/* Telisik default theme, used when no data-theme-preset is set or 'default' is selected.
+There is no separate default.css file; generate:presets reads the primary colors from here.
+
+Light is a cool paper and night a blue-black, both neutral so findings and severities keep
+their own colors. Primary actions are ink pills (inverted per mode). Green is the signal:
+the brand mark, the active page, focus rings. It never means "passed" on its own. */
 :root {
-  --radius: 0.625rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.75rem;
+  --background: #f4f6f8;
+  --foreground: #0c1117;
+  --card: #ffffff;
+  --card-foreground: #0c1117;
+  --popover: #ffffff;
+  --popover-foreground: #0c1117;
+  --primary: #0c1117;
+  --primary-foreground: #f7f9fa;
+  --secondary: #e8ecf0;
+  --secondary-foreground: #0c1117;
+  --muted: #eaeef2;
+  --muted-foreground: #5b6573;
+  --accent: #e4e9ee;
+  --accent-foreground: #0c1117;
+  --destructive: #c8322b;
+  --border: #dde2e8;
+  --input: #d3d9e0;
+  --ring: #3d7a00;
+  --signal: #3d7a00;
+  --signal-foreground: #ffffff;
+  --chart-1: #3d7a00;
+  --chart-2: #0e7c8c;
+  --chart-3: #b7791f;
+  --chart-4: #6e5bd8;
+  --chart-5: #6b7685;
+  --sidebar: #fbfcfd;
+  --sidebar-foreground: #0c1117;
+  --sidebar-primary: #3d7a00;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaeef2;
+  --sidebar-accent-foreground: #0c1117;
+  --sidebar-border: #e1e6eb;
+  --sidebar-ring: #3d7a00;
 
   /* fonts */
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #07090b;
+  --foreground: #eef1f4;
+  --card: #0e1114;
+  --card-foreground: #eef1f4;
+  --popover: #11151a;
+  --popover-foreground: #eef1f4;
+  --primary: #eef1f4;
+  --primary-foreground: #07090b;
+  --secondary: #171c22;
+  --secondary-foreground: #eef1f4;
+  --muted: #151a1f;
+  --muted-foreground: #98a1ae;
+  --accent: #1a2027;
+  --accent-foreground: #eef1f4;
+  --destructive: #f0625a;
+  --border: #222931;
+  --input: #2a323b;
+  --ring: #8fd12a;
+  --signal: #8fd12a;
+  --signal-foreground: #07090b;
+  --chart-1: #8fd12a;
+  --chart-2: #3bc0d4;
+  --chart-3: #e5b04a;
+  --chart-4: #9c8cf5;
+  --chart-5: #8a95a3;
+  --sidebar: #0a0d10;
+  --sidebar-foreground: #eef1f4;
+  --sidebar-primary: #8fd12a;
+  --sidebar-primary-foreground: #07090b;
+  --sidebar-accent: #161b21;
+  --sidebar-accent-foreground: #eef1f4;
+  --sidebar-border: #1c2229;
+  --sidebar-ring: #8fd12a;
 }
 
 @layer base {
@@ -140,6 +156,25 @@ These serve as the fallback; there is no separate default.css file. */
   html {
     @apply font-sans;
   }
+  ::selection {
+    background: color-mix(in oklab, var(--signal) 30%, transparent);
+  }
+}
+
+/* The page you are on: a signal bar on the active sidebar entry, so the green has one clear job. */
+[data-sidebar="menu-button"][data-active="true"],
+[data-sidebar="menu-sub-button"][data-active="true"] {
+  position: relative;
+}
+[data-sidebar="menu-button"][data-active="true"]::before,
+[data-sidebar="menu-sub-button"][data-active="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 25%;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--sidebar-primary);
 }
 
 @layer utilities {
@@ -197,7 +232,7 @@ These serve as the fallback; there is no separate default.css file. */
     --font-sans: var(--font-raleway);
   }
   html[data-font="dmSans"] body {
-    --font-sans: var(--font-dm-sans);
+    --font-sans: "DM Sans Variable", var(--font-geist);
   }
   html[data-font="publicSans"] body {
     --font-sans: var(--font-public-sans);
@@ -233,6 +268,22 @@ These serve as the fallback; there is no separate default.css file. */
 
 html {
   overscroll-behavior: none;
+}
+
+/* Sign-in scope map: the nodes settle in once on load. Skipped when reduced motion is requested. */
+@media (prefers-reduced-motion: no-preference) {
+  .auth-node {
+    animation: auth-node-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@keyframes auth-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
 }
 
 .disable-transitions * {
