@@ -2949,5 +2949,7 @@
   "Plan, run and review every engagement from one console.": "在一个控制台中规划、执行并复查每一次测试任务。",
   "Sign in to {name}": "登录 {name}",
   "Jump to a page": "跳转到页面",
-  "Pending approvals: {count}": "待审批：{count}"
+  "Pending approvals: {count}": "待审批：{count}",
+  "Plan, run and track each engagement": "规划、执行并跟踪每次测试",
+  "Total tasks": "任务总数"
 }

@@ -2949,5 +2949,7 @@
   "Plan, run and review every engagement from one console.": "Planeje, execute e revise cada trabalho em um único console.",
   "Sign in to {name}": "Entrar no {name}",
   "Jump to a page": "Ir para uma página",
-  "Pending approvals: {count}": "Aprovações pendentes: {count}"
+  "Pending approvals: {count}": "Aprovações pendentes: {count}",
+  "Plan, run and track each engagement": "Planeje, execute e acompanhe cada engajamento",
+  "Total tasks": "Total de tarefas"
 }

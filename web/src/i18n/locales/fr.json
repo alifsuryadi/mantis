@@ -2949,5 +2949,7 @@
   "Plan, run and review every engagement from one console.": "Planifiez, exécutez et examinez chaque mission depuis une seule console.",
   "Sign in to {name}": "Se connecter à {name}",
   "Jump to a page": "Aller à une page",
-  "Pending approvals: {count}": "Approbations en attente : {count}"
+  "Pending approvals: {count}": "Approbations en attente : {count}",
+  "Plan, run and track each engagement": "Planifiez, exécutez et suivez chaque mission",
+  "Total tasks": "Total des tâches"
 }

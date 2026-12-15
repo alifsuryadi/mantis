@@ -2949,5 +2949,7 @@
   "Plan, run and review every engagement from one console.": "Her çalışmayı tek bir konsoldan planlayın, yürütün ve inceleyin.",
   "Sign in to {name}": "{name} uygulamasına giriş yapın",
   "Jump to a page": "Sayfaya git",
-  "Pending approvals: {count}": "Bekleyen onaylar: {count}"
+  "Pending approvals: {count}": "Bekleyen onaylar: {count}",
+  "Plan, run and track each engagement": "Her çalışmayı planlayın, yürütün ve izleyin",
+  "Total tasks": "Toplam görev"
 }

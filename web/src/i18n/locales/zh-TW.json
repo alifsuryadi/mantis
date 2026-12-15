@@ -2949,5 +2949,7 @@
   "Plan, run and review every engagement from one console.": "在一個主控台中規劃、執行並複查每一次測試任務。",
   "Sign in to {name}": "登入 {name}",
   "Jump to a page": "跳轉到頁面",
-  "Pending approvals: {count}": "待審批：{count}"
+  "Pending approvals: {count}": "待審批：{count}",
+  "Plan, run and track each engagement": "規劃、執行並追蹤每次測試",
+  "Total tasks": "任務總數"
 }
