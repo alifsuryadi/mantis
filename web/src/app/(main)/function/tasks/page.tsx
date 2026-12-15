@@ -320,6 +320,10 @@ export default function TasksPage() {
     };
   }, [tasks.length, activeTab, archiveRefresh]);
   const { items: categories, loaded: categoriesLoaded } = state.categories;
+  const categoryNames = React.useMemo(
+    () => new Map(categories.map((category) => [category.id, category.name])),
+    [categories],
+  );
   const { query, status: statusFilter, category: categoryFilter, hydrated: filtersHydrated } = state.filters;
   const { page, size: pageSize } = state.pagination;
   const batchControlling = bulkControlling(state.bulk);
@@ -837,16 +841,16 @@ export default function TasksPage() {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="current">
-          <Card>
-            <CardContent className="flex flex-col gap-4 px-0 pt-6">
-              <div className="flex flex-wrap items-center gap-2 px-4 lg:px-6">
-                <div className="relative w-full sm:max-w-xs">
-                  <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Card className="gap-0 overflow-hidden py-0">
+            <CardContent className="flex flex-col px-0">
+              <div className="flex flex-wrap items-center gap-2.5 border-b px-4 py-3.5 *:data-[slot=select-trigger]:h-10! *:data-[slot=select-trigger]:rounded-[11px]">
+                <div className="relative w-full sm:max-w-[300px]">
+                  <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     placeholder={t("Search description / goal / ID")}
                     value={query}
                     onChange={(e) => dispatch({ type: "filtersChanged", patch: { query: e.target.value } })}
-                    className="pl-8"
+                    className="h-10 rounded-[11px] pl-9"
                   />
                   {query && (
                     <button
@@ -969,15 +973,15 @@ export default function TasksPage() {
               </div>
 
               {tasks.length === 0 ? (
-                <div className="mx-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm lg:mx-6">
+                <div className="m-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm">
                   {t('No tasks yet. Click "New task" at the top right to start.')}
                 </div>
               ) : filtered.length === 0 ? (
-                <div className="mx-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm lg:mx-6">
+                <div className="m-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm">
                   {t("No matching tasks.")}
                 </div>
               ) : (
-                <Table className="**:data-[slot='table-cell']:px-4 **:data-[slot='table-head']:px-4">
+                <Table className={TASK_TABLE_CLASS}>
                   <TableHeader className="[&_tr]:border-t">
                     <TableRow>
                       <TableHead className="w-10">
@@ -1005,11 +1009,11 @@ export default function TasksPage() {
                         direction={sortDirection}
                         onSort={sortTasksBy}
                       />
-                      <TableHead className="text-center">{t("Goal progress")}</TableHead>
-                      <TableHead className="text-center" title={t("Critical / High / Medium / Low")}>
-                        {t("Findings")} <span className="font-normal text-muted-foreground">{t("C/H/M/L")}</span>
+                      <TableHead>{t("Goal progress")}</TableHead>
+                      <TableHead title={t("Critical / High / Medium / Low")}>
+                        {t("Findings")} {t("C/H/M/L")}
                       </TableHead>
-                      <TableHead className="text-center">{t("Running workers")}</TableHead>
+                      <TableHead>{t("Running workers")}</TableHead>
                       <SortableTaskHead
                         field="created"
                         label={t("Created at")}
@@ -1047,6 +1051,7 @@ export default function TasksPage() {
                         onArchive={queueTaskArchive}
                         selected={selectedIds.has(task.id)}
                         onSelectedChange={toggleSelected}
+                        categoryName={task.category_id == null ? undefined : categoryNames.get(task.category_id)}
                       />
                     ))}
                   </TableBody>
@@ -1295,6 +1300,7 @@ const TaskRow = React.memo(function TaskRow({
   onArchive,
   selected,
   onSelectedChange,
+  categoryName,
 }: {
   task: Task;
   nowSec: number;
@@ -1305,9 +1311,10 @@ const TaskRow = React.memo(function TaskRow({
   onArchive: (task: Task) => Promise<void>;
   selected: boolean;
   onSelectedChange: (id: string, checked: boolean) => void;
+  categoryName?: string;
 }) {
   return (
-    <TableRow className="group border-border/60" data-state={selected ? "selected" : undefined}>
+    <TableRow className="group" data-state={selected ? "selected" : undefined}>
       <TableCell>
         <Checkbox
           checked={selected}
@@ -1316,59 +1323,47 @@ const TaskRow = React.memo(function TaskRow({
         />
       </TableCell>
       <TableCell>
-        <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{task.id}</code>
+        <span className="font-mono text-[13px] text-muted-foreground">{task.id}</span>
       </TableCell>
-      <TableCell className="font-medium">
-        <div className="flex max-w-xs items-center gap-2">
+      <TableCell>
+        <div className="flex max-w-xs items-center gap-2 font-bold">
           <TaskNameEditor task={task} onRename={onRename} />
           {task.active && <StarIcon className="size-4 shrink-0 fill-amber-400 text-amber-400" />}
           {taskIsPinned(task) && <PinIcon className="size-4 shrink-0 text-primary" aria-label={t("Pinned")} />}
         </div>
+        {categoryName ? <div className="mt-0.5 text-[13px] text-muted-foreground">{categoryName}</div> : null}
       </TableCell>
-      <TableCell className="max-w-40 text-muted-foreground">
+      <TableCell className="whitespace-normal">
         <Link
           href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`}
-          className="block truncate rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="line-clamp-2 min-w-[200px] max-w-[260px] rounded-sm text-[13px] text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           title={task.description}
         >
           {task.description}
         </Link>
       </TableCell>
-      <TableCell className="max-w-40 truncate text-muted-foreground" title={task.goal}>
-        {task.goal}
+      <TableCell className="whitespace-normal">
+        <span className="line-clamp-2 min-w-[200px] max-w-[260px] text-[13px] text-muted-foreground" title={task.goal}>
+          {task.goal}
+        </span>
       </TableCell>
       <TableCell>
-        <StatusBadge domain="task" value={task.status} dot />
+        <StatusBadge
+          domain="task"
+          value={task.status}
+          dot
+          className="rounded-full border-0 px-2.5 py-[3px] font-semibold text-[12.5px]"
+        />
       </TableCell>
-      <TableCell className="text-center text-muted-foreground text-xs tabular-nums">
-        {typeof task.goals_total === "number" && task.goals_total > 0 ? (
-          `${task.goals_met}/${task.goals_total}`
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        )}
+      <TableCell>
+        <GoalProgress met={task.goals_met} total={task.goals_total} />
       </TableCell>
-      <TableCell className="text-center text-xs tabular-nums">
-        {(() => {
-          const f = task.findings;
-          const total = f ? f.critical + f.high + f.medium + f.low : 0;
-          if (!f || total === 0) return <span className="text-muted-foreground">0</span>;
-          const seg = (n: number, cls: string) => <span className={n > 0 ? cls : "text-muted-foreground"}>{n}</span>;
-          return (
-            <span className="whitespace-nowrap font-medium" title={t("Critical / High / Medium / Low")}>
-              {seg(f.critical, "text-rose-600 dark:text-rose-400")}
-              <span className="text-muted-foreground">/</span>
-              {seg(f.high, "text-red-600 dark:text-red-400")}
-              <span className="text-muted-foreground">/</span>
-              {seg(f.medium, "text-amber-600 dark:text-amber-400")}
-              <span className="text-muted-foreground">/</span>
-              {seg(f.low, "text-slate-600 dark:text-slate-400")}
-            </span>
-          );
-        })()}
+      <TableCell>
+        <FindingCounts findings={task.findings} />
       </TableCell>
-      <TableCell className="text-center text-xs tabular-nums">
+      <TableCell className="tabular-nums">
         {task.in_flight && task.in_flight > 0 ? (
-          <span className="font-medium text-foreground">{task.in_flight}</span>
+          <span className="font-semibold">{task.in_flight}</span>
         ) : (
           <span className="text-muted-foreground">0</span>
         )}
@@ -1433,6 +1428,60 @@ const TaskRow = React.memo(function TaskRow({
     </TableRow>
   );
 });
+
+// The task table in the console design: soft header band, roomier cells, hover tint on rows.
+const TASK_TABLE_CLASS = cn(
+  "text-sm",
+  "**:data-[slot='table-head']:h-auto **:data-[slot='table-head']:bg-muted **:data-[slot='table-head']:px-[18px] **:data-[slot='table-head']:py-2.5 **:data-[slot='table-head']:font-semibold **:data-[slot='table-head']:text-[12.5px] **:data-[slot='table-head']:text-muted-foreground",
+  "**:data-[slot='table-cell']:px-[18px] **:data-[slot='table-cell']:py-[13px]",
+  "[&_tbody_tr]:border-border [&_tbody_tr:hover]:bg-muted/60",
+);
+
+// "met/total" with a 90px track: green once every goal is met, navy while some are open.
+function GoalProgress({ met, total }: { met?: number; total?: number }) {
+  if (typeof total !== "number" || total <= 0) return <span className="text-muted-foreground">—</span>;
+  const done = Math.min(met ?? 0, total);
+  return (
+    <div className="flex items-center gap-2.5">
+      <div className="h-1.5 w-[90px] overflow-hidden rounded-full bg-muted">
+        <div
+          className={cn(
+            "h-full rounded-full",
+            done === total ? "bg-emerald-600 dark:bg-emerald-500" : "bg-sidebar dark:bg-slate-400",
+          )}
+          style={{ width: `${(done / total) * 100}%` }}
+        />
+      </div>
+      <span className="text-[13px] text-muted-foreground tabular-nums">
+        {done}/{total}
+      </span>
+    </div>
+  );
+}
+
+// Critical / high / medium / low as bold coloured figures; zeros fade.
+function FindingCounts({ findings }: { findings?: Task["findings"] }) {
+  const values: [number, string][] = [
+    [findings?.critical ?? 0, "text-red-600 dark:text-red-400"],
+    [findings?.high ?? 0, "text-orange-600 dark:text-orange-400"],
+    [findings?.medium ?? 0, "text-amber-600 dark:text-amber-400"],
+    [findings?.low ?? 0, "text-slate-700 dark:text-slate-300"],
+  ];
+  return (
+    <span
+      className="inline-flex items-center gap-[3px] text-[13px] tabular-nums"
+      title={t("Critical / High / Medium / Low")}
+    >
+      {values.map(([value, tone], index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: the four severities are fixed positions.
+        <React.Fragment key={index}>
+          {index > 0 ? <i className="text-border not-italic">/</i> : null}
+          <b className={cn("font-extrabold", tone, value === 0 && "opacity-35")}>{value}</b>
+        </React.Fragment>
+      ))}
+    </span>
+  );
+}
 
 function TaskNameEditor({ task, onRename }: { task: Task; onRename: (task: Task, name: string) => Promise<void> }) {
   const [editing, setEditing] = React.useState(false);
@@ -3407,7 +3456,7 @@ function CreateTaskSheet({
   return (
     <Sheet open={open} onOpenChange={(nextOpen) => dispatch({ type: "openChanged", open: nextOpen })}>
       <SheetTrigger asChild>
-        <Button size="sm">
+        <Button className="h-9 rounded-[10px] px-3.5 font-bold text-[13px] shadow-[0_10px_22px_-12px_rgb(244_114_30/0.9)]">
           <PlusIcon /> {t("New task")}
         </Button>
       </SheetTrigger>
