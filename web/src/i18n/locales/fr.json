@@ -2953,5 +2953,17 @@
   "Plan, run and track each engagement": "Planifiez, exécutez et suivez chaque mission",
   "Total tasks": "Total des tâches",
   "Expand sidebar": "Développer la barre latérale",
-  "Minimize sidebar": "Réduire la barre latérale"
+  "Minimize sidebar": "Réduire la barre latérale",
+  "Good morning, {name}": "Bonjour, {name}",
+  "Good afternoon, {name}": "Bon après-midi, {name}",
+  "Good evening, {name}": "Bonsoir, {name}",
+  "Good night, {name}": "Bonne nuit, {name}",
+  "Status of the selected company": "Statut de l'entreprise sélectionnée",
+  "System-wide status across all companies": "Statut global pour toutes les entreprises",
+  "Recording now": "Enregistrement en cours",
+  "Token usage, 30 days": "Utilisation des tokens, 30 jours",
+  "In {input}, cache {cache}": "Entrée {input}, cache {cache}",
+  "Out {output}": "Sortie {output}",
+  "All profiles": "Tous les profils",
+  "Latest findings": "Dernières découvertes"
 }

@@ -2953,5 +2953,17 @@
   "Plan, run and track each engagement": "規劃、執行並追蹤每次測試",
   "Total tasks": "任務總數",
   "Expand sidebar": "展開側邊欄",
-  "Minimize sidebar": "收合側邊欄"
+  "Minimize sidebar": "收合側邊欄",
+  "Good morning, {name}": "早安，{name}",
+  "Good afternoon, {name}": "午安，{name}",
+  "Good evening, {name}": "晚安，{name}",
+  "Good night, {name}": "夜深了，{name}",
+  "Status of the selected company": "所選公司的狀態",
+  "System-wide status across all companies": "所有公司的全系統狀態",
+  "Recording now": "正在記錄",
+  "Token usage, 30 days": "Token 用量（30 天）",
+  "In {input}, cache {cache}": "輸入 {input}，快取 {cache}",
+  "Out {output}": "輸出 {output}",
+  "All profiles": "全部設定檔",
+  "Latest findings": "最新發現"
 }

@@ -2953,5 +2953,17 @@
   "Plan, run and track each engagement": "Lập kế hoạch, chạy và theo dõi từng đợt kiểm thử",
   "Total tasks": "Tổng số tác vụ",
   "Expand sidebar": "Mở rộng thanh bên",
-  "Minimize sidebar": "Thu nhỏ thanh bên"
+  "Minimize sidebar": "Thu nhỏ thanh bên",
+  "Good morning, {name}": "Chào buổi sáng, {name}",
+  "Good afternoon, {name}": "Chào buổi chiều, {name}",
+  "Good evening, {name}": "Chào buổi tối, {name}",
+  "Good night, {name}": "Chúc ngủ ngon, {name}",
+  "Status of the selected company": "Trạng thái của công ty đã chọn",
+  "System-wide status across all companies": "Trạng thái toàn hệ thống trên mọi công ty",
+  "Recording now": "Đang ghi",
+  "Token usage, 30 days": "Sử dụng token, 30 ngày",
+  "In {input}, cache {cache}": "Vào {input}, cache {cache}",
+  "Out {output}": "Ra {output}",
+  "All profiles": "Tất cả hồ sơ",
+  "Latest findings": "Phát hiện mới nhất"
 }

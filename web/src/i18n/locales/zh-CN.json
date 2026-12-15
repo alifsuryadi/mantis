@@ -2953,5 +2953,17 @@
   "Plan, run and track each engagement": "规划、执行并跟踪每次测试",
   "Total tasks": "任务总数",
   "Expand sidebar": "展开侧边栏",
-  "Minimize sidebar": "收起侧边栏"
+  "Minimize sidebar": "收起侧边栏",
+  "Good morning, {name}": "早上好，{name}",
+  "Good afternoon, {name}": "下午好，{name}",
+  "Good evening, {name}": "晚上好，{name}",
+  "Good night, {name}": "夜深了，{name}",
+  "Status of the selected company": "所选公司的状态",
+  "System-wide status across all companies": "所有公司的全系统状态",
+  "Recording now": "正在记录",
+  "Token usage, 30 days": "Token 用量（30 天）",
+  "In {input}, cache {cache}": "输入 {input}，缓存 {cache}",
+  "Out {output}": "输出 {output}",
+  "All profiles": "全部配置",
+  "Latest findings": "最新发现"
 }

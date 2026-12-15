@@ -2953,5 +2953,17 @@
   "Plan, run and track each engagement": "Her çalışmayı planlayın, yürütün ve izleyin",
   "Total tasks": "Toplam görev",
   "Expand sidebar": "Kenar çubuğunu genişlet",
-  "Minimize sidebar": "Kenar çubuğunu küçült"
+  "Minimize sidebar": "Kenar çubuğunu küçült",
+  "Good morning, {name}": "Günaydın, {name}",
+  "Good afternoon, {name}": "Tünaydın, {name}",
+  "Good evening, {name}": "İyi akşamlar, {name}",
+  "Good night, {name}": "İyi geceler, {name}",
+  "Status of the selected company": "Seçili şirketin durumu",
+  "System-wide status across all companies": "Tüm şirketlerde sistem geneli durum",
+  "Recording now": "Şu anda kaydediliyor",
+  "Token usage, 30 days": "Token kullanımı, 30 gün",
+  "In {input}, cache {cache}": "Girdi {input}, önbellek {cache}",
+  "Out {output}": "Çıktı {output}",
+  "All profiles": "Tüm profiller",
+  "Latest findings": "Son bulgular"
 }
