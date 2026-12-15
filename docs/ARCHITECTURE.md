@@ -1,4 +1,4 @@
-# ARTEX architecture (code-level companion)
+# Telisik architecture (code-level companion)
 
 The README's [Architecture](https://github.com/BaaRai/ARTEX#architecture) section has the
 component diagram and the 10,000-foot view. This document records the code-level map,
@@ -7,7 +7,7 @@ packages in isolation.
 
 ## 1. The two graphs
 
-ARTEX keeps two linked graphs, both in PostgreSQL (`db/schema.sql`):
+Telisik keeps two linked graphs, both in PostgreSQL (`db/schema.sql`):
 
 | Graph | Answers | Main tables | Code |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ numbered migrations from `db/migrations/*.sql`, recording name + SHA-256 in
 | `traffic` | Recording proxy | MITM proxy built on `go-mitmproxy`, replay, rewrite rules, body archive |
 | `evidence` | Evidence store | Persisted request/response snapshots used by findings |
 | `intercept` | Approval gate | Judge, argv grammar, target gate, pins, risk scoring (a `PreToolUse` hook) |
-| `guard` | Hook wiring | Binds `intercept` decisions into Norma's hook registry; `NewTargetOnly` for planner/mainagent |
+| `guard` | Hook wiring | Binds `intercept` decisions into Nalar's hook registry; `NewTargetOnly` for planner/mainagent |
 | `egress` | Noise governor | Per-host token bucket, jitter, concurrency caps, 429/503 backoff; default profile is strict passthrough |
 | `llmpool` / `llmrec` | Provider pool / recorder | Rotation, health, usage + raw wire capture |
 | `mcphttp` | MCP client | HTTP/SSE transport for configured MCP servers |
@@ -102,7 +102,7 @@ keep their receipts after the raw capture is gone.
 
 | Boundary | Implementation |
 | --- | --- |
-| Tool output → model | Norma's untrusted-output boundary: nonce-tagged markers around tool results. On by default; `ARTEX_UNTRUSTED_BOUNDARY=0` disables it. See `agent/untrusted_boundary.go` |
+| Tool output → model | Nalar's untrusted-output boundary: nonce-tagged markers around tool results. On by default; `ARTEX_UNTRUSTED_BOUNDARY=0` disables it. See `agent/untrusted_boundary.go` |
 | Command → host | Allow rules match one Bash simple command with the exact prefix: a pipeline, redirection, wrapper (`env`, `sudo`, `xargs`, `find -exec`, a shell `-c`), substitution or expansion does not inherit an allow. Deny and ask rules also inspect every simple command inside wrappers, lists and pipelines. `ArgvPrefixOf` derives the human-readable prefix |
 | URL → network | Target gate + `PinnedDialer` + `RedirectCheck`: scope decisions are re-made against a fresh DNS lookup at dial time, and a client that dials the target itself connects only to the addresses it compared; traffic that goes through a proxy is checked by name only |
 | Secrets → disk/log | `db/secrets.go` seals API keys, proxy credentials, MCP env, task credentials and captured auth headers with AES-256-GCM, nonce per value, AAD `table.column`. JWT keys live in `KeyDir()`, never in the browsable data dir. The boot snapshot logs only `config.Redact(dsn)` |
