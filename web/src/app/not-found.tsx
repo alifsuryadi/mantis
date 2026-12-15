@@ -15,7 +15,9 @@ export default function NotFound() {
   if (!mounted) return <div className="h-dvh" />;
   return (
     <div className="flex h-dvh flex-col items-center justify-center space-y-2 text-center">
-      <h1 className="font-semibold text-2xl">{t("Page not found.")}</h1>
+      <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">
+        {t("Page not found.")}
+      </h1>
       <p className="text-muted-foreground">{t("The page you are looking for could not be found.")}</p>
       <Link prefetch={false} replace href="/function/tasks">
         <Button variant="outline">{t("Go back home")}</Button>

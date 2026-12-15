@@ -116,7 +116,7 @@ export default function ChatBridgePage() {
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div>
-        <h1 className="font-semibold text-xl tracking-tight">{t("Chat bot")}</h1>
+        <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Chat bot")}</h1>
         <p className="text-muted-foreground text-sm">
           {t(
             "Talk to Telisik from Telegram. Only the chats you allow below can use the bot; every other chat gets one refusal and is then ignored.",

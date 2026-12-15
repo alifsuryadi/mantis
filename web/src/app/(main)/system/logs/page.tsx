@@ -183,7 +183,9 @@ export default function LogsPage() {
   return (
     <div className="flex flex-1 flex-col gap-3">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{t("System logs")}</h1>
+        <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">
+          {t("System logs")}
+        </h1>
         <p className="text-muted-foreground text-sm">
           {t("Live backend log stream (planner / worker / database / traffic …)")}
         </p>

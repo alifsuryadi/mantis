@@ -219,7 +219,7 @@ export default function AgentsPage() {
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">{t("Agent")}</h1>
+          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Agent")}</h1>
           <p className="text-muted-foreground text-sm">
             {t("Prompts/configs for built-in agents, plus creating and managing custom conversational agents")}
           </p>
