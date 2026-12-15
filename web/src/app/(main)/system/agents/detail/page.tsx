@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 
 import { AgentEditor } from "@/components/agent-editor";
+import { PageTitle } from "@/components/page-title";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
 
@@ -27,7 +28,7 @@ function AgentDetailInner() {
           </Link>
         </Button>
         <div>
-          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Agent")}</h1>
+          <PageTitle>{t("Agent")}</PageTitle>
           <p className="text-muted-foreground font-mono text-xs">{key}</p>
         </div>
       </div>

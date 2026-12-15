@@ -5,6 +5,7 @@ import * as React from "react";
 import { AlertCircleIcon, CheckCircle2Icon, DownloadIcon, PlugZapIcon, RefreshCwIcon, SearchIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { PageTitle } from "@/components/page-title";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,7 +39,7 @@ export default function AssetSyncPage() {
   return (
     <div className="p-4 md:p-6">
       <div className="mb-4">
-        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Asset sync")}</h1>
+        <PageTitle>{t("Asset sync")}</PageTitle>
         <p className="text-muted-foreground text-sm">{t("Sync assets into the store from external data sources")}</p>
       </div>
       <Tabs defaultValue="scopesentry">

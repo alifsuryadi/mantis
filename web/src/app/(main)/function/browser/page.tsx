@@ -17,6 +17,7 @@ import {
   XIcon,
 } from "lucide-react";
 
+import { PageTitle } from "@/components/page-title";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -273,7 +274,7 @@ export default function SharedBrowserPage() {
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Shared browser")}</h1>
+          <PageTitle>{t("Shared browser")}</PageTitle>
           <p className="text-muted-foreground text-sm">
             {t(
               "The browser your agents drive. Take over to solve a CAPTCHA, enter a code or sign in, then hand it back; the agent continues in the same tab.",

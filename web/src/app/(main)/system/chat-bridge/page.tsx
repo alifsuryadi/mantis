@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { PlugZapIcon, SaveIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { PageTitle } from "@/components/page-title";
 import { ReadErrorNotice } from "@/components/read-error-notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -116,7 +117,7 @@ export default function ChatBridgePage() {
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div>
-        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Chat bot")}</h1>
+        <PageTitle>{t("Chat bot")}</PageTitle>
         <p className="text-muted-foreground text-sm">
           {t(
             "Talk to Mantis from Telegram. Only the chats you allow below can use the bot; every other chat gets one refusal and is then ignored.",

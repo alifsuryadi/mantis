@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { toast } from "sonner";
 
+import { PageTitle } from "@/components/page-title";
 import { ScrollToEndArea } from "@/components/scroll-to-bottom-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -183,7 +184,7 @@ export default function LogsPage() {
   return (
     <div className="flex flex-1 flex-col gap-3">
       <div>
-        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("System logs")}</h1>
+        <PageTitle>{t("System logs")}</PageTitle>
         <p className="text-muted-foreground text-sm">
           {t("Live backend log stream (planner / worker / database / traffic …)")}
         </p>
@@ -230,7 +231,7 @@ export default function LogsPage() {
         <ScrollToEndArea
           autoScroll={!paused}
           contentKey={filtered}
-          className="h-[calc(100vh-14rem)] rounded-lg border bg-card"
+          className="h-[calc(100vh-15.25rem)] rounded-lg border bg-card"
           viewportClassName="p-2 font-mono text-xs leading-relaxed"
         >
           {hasMore && (

@@ -2947,5 +2947,7 @@
   "Security testing platform": "安全测试平台",
   "Autonomous security testing that asks before it acts.": "自主安全测试，行动之前先征询。",
   "Plan, run and review every engagement from one console.": "在一个控制台中规划、执行并复查每一次测试任务。",
-  "Sign in to {name}": "登录 {name}"
+  "Sign in to {name}": "登录 {name}",
+  "Jump to a page": "跳转到页面",
+  "Pending approvals: {count}": "待审批：{count}"
 }

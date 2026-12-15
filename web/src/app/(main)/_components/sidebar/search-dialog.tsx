@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 
 import { Search } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandDialog,
@@ -82,6 +81,11 @@ export function SearchDialog() {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const router = useRouter();
+  // Rendered as Ctrl first (also during the static prerender), then ⌘ on Apple devices.
+  const [modKey, setModKey] = React.useState("Ctrl");
+  React.useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setModKey("⌘");
+  }, []);
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -133,17 +137,18 @@ export function SearchDialog() {
 
   return (
     <>
-      <Button
+      <button
+        type="button"
         onClick={() => handleOpenChange(true)}
-        variant="link"
-        className="px-0! font-normal text-muted-foreground hover:no-underline"
+        aria-label={t("Jump to a page")}
+        className="flex h-10 w-10 items-center justify-center gap-2.5 rounded-[11px] bg-card text-muted-foreground text-sm shadow-[inset_0_0_0_1px_var(--border)] transition-shadow hover:shadow-[inset_0_0_0_1px_var(--ring)] sm:w-[min(300px,36vw)] sm:justify-start sm:pr-2 sm:pl-3"
       >
-        <Search data-icon="inline-start" />
-        {t("Search")}
-        <kbd className="inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-medium text-[10px]">
-          <span className="text-xs">⌘</span>J
+        <Search className="size-4 shrink-0" />
+        <span className="hidden truncate sm:inline">{t("Jump to a page")}</span>
+        <kbd className="ml-auto hidden select-none rounded-md bg-muted px-1.5 py-px font-medium font-mono text-xs sm:inline">
+          {modKey} J
         </kbd>
-      </Button>
+      </button>
       <CommandDialog open={open} onOpenChange={handleOpenChange}>
         <Command>
           <CommandInput placeholder={t("Search dashboards, users, and more…")} value={query} onValueChange={setQuery} />

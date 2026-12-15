@@ -2947,5 +2947,7 @@
   "Security testing platform": "Nền tảng kiểm thử bảo mật",
   "Autonomous security testing that asks before it acts.": "Kiểm thử bảo mật tự động, luôn hỏi trước khi hành động.",
   "Plan, run and review every engagement from one console.": "Lập kế hoạch, chạy và rà soát mọi đợt kiểm thử từ một bảng điều khiển.",
-  "Sign in to {name}": "Đăng nhập vào {name}"
+  "Sign in to {name}": "Đăng nhập vào {name}",
+  "Jump to a page": "Chuyển đến trang",
+  "Pending approvals: {count}": "Phê duyệt đang chờ: {count}"
 }

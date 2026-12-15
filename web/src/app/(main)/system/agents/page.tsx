@@ -6,6 +6,7 @@ import { Bot, PlusIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
 
 import { AgentEditor } from "@/components/agent-editor";
+import { PageTitle } from "@/components/page-title";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -219,7 +220,7 @@ export default function AgentsPage() {
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Agent")}</h1>
+          <PageTitle>{t("Agent")}</PageTitle>
           <p className="text-muted-foreground text-sm">
             {t("Prompts/configs for built-in agents, plus creating and managing custom conversational agents")}
           </p>

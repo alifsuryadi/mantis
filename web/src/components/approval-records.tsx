@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { PageTitle } from "@/components/page-title";
 import { TablePagination } from "@/components/table-pagination";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -1068,8 +1069,15 @@ export function ApprovalRecords({ taskId }: { taskId?: string }) {
     <div className="flex min-w-0 flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <ClipboardListIcon className="size-5 text-muted-foreground" />
-          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{title}</h1>
+          {/* Inside a task's detail page this is a tab, not the page, so it keeps the plain heading. */}
+          {taskId ? (
+            <>
+              <ClipboardListIcon className="size-5 text-muted-foreground" />
+              <h1 className="font-extrabold text-[1.875rem] leading-[1.08] tracking-[-0.03em]">{title}</h1>
+            </>
+          ) : (
+            <PageTitle>{title}</PageTitle>
+          )}
           {pending.length ? <Badge variant="secondary">{t("{count} pending", { count: pending.length })}</Badge> : null}
         </div>
         <Button variant="outline" size="sm" onClick={() => void load(true)} disabled={loading || refreshing}>

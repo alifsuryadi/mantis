@@ -6,6 +6,7 @@ import { isCancelledError, useMutation, useQuery, useQueryClient } from "@tansta
 import { BotIcon, ListFilterIcon, PencilIcon, PlusIcon, ShieldAlertIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
 
+import { PageTitle } from "@/components/page-title";
 import { ReadErrorNotice } from "@/components/read-error-notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -601,9 +602,7 @@ export default function InterceptPage() {
       <div className="flex items-center gap-2.5">
         <ShieldAlertIcon className="h-5 w-5 shrink-0" />
         <div>
-          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">
-            {t("Command interception")}
-          </h1>
+          <PageTitle>{t("Command interception")}</PageTitle>
           <p className="text-sm text-muted-foreground mt-0.5">
             {t(
               "Tools are matched against interception rules before execution; unmatched commands can be judged by the model fallback",

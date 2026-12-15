@@ -2947,5 +2947,7 @@
   "Security testing platform": "Güvenlik testi platformu",
   "Autonomous security testing that asks before it acts.": "Harekete geçmeden önce soran otonom güvenlik testi.",
   "Plan, run and review every engagement from one console.": "Her çalışmayı tek bir konsoldan planlayın, yürütün ve inceleyin.",
-  "Sign in to {name}": "{name} uygulamasına giriş yapın"
+  "Sign in to {name}": "{name} uygulamasına giriş yapın",
+  "Jump to a page": "Sayfaya git",
+  "Pending approvals: {count}": "Bekleyen onaylar: {count}"
 }

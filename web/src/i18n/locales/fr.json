@@ -2947,5 +2947,7 @@
   "Security testing platform": "Plateforme de tests de sécurité",
   "Autonomous security testing that asks before it acts.": "Des tests de sécurité autonomes qui demandent avant d'agir.",
   "Plan, run and review every engagement from one console.": "Planifiez, exécutez et examinez chaque mission depuis une seule console.",
-  "Sign in to {name}": "Se connecter à {name}"
+  "Sign in to {name}": "Se connecter à {name}",
+  "Jump to a page": "Aller à une page",
+  "Pending approvals: {count}": "Approbations en attente : {count}"
 }
