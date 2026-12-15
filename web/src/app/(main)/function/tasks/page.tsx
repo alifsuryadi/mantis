@@ -47,6 +47,13 @@ import {
 import { toast } from "sonner";
 
 import { AssetInterceptRulesEditor } from "@/components/asset-intercept-rules-editor";
+import {
+  CONSOLE_TABLE_CLASS,
+  LINE_TAB_CLASS,
+  LINE_TABS_LIST_CLASS,
+  StatCards,
+  TabCount,
+} from "@/components/console-ui";
 import { PageTitle } from "@/components/page-title";
 import { StatusBadge } from "@/components/status-badge";
 import { TablePagination } from "@/components/table-pagination";
@@ -828,13 +835,13 @@ export default function TasksPage() {
       </div>
       <TaskStatCards tasks={tasks} archived={archivedTotal} />
       <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
-        <TabsList variant="line" className="h-auto! w-full justify-start gap-1 rounded-none border-b p-0">
-          <TabsTrigger value="current" className={TASK_TAB_CLASS}>
+        <TabsList variant="line" className={LINE_TABS_LIST_CLASS}>
+          <TabsTrigger value="current" className={LINE_TAB_CLASS}>
             <TargetIcon />
             {t("Current tasks")}
             <TabCount value={tasks.length} />
           </TabsTrigger>
-          <TabsTrigger value="archived" className={TASK_TAB_CLASS}>
+          <TabsTrigger value="archived" className={LINE_TAB_CLASS}>
             <ArchiveIcon />
             {t("Archived")}
             <TabCount value={archivedTotal} />
@@ -981,7 +988,7 @@ export default function TasksPage() {
                   {t("No matching tasks.")}
                 </div>
               ) : (
-                <Table className={TASK_TABLE_CLASS}>
+                <Table className={CONSOLE_TABLE_CLASS}>
                   <TableHeader className="[&_tr]:border-t">
                     <TableRow>
                       <TableHead className="w-10">
@@ -1080,55 +1087,20 @@ export default function TasksPage() {
   );
 }
 
-const TASK_TAB_CLASS =
-  "h-11 flex-none gap-2 rounded-t-[10px] rounded-b-none px-3.5 font-semibold text-muted-foreground text-sm hover:bg-card/60 hover:text-foreground data-active:text-foreground data-active:[&_svg]:text-primary group-data-horizontal/tabs:after:bottom-[-1px] group-data-horizontal/tabs:after:h-[3px] after:rounded-full after:bg-primary";
-
-function TabCount({ value }: { value: number | null }) {
-  if (value === null) return null;
-  return (
-    <span className="rounded-full bg-muted px-1.5 py-px font-normal text-[11.5px] text-muted-foreground tabular-nums in-data-active:bg-primary/15 in-data-active:text-primary">
-      {value}
-    </span>
-  );
-}
-
-// The five figures above the task list: the first card is the highlighted navy one, as in the console design.
-// `archived` is null until the archive count has loaded, and its card shows a dash meanwhile.
+// The five figures above the task list. `archived` is null until the archive count has loaded.
 function TaskStatCards({ tasks, archived }: { tasks: Task[]; archived: number | null }) {
   const count = (status: TaskStatus) => tasks.filter((task) => task.status === status).length;
-  const cards: { label: string; value: number | null }[] = [
-    { label: t("Total tasks"), value: tasks.length },
-    { label: t("Running"), value: count("running") },
-    { label: t("Paused"), value: count("paused") },
-    { label: t("Completed"), value: count("done") },
-    { label: t("Archived"), value: archived },
-  ];
   return (
-    <section
-      aria-label={t("Tasks")}
-      className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))] sm:gap-3.5"
-    >
-      {cards.map((card, index) => (
-        <div
-          key={card.label}
-          className={cn(
-            "rounded-xl px-4 py-3.5 shadow-sm sm:px-[18px] sm:py-4 ring-1 ring-border/70 transition-transform duration-300 hover:-translate-y-0.5",
-            index === 0
-              ? "col-span-2 bg-sidebar text-white ring-0 sm:col-span-1 dark:ring-1 dark:ring-white/10"
-              : "bg-card",
-          )}
-        >
-          <small
-            className={cn("block font-semibold text-[13px]", index === 0 ? "text-[#BFC8D9]" : "text-muted-foreground")}
-          >
-            {card.label}
-          </small>
-          <b className="mt-2 block font-extrabold text-3xl leading-none tracking-[-0.03em] tabular-nums">
-            {card.value ?? <span className="text-muted-foreground">–</span>}
-          </b>
-        </div>
-      ))}
-    </section>
+    <StatCards
+      label={t("Tasks")}
+      items={[
+        { label: t("Total tasks"), value: tasks.length },
+        { label: t("Running"), value: count("running") },
+        { label: t("Paused"), value: count("paused") },
+        { label: t("Completed"), value: count("done") },
+        { label: t("Archived"), value: archived },
+      ]}
+    />
   );
 }
 
@@ -1430,12 +1402,6 @@ const TaskRow = React.memo(function TaskRow({
 });
 
 // The task table in the console design: soft header band, roomier cells, hover tint on rows.
-const TASK_TABLE_CLASS = cn(
-  "text-sm",
-  "**:data-[slot='table-head']:h-auto **:data-[slot='table-head']:bg-muted **:data-[slot='table-head']:px-[18px] **:data-[slot='table-head']:py-2.5 **:data-[slot='table-head']:font-semibold **:data-[slot='table-head']:text-[12.5px] **:data-[slot='table-head']:text-muted-foreground",
-  "**:data-[slot='table-cell']:px-[18px] **:data-[slot='table-cell']:py-[13px]",
-  "[&_tbody_tr]:border-border [&_tbody_tr:hover]:bg-muted/60",
-);
 
 // "met/total" with a 90px track: green once every goal is met, navy while some are open.
 function GoalProgress({ met, total }: { met?: number; total?: number }) {
