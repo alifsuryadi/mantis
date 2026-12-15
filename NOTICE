@@ -37,13 +37,16 @@ December 2026
     Terms of Use dialog wording to name Telisik.
   - Added this NOTICE, THIRD_PARTY_LICENSES.md, third_party/nalar/ and the
     Credits section in README.md.
-  - Redesigned the web console: new light and night color tokens (night by
-    default), DM Sans and Source Serif 4 typefaces, a Telisik wordmark in
-    place of the ARTEX logo in the sidebar and sign-in pages, a light/night
-    switch in the header and on the sign-in pages, and theme-aware colors
-    for the asset coverage graph.
-  - Replaced the browser tab icon and app icon (web/src/app/favicon.ico,
-    web/src/app/icon.png) with the Telisik reticle mark.
+  - Restyled the web console after the VisioNet "Mantis v3.4" mockup and
+    named it Mantis in the interface: cream (light) and deep blue (night)
+    color tokens with a navy sidebar and orange accent (light by
+    default), Plus Jakarta Sans and JetBrains Mono typefaces, the Mantis
+    mark and VisioNet logotype (web/public/brand) in the sidebar and on
+    the sign-in pages, a light/night switch in the header and on the
+    sign-in pages, theme-aware colors for the asset coverage graph, and
+    the Mantis mark as the browser tab icon and app icon
+    (web/src/app/favicon.ico, web/src/app/icon.png). The repository,
+    Go module and backend still carry the Telisik name.
 
 Kept unchanged on purpose, for compatibility with existing installations:
   - The built-in login username ARTEX (seeded by db/migrations/0029 and
@@ -57,5 +60,5 @@ Kept unchanged on purpose, for compatibility with existing installations:
     container image, compose service and binary names (cmd/artex-*), and
     paths such as /opt/artex.
   - Go code comments, CHANGELOG.md history and the logo artwork files
-    (web/public/logo.*). The console UI shows the Telisik wordmark
-    instead; the files remain for the README.
+    (web/public/logo.*). The console UI shows the Mantis mark instead;
+    the files remain for the README.
