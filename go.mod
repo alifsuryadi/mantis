@@ -75,7 +75,3 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
 )
-
-// TEMPORARY: local checkout until github.com/alifsuryadi/nalar v0.5.0 is pushed.
-// Remove this replace line after the push, then run: go mod tidy
-replace github.com/alifsuryadi/nalar => ../nalar
