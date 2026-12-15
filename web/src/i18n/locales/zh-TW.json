@@ -2951,5 +2951,7 @@
   "Jump to a page": "跳轉到頁面",
   "Pending approvals: {count}": "待審批：{count}",
   "Plan, run and track each engagement": "規劃、執行並追蹤每次測試",
-  "Total tasks": "任務總數"
+  "Total tasks": "任務總數",
+  "Expand sidebar": "展開側邊欄",
+  "Minimize sidebar": "收合側邊欄"
 }

@@ -31,6 +31,13 @@ const THEME_MODES = [
   { value: "system", label: t("System"), icon: Monitor },
 ] as const;
 
+// Up to two letters for the avatar: "Admin VisioNet" → "AV", "ARTEX" → "AR".
+function initials(name: string) {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length > 1) return (words[0][0] + words[1][0]).toUpperCase();
+  return (words[0] ?? "").slice(0, 2).toUpperCase();
+}
+
 export function NavUser({
   user,
 }: {
@@ -72,14 +79,14 @@ export function NavUser({
                 size="lg"
                 className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
               >
-                <Avatar className="h-8 w-8 rounded-lg grayscale">
+                <Avatar className="size-[34px] rounded-[10px]">
                   <AvatarImage src={user.avatar || undefined} alt={user.name} />
-                  <AvatarFallback className="rounded-lg">
-                    <UserRound className="size-4" />
+                  <AvatarFallback className="rounded-[10px] bg-linear-135 from-primary to-[#F79A5A] font-extrabold text-[13px] text-white">
+                    {initials(user.name) || <UserRound className="size-4" />}
                   </AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
+                  <span className="truncate font-semibold">{user.name}</span>
                   <span className="truncate text-muted-foreground text-xs">{user.email}</span>
                 </div>
                 <EllipsisVertical className="ml-auto size-4" />

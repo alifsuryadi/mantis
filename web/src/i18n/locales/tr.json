@@ -2951,5 +2951,7 @@
   "Jump to a page": "Sayfaya git",
   "Pending approvals: {count}": "Bekleyen onaylar: {count}",
   "Plan, run and track each engagement": "Her çalışmayı planlayın, yürütün ve izleyin",
-  "Total tasks": "Toplam görev"
+  "Total tasks": "Toplam görev",
+  "Expand sidebar": "Kenar çubuğunu genişlet",
+  "Minimize sidebar": "Kenar çubuğunu küçült"
 }

@@ -2951,5 +2951,7 @@
   "Jump to a page": "Aller à une page",
   "Pending approvals: {count}": "Approbations en attente : {count}",
   "Plan, run and track each engagement": "Planifiez, exécutez et suivez chaque mission",
-  "Total tasks": "Total des tâches"
+  "Total tasks": "Total des tâches",
+  "Expand sidebar": "Développer la barre latérale",
+  "Minimize sidebar": "Réduire la barre latérale"
 }

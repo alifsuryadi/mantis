@@ -2951,5 +2951,7 @@
   "Jump to a page": "Chuyển đến trang",
   "Pending approvals: {count}": "Phê duyệt đang chờ: {count}",
   "Plan, run and track each engagement": "Lập kế hoạch, chạy và theo dõi từng đợt kiểm thử",
-  "Total tasks": "Tổng số tác vụ"
+  "Total tasks": "Tổng số tác vụ",
+  "Expand sidebar": "Mở rộng thanh bên",
+  "Minimize sidebar": "Thu nhỏ thanh bên"
 }

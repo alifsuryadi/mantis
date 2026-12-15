@@ -89,7 +89,8 @@ export function SearchDialog() {
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === "j" && (e.metaKey || e.ctrlKey)) {
+      // Ctrl/Cmd+K as in the console design; Ctrl/Cmd+J still works for people used to it.
+      if ((e.key === "k" || e.key === "j") && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
         setOpen((prev) => !prev);
       }
@@ -146,7 +147,7 @@ export function SearchDialog() {
         <Search className="size-4 shrink-0" />
         <span className="hidden truncate sm:inline">{t("Jump to a page")}</span>
         <kbd className="ml-auto hidden select-none rounded-md bg-muted px-1.5 py-px font-medium font-mono text-xs sm:inline">
-          {modKey} J
+          {modKey} K
         </kbd>
       </button>
       <CommandDialog open={open} onOpenChange={handleOpenChange}>
