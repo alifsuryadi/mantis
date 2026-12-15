@@ -2965,5 +2965,7 @@
   "In {input}, cache {cache}": "输入 {input}，缓存 {cache}",
   "Out {output}": "输出 {output}",
   "All profiles": "全部配置",
-  "Latest findings": "最新发现"
+  "Latest findings": "最新发现",
+  "{count} findings": "{count} 个发现",
+  "{shown} of {total}": "{shown} / {total}"
 }

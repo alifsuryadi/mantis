@@ -2965,5 +2965,7 @@
   "In {input}, cache {cache}": "Entrada {input}, cache {cache}",
   "Out {output}": "Saída {output}",
   "All profiles": "Todos os perfis",
-  "Latest findings": "Achados recentes"
+  "Latest findings": "Achados recentes",
+  "{count} findings": "{count} achados",
+  "{shown} of {total}": "{shown} de {total}"
 }

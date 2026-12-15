@@ -2965,5 +2965,7 @@
   "In {input}, cache {cache}": "Girdi {input}, önbellek {cache}",
   "Out {output}": "Çıktı {output}",
   "All profiles": "Tüm profiller",
-  "Latest findings": "Son bulgular"
+  "Latest findings": "Son bulgular",
+  "{count} findings": "{count} bulgu",
+  "{shown} of {total}": "{total} içinden {shown}"
 }
