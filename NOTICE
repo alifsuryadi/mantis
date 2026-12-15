@@ -37,6 +37,11 @@ December 2026
     Terms of Use dialog wording to name Telisik.
   - Added this NOTICE, THIRD_PARTY_LICENSES.md, third_party/nalar/ and the
     Credits section in README.md.
+  - Redesigned the web console: new light and night color tokens (night by
+    default), DM Sans and Source Serif 4 typefaces, a Telisik wordmark in
+    place of the ARTEX logo in the sidebar and sign-in pages, a light/night
+    switch in the header and on the sign-in pages, and theme-aware colors
+    for the asset coverage graph.
 
 Kept unchanged on purpose, for compatibility with existing installations:
   - The built-in login username ARTEX (seeded by db/migrations/0029 and
@@ -49,4 +54,7 @@ Kept unchanged on purpose, for compatibility with existing installations:
     headers, iptables chains, Kubernetes/Docker labels and annotations,
     container image, compose service and binary names (cmd/artex-*), and
     paths such as /opt/artex.
-  - Go code comments, CHANGELOG.md history and the logo artwork.
+  - Go code comments, CHANGELOG.md history and the logo artwork files
+    (web/public/logo.*, the favicon and app icon). The console UI shows
+    the Telisik wordmark instead; the files remain for the README and
+    browser tab icon.
