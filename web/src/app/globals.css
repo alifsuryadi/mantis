@@ -309,7 +309,9 @@ html {
 }
 .auth-card [data-slot="input"]:focus-visible {
   background: #fffdfb;
-  box-shadow: inset 0 0 0 2px #4d6080, 0 0 0 4px rgb(77 96 128 / 0.14);
+  box-shadow:
+    inset 0 0 0 2px #4d6080,
+    0 0 0 4px rgb(77 96 128 / 0.14);
 }
 .auth-card [data-slot="input"]:read-only {
   color: #5f687b;
@@ -328,7 +330,9 @@ html {
 }
 .dark .auth-card [data-slot="input"]:focus-visible {
   background: #1a2130;
-  box-shadow: inset 0 0 0 2px #93a8cc, 0 0 0 4px rgb(147 168 204 / 0.16);
+  box-shadow:
+    inset 0 0 0 2px #93a8cc,
+    0 0 0 4px rgb(147 168 204 / 0.16);
 }
 .dark .auth-card [data-slot="input"]:read-only {
   color: #a0a9bb;
