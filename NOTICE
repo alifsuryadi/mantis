@@ -42,6 +42,8 @@ December 2026
     place of the ARTEX logo in the sidebar and sign-in pages, a light/night
     switch in the header and on the sign-in pages, and theme-aware colors
     for the asset coverage graph.
+  - Replaced the browser tab icon and app icon (web/src/app/favicon.ico,
+    web/src/app/icon.png) with the Telisik reticle mark.
 
 Kept unchanged on purpose, for compatibility with existing installations:
   - The built-in login username ARTEX (seeded by db/migrations/0029 and
@@ -55,6 +57,5 @@ Kept unchanged on purpose, for compatibility with existing installations:
     container image, compose service and binary names (cmd/artex-*), and
     paths such as /opt/artex.
   - Go code comments, CHANGELOG.md history and the logo artwork files
-    (web/public/logo.*, the favicon and app icon). The console UI shows
-    the Telisik wordmark instead; the files remain for the README and
-    browser tab icon.
+    (web/public/logo.*). The console UI shows the Telisik wordmark
+    instead; the files remain for the README.
