@@ -601,7 +601,7 @@ export default function InterceptPage() {
       <div className="flex items-center gap-2.5">
         <ShieldAlertIcon className="h-5 w-5 shrink-0" />
         <div>
-          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">
+          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">
             {t("Command interception")}
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">

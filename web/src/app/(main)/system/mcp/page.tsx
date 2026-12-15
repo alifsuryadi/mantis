@@ -413,7 +413,7 @@ export default function MCPPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div>
-        <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">MCP</h1>
+        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">MCP</h1>
         <p className="text-muted-foreground text-sm">{t("External MCP tool servers · visibility granted per agent")}</p>
       </div>
 

@@ -38,7 +38,7 @@ export default function AssetSyncPage() {
   return (
     <div className="p-4 md:p-6">
       <div className="mb-4">
-        <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Asset sync")}</h1>
+        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Asset sync")}</h1>
         <p className="text-muted-foreground text-sm">{t("Sync assets into the store from external data sources")}</p>
       </div>
       <Tabs defaultValue="scopesentry">

@@ -280,7 +280,7 @@ export default function AssetsPage() {
     <div className="flex h-[calc(100vh-6rem)] min-h-0 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Assets")}</h1>
+          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Assets")}</h1>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-3">
           <span className="whitespace-nowrap text-sm text-muted-foreground tabular-nums">

@@ -881,7 +881,7 @@ export default function FindingsPage() {
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Findings")}</h1>
+          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Findings")}</h1>
           <p className="text-muted-foreground text-sm">{t("Cross-task vulnerability overview")}</p>
         </div>
         <Tabs

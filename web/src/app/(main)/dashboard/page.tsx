@@ -474,7 +474,7 @@ export default function DashboardPage() {
       {/* ── Header ── */}
       <div>
         <div>
-          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Overview")}</h1>
+          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Overview")}</h1>
           <p className="text-xs text-muted-foreground">{t("System-wide status · live refresh")}</p>
         </div>
       </div>

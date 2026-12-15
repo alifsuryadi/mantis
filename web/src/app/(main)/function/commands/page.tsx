@@ -118,9 +118,7 @@ export default function CommandsPage() {
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <TerminalIcon className="h-5 w-5 text-muted-foreground" />
-          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">
-            {t("Tool executions")}
-          </h1>
+          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Tool executions")}</h1>
           <Badge variant="secondary">{total}</Badge>
         </div>
       </div>

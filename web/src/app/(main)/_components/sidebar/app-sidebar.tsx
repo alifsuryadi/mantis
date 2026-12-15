@@ -43,7 +43,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton asChild>
               <Link prefetch={false} href="/function/tasks" aria-label={APP_CONFIG.name}>
-                <Wordmark className="text-sidebar-foreground" />
+                <Wordmark className="text-white" />
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

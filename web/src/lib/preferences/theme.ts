@@ -17,8 +17,8 @@ export const THEME_PRESET_OPTIONS = [
     label: t("Default"),
     value: "default",
     primary: {
-      light: "#0c1117",
-      dark: "#eef1f4",
+      light: "#f4721e",
+      dark: "#f4721e",
     },
   },
   {

@@ -27,7 +27,7 @@ function AgentDetailInner() {
           </Link>
         </Button>
         <div>
-          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Agent")}</h1>
+          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Agent")}</h1>
           <p className="text-muted-foreground font-mono text-xs">{key}</p>
         </div>
       </div>

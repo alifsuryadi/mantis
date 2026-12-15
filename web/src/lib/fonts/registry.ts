@@ -28,6 +28,12 @@ const dmSans = localFont({
   src: "../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-dm-sans",
 });
+// Plus Jakarta Sans itself is bundled through @fontsource-variable in globals.css (all subsets);
+// this local entry only gives the preference a CSS variable, like the other offline fallbacks.
+const plusJakartaSans = localFont({
+  src: "../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
+  variable: "--font-plus-jakarta-sans",
+});
 const nunitoSans = localFont({
   src: "../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-nunito-sans",
@@ -74,6 +80,7 @@ const jetBrainsMono = localFont({
 });
 
 export const fontRegistry = {
+  plusJakartaSans: { label: "Plus Jakarta Sans", font: plusJakartaSans },
   geist: { label: "Geist", font: geist },
   inter: { label: "Inter", font: inter },
   notoSans: { label: "Noto Sans", font: notoSans },
