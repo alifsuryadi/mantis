@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { useShallow } from "zustand/react/shallow";
 
@@ -13,6 +16,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { APP_CONFIG } from "@/config/app-config";
 import { useCurrentUser } from "@/hooks/use-current-user";
@@ -23,7 +27,21 @@ import { CompanySwitcher } from "./company-switcher";
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
 
+// On a phone the sidebar is a drawer over the page: close it once the route changes, so tapping a
+// menu item (or a search result) shows the page it opened instead of leaving the drawer on top.
+function useCloseMobileSidebarOnNavigate() {
+  const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
+  const shownPath = useRef(pathname);
+  useEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
+}
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  useCloseMobileSidebarOnNavigate();
   const currentUser = useCurrentUser();
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({

@@ -182,10 +182,12 @@ VisioNet accent: primary actions, the active page, focus rings. Severities keep 
   color: var(--sidebar-primary);
 }
 /* A warm glow at the foot of the navy sidebar. */
+/* The phone drawer is already position: fixed, which anchors the glow too. */
 [data-slot="sidebar-inner"] {
   position: relative;
 }
-[data-slot="sidebar-inner"]::after {
+[data-slot="sidebar-inner"]::after,
+[data-sidebar="sidebar"][data-mobile="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
