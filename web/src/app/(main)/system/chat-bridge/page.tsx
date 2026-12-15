@@ -116,10 +116,10 @@ export default function ChatBridgePage() {
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div>
-        <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">{t("Chat bot")}</h1>
+        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Chat bot")}</h1>
         <p className="text-muted-foreground text-sm">
           {t(
-            "Talk to Telisik from Telegram. Only the chats you allow below can use the bot; every other chat gets one refusal and is then ignored.",
+            "Talk to Mantis from Telegram. Only the chats you allow below can use the bot; every other chat gets one refusal and is then ignored.",
           )}
         </p>
       </div>
@@ -190,7 +190,7 @@ export default function ChatBridgePage() {
             />
             <p className="text-muted-foreground text-xs">
               {t(
-                "Create a bot with @BotFather and paste its token. Give Telisik its own bot: a token used by another poller or a webhook cannot be shared.",
+                "Create a bot with @BotFather and paste its token. Give Mantis its own bot: a token used by another poller or a webhook cannot be shared.",
               )}
             </p>
           </div>
@@ -293,7 +293,7 @@ export default function ChatBridgePage() {
           </p>
           <p className="text-muted-foreground text-xs">
             {t(
-              "The bot uses long polling, so Telisik opens no inbound port. Messages it sends contain summaries and links, never evidence bodies or credentials.",
+              "The bot uses long polling, so Mantis opens no inbound port. Messages it sends contain summaries and links, never evidence bodies or credentials.",
             )}{" "}
             {t("Links use the Link-back URL from the notification settings.")}
           </p>

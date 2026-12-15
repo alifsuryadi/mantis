@@ -332,9 +332,7 @@ export default function SystemSettingsPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <div>
-        <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">
-          {t("System settings")}
-        </h1>
+        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("System settings")}</h1>
         <p className="text-muted-foreground text-sm">{t("Global runtime switches")}</p>
       </div>
       {!loaded && settingsQuery.isError && (
@@ -800,7 +798,7 @@ export default function SystemSettingsPage() {
                 <p className="text-muted-foreground text-xs leading-relaxed">
                   {rich(
                     t(
-                      "Queries leave this instance and go to api.keenable.ai. The request carries <b>X-Keenable-Title: Telisik</b> so the provider can identify the caller. With no key, the public endpoint is rate-limited per IP; a key raises the limit, but the backend works without one.",
+                      "Queries leave this instance and go to api.keenable.ai. The request carries <b>X-Keenable-Title: Mantis</b> so the provider can identify the caller. With no key, the public endpoint is rate-limited per IP; a key raises the limit, but the backend works without one.",
                     ),
                   )}
                 </p>

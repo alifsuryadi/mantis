@@ -11,7 +11,7 @@ import { t } from "@/i18n";
 import { api } from "@/lib/api";
 import { auth } from "@/lib/auth";
 
-import { AuthHeading, AuthShell } from "../_components/auth-shell";
+import { AUTH_SUBMIT_CLASS, AuthHeading, AuthShell } from "../_components/auth-shell";
 import { initialSetupPageState, setupPageReducer } from "./_state/setup-page.reducer";
 
 export default function SetupPage() {
@@ -69,13 +69,13 @@ export default function SetupPage() {
               "The backend or database is temporarily unavailable. To avoid overwriting a password already set on this instance, setup is temporarily closed — restore the service and try again.",
             )
           : t(
-              "First time using Telisik? Enter the setup token from the server log, then set a login password for the account (at least 12 characters)",
+              "First time using Mantis? Enter the setup token from the server log, then set a login password for the account (at least 12 characters)",
             )}
       </AuthHeading>
       {unavailable ? (
         <div className="flex flex-col gap-4">
           {error && <p className="text-center text-sm text-destructive">{error}</p>}
-          <Button type="button" size="lg" className="w-full" onClick={() => window.location.reload()}>
+          <Button type="button" size="lg" className={AUTH_SUBMIT_CLASS} onClick={() => window.location.reload()}>
             {t("Retry")}
           </Button>
         </div>
@@ -118,7 +118,7 @@ export default function SetupPage() {
           <Button
             type="submit"
             size="lg"
-            className="mt-2 w-full"
+            className={AUTH_SUBMIT_CLASS}
             disabled={loading || !setupToken.trim() || !password || !confirm}
           >
             {loading ? t("Saving...") : t("Set password and sign in")}

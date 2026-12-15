@@ -249,7 +249,7 @@ export default function SharedBrowserPage() {
   // What the view shows before the first frame arrives.
   let placeholder: React.ReactNode;
   if (MOCK) {
-    placeholder = <span>{t("The live browser view needs the Telisik backend.")}</span>;
+    placeholder = <span>{t("The live browser view needs the Mantis backend.")}</span>;
   } else if (status.running) {
     placeholder = <span>{t("Waiting for the first frame…")}</span>;
   } else {
@@ -273,9 +273,7 @@ export default function SharedBrowserPage() {
     <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">
-            {t("Shared browser")}
-          </h1>
+          <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("Shared browser")}</h1>
           <p className="text-muted-foreground text-sm">
             {t(
               "The browser your agents drive. Take over to solve a CAPTCHA, enter a code or sign in, then hand it back; the agent continues in the same tab.",

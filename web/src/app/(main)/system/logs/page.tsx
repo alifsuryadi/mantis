@@ -27,7 +27,7 @@ const MOCK_LOGS: LogLine[] = [
     ts: "2026-11-14T03:55:00Z",
     level: "info",
     tag: "engine",
-    text: "Telisik v0.6.0 backend listening on :8787 (workers=3)",
+    text: "Mantis v0.6.0 backend listening on :8787 (workers=3)",
   },
   {
     seq: 2,
@@ -183,9 +183,7 @@ export default function LogsPage() {
   return (
     <div className="flex flex-1 flex-col gap-3">
       <div>
-        <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.015em]">
-          {t("System logs")}
-        </h1>
+        <h1 className="text-[1.875rem] font-extrabold leading-[1.08] tracking-[-0.03em]">{t("System logs")}</h1>
         <p className="text-muted-foreground text-sm">
           {t("Live backend log stream (planner / worker / database / traffic …)")}
         </p>

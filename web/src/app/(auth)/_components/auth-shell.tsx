@@ -1,112 +1,86 @@
 import type { ReactNode } from "react";
 
-import { Wordmark } from "@/components/brand/wordmark";
+import { MantisMark, VisioNetLogo } from "@/components/brand/wordmark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_CONFIG } from "@/config/app-config";
+import { t } from "@/i18n";
 
-// A fixed scope map: one scope in the middle, hosts around it, endpoints on the rim, and a few
-// endpoints lit as findings. Deterministic, so server and client render the same picture.
-const CENTER = { x: 240, y: 240 };
-const HOSTS = Array.from({ length: 7 }, (_, i) => {
-  const a = (i / 7) * Math.PI * 2 - Math.PI / 2 + 0.35;
-  const r = 104 + (i % 3) * 14;
-  return { x: CENTER.x + Math.cos(a) * r, y: CENTER.y + Math.sin(a) * r, a };
-});
-const ENDPOINTS = HOSTS.flatMap((h, i) =>
-  Array.from({ length: 2 + (i % 2) }, (_, j) => {
-    const a = h.a + (j - 0.5 - (i % 2) * 0.5) * 0.32;
-    const r = 186 + ((i + j) % 3) * 12;
-    return { x: CENTER.x + Math.cos(a) * r, y: CENTER.y + Math.sin(a) * r, host: i, finding: (i * 3 + j) % 7 === 2 };
-  }),
-);
-
-function ScopeMap() {
-  const round = (n: number) => Math.round(n * 10) / 10;
-  return (
-    <svg viewBox="0 0 480 480" className="h-auto w-full max-w-[440px]" aria-hidden="true">
-      <circle cx={CENTER.x} cy={CENTER.y} r="120" className="fill-none stroke-foreground/[0.06]" />
-      <circle cx={CENTER.x} cy={CENTER.y} r="196" className="fill-none stroke-foreground/[0.05]" />
-      <g className="stroke-foreground/20" strokeWidth="1">
-        {HOSTS.map((h) => (
-          <line key={`c${h.x}`} x1={CENTER.x} y1={CENTER.y} x2={round(h.x)} y2={round(h.y)} />
-        ))}
-        {ENDPOINTS.map((e) => (
-          <line
-            key={`l${e.x}`}
-            x1={round(HOSTS[e.host].x)}
-            y1={round(HOSTS[e.host].y)}
-            x2={round(e.x)}
-            y2={round(e.y)}
-            className={e.finding ? "stroke-signal/60" : undefined}
-          />
-        ))}
-      </g>
-      {ENDPOINTS.map((e, i) => (
-        <g key={`e${e.x}`} className="auth-node" style={{ animationDelay: `${400 + i * 45}ms` }}>
-          {e.finding && <circle cx={round(e.x)} cy={round(e.y)} r="13" className="fill-signal/15" />}
-          <circle
-            cx={round(e.x)}
-            cy={round(e.y)}
-            r={e.finding ? 5 : 3.5}
-            className={e.finding ? "fill-signal" : "fill-foreground/45"}
-          />
-        </g>
-      ))}
-      {HOSTS.map((h, i) => (
-        <circle
-          key={`h${h.x}`}
-          cx={round(h.x)}
-          cy={round(h.y)}
-          r="6.5"
-          className="auth-node fill-background stroke-foreground/70"
-          strokeWidth="1.5"
-          style={{ animationDelay: `${120 + i * 50}ms` }}
-        />
-      ))}
-      <circle cx={CENTER.x} cy={CENTER.y} r="9" className="fill-foreground" />
-      <circle cx={CENTER.x} cy={CENTER.y} r="16" className="fill-none stroke-foreground/30" />
-    </svg>
-  );
-}
-
-// Shared frame of the sign-in and first-run pages: the night panel with the scope map on the left
-// (always dark, in both modes), the form on the right.
+// Shared frame of the sign-in and first-run pages, after the VisioNet Mantis mockup (v3.4): the
+// circuit-board photograph under a navy wash, the VisioNet logotype on top, the Mantis mark and
+// name on the left, and the form in a frosted card on the right. The backdrop is navy in both
+// modes; only the card follows light or night.
 export function AuthShell({ children }: { readonly children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh bg-background">
-      <aside className="dark relative hidden border-r border-border w-[44%] max-w-[640px] flex-col justify-between overflow-hidden bg-background p-10 text-foreground lg:flex">
-        <Wordmark />
-        <div className="flex justify-center">
-          <ScopeMap />
-        </div>
-        <div className="space-y-5">
-          <p className="max-w-[24ch] font-display text-[2rem] leading-[1.15] tracking-[-0.015em]">
-            {APP_CONFIG.meta.description}
-          </p>
-          <p className="text-muted-foreground text-xs">{APP_CONFIG.copyright}</p>
-        </div>
-      </aside>
+    <div className="relative isolate min-h-dvh overflow-hidden bg-[#161f31] text-[#e9d9ca]">
+      <div
+        aria-hidden="true"
+        className="-z-20 fixed inset-[-4%] bg-center bg-cover"
+        style={{ backgroundImage: "url(/brand/login-bg.jpg)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="-z-10 fixed inset-0"
+        style={{
+          background:
+            "radial-gradient(60% 70% at 14% 48%, rgb(22 31 49 / 0.9), rgb(22 31 49 / 0.35) 62%, transparent 78%), linear-gradient(180deg, rgb(22 31 49 / 0.55), transparent 22%, transparent 80%, rgb(22 31 49 / 0.7))",
+        }}
+      />
 
-      <main className="relative flex flex-1 flex-col">
-        <div className="flex items-center justify-between p-4 lg:justify-end">
-          <Wordmark className="lg:hidden" />
-          <ThemeToggle />
-        </div>
-        <div className="flex flex-1 items-center justify-center px-6 pb-16 sm:px-10">
-          <div className="w-full max-w-sm">{children}</div>
-        </div>
-        <p className="px-6 pb-6 text-center text-muted-foreground text-xs lg:hidden">{APP_CONFIG.copyright}</p>
-      </main>
+      <div className="grid min-h-dvh grid-cols-1 gap-x-[clamp(24px,6vw,96px)] gap-y-6 px-[clamp(20px,6vw,96px)] py-[clamp(20px,4vw,48px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,430px)] lg:grid-rows-[auto_1fr_auto]">
+        <header className="col-span-full flex items-center justify-between">
+          <VisioNetLogo className="w-[150px] text-[#e9d9ca]" />
+          <div className="flex items-center gap-3">
+            <span className="hidden items-center gap-2 font-semibold text-[13px] sm:inline-flex">
+              <i className="auth-ping size-2 rounded-full bg-[#f4721e]" />
+              {t("Security testing platform")}
+            </span>
+            <ThemeToggle className="text-[#e9d9ca] hover:bg-white/10 hover:text-white" />
+          </div>
+        </header>
+
+        <section className="self-center py-2 lg:col-start-1 lg:row-start-2 lg:py-8">
+          <div className="flex items-center">
+            <MantisMark className="size-[clamp(64px,11vw,148px)] drop-shadow-[0_14px_22px_rgb(0_0_0/0.45)]" />
+            <span className="auth-sheen pr-1 pb-[0.1em] font-extrabold text-[clamp(56px,10vw,132px)] leading-none tracking-[-0.04em]">
+              mantis
+            </span>
+            <span className="mb-[clamp(28px,4.3vw,58px)] ml-[clamp(-18px,-1.5vw,-10px)] grid size-[30px] place-items-center self-end rounded-[9px] bg-[#f4721e] font-extrabold text-[12px] text-white">
+              AI
+            </span>
+          </div>
+          <p className="mt-[18px] max-w-[440px] text-[#c5cddc] text-[15px] sm:text-[17px]">
+            {t("Autonomous security testing that asks before it acts.")}
+            <br />
+            {t("Plan, run and review every engagement from one console.")}
+          </p>
+        </section>
+
+        <main className="auth-card auth-rise w-full max-w-[460px] self-center justify-self-center rounded-[24px] bg-[rgb(249_244_238/0.86)] px-6 py-7 text-foreground shadow-[0_34px_70px_-34px_rgb(42_56_82/0.6),inset_0_0_0_1px_rgb(233_217_202/0.95)] backdrop-blur-xl backdrop-saturate-[1.2] sm:px-8 sm:pt-[34px] sm:pb-[30px] lg:col-start-2 lg:row-start-2 lg:max-w-none dark:bg-[rgb(26_33_48/0.86)] dark:shadow-[0_34px_70px_-34px_rgb(0_0_0/0.7),inset_0_0_0_1px_rgb(255_255_255/0.08)]">
+          {children}
+        </main>
+
+        <footer className="col-span-full flex flex-wrap justify-between gap-3 self-end text-[#8b93a3] text-[12.5px]">
+          <span>{APP_CONFIG.copyright}</span>
+          <span>v{APP_CONFIG.version}</span>
+        </footer>
+      </div>
     </div>
   );
 }
 
-// Title block shared by both auth pages, in the display serif.
+// Card header shared by both auth pages: the mark, the title and one line under it.
 export function AuthHeading({ title, children }: { readonly title: string; readonly children?: ReactNode }) {
   return (
-    <div className="mb-8 space-y-3">
-      <h1 className="font-display text-[2.25rem] font-medium leading-[1.1] tracking-[-0.02em]">{title}</h1>
-      {children && <p className="text-muted-foreground leading-relaxed">{children}</p>}
+    <div className="mb-6 flex items-center gap-3">
+      <MantisMark className="size-11" />
+      <div className="space-y-0.5">
+        <h1 className="font-extrabold text-2xl leading-[1.15] tracking-[-0.02em]">{title}</h1>
+        {children && <p className="text-muted-foreground text-sm leading-snug">{children}</p>}
+      </div>
     </div>
   );
 }
+
+// The sign-in button of the mockup: full-width orange, taller than the default large size.
+export const AUTH_SUBMIT_CLASS =
+  "mt-2 h-[52px] w-full rounded-[13px] font-bold text-base shadow-[0_12px_26px_-12px_rgb(244_114_30/0.9)]";
