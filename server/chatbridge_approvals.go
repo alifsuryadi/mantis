@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/chatbridge"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/alifsuryadi/telisik/chatbridge"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // Remote approvals of the chat bridges (issue #5, part 3). A pending

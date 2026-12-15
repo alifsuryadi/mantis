@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 // The activity stream must open (first flushed bytes) before it replays task

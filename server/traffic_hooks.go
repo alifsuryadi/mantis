@@ -12,9 +12,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/traffic"
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/telisik/traffic/rewrite"
 )
 
 // --- capture-proxy constrained Go tampering hooks (P4.2) ---

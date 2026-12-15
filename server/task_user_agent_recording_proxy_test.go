@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/telisik/traffic"
 )
 
 func recordingProxyTestAddr(t *testing.T) string {

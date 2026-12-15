@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/llmpolicy"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/llmpolicy"
+	"github.com/alifsuryadi/telisik/traffic"
 )
 
 // DTO/serialization layer: each handler emits EXACTLY the frontend's spec shapes

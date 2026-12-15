@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 const blueExtraBody = `{"access_programs":{"cyber":"daybreak_blue"}}`

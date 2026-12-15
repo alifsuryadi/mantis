@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/traffic"
 )
 
 func TestGetTrafficRewrittenFlagAndFilter(t *testing.T) {

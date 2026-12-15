@@ -12,8 +12,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/artex/archivestore"
-	pgdb "github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/archivestore"
+	pgdb "github.com/alifsuryadi/telisik/db"
 )
 
 // Recreate persisted states at operation boundaries, then run the same recovery

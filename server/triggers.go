@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 // ---------- P3 agent triggers (custom agents only) ----------

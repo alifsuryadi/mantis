@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 func TestSSRFVerificationURLValidation(t *testing.T) {

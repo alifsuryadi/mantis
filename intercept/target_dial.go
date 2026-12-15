@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 // The HTTP clients the platform owns (WebFetch and the custom http tool)

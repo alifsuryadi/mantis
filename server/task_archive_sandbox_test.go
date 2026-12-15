@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"testing"
 
-	pgdb "github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
+	pgdb "github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 type archiveSandboxClient struct {

@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/llmrec"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/transcript"
+	"github.com/alifsuryadi/nalar/llm"
+	"github.com/alifsuryadi/nalar/transcript"
+	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/llmrec"
 )
 
 // Full chain against a real PG: Recorder → norma provider → capturing transport

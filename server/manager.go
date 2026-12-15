@@ -19,17 +19,17 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/config"
-	pgdb "github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/enrich"
-	"github.com/Autumn-27/artex/guard"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/artex/traffic"
-	"github.com/Autumn-27/artex/traffic/rewrite"
-	actool "github.com/Autumn-27/norma/tool"
+	actool "github.com/alifsuryadi/nalar/tool"
+	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/telisik/config"
+	pgdb "github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/telisik/enrich"
+	"github.com/alifsuryadi/telisik/guard"
+	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/telisik/traffic/rewrite"
 )
 
 // Task is one engagement: a description + goal + its own exploration store,

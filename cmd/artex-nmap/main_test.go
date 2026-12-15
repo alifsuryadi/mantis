@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 type syncBuf struct {

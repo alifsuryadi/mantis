@@ -1,9 +1,9 @@
-module github.com/Autumn-27/artex
+module github.com/alifsuryadi/telisik
 
 go 1.26.11
 
 require (
-	github.com/Autumn-27/norma v0.4.11
+	github.com/alifsuryadi/nalar v0.5.0
 	github.com/andybalholm/brotli v1.3.0
 	github.com/aws/aws-sdk-go-v2 v1.49.1
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30
@@ -76,4 +76,6 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 )
 
-replace github.com/Autumn-27/norma => github.com/BaaRai/Norma v0.4.14
+// TEMPORARY: local checkout until github.com/alifsuryadi/nalar v0.5.0 is pushed.
+// Remove this replace line after the push, then run: go mod tidy
+replace github.com/alifsuryadi/nalar => ../nalar

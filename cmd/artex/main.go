@@ -22,13 +22,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/internal/vedascatalog"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/artex/server"
+	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/telisik/config"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/telisik/internal/vedascatalog"
+	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/telisik/server"
 )
 
 // configSnapshot is the single startup log line describing the effective

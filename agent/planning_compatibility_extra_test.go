@@ -3,8 +3,8 @@ package agent
 import (
 	"context"
 	"errors"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/nalar/llm"
+	"github.com/alifsuryadi/telisik/db"
 	"testing"
 	"time"
 )

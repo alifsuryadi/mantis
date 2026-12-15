@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 func TestEgressDenialsKeepsLastDecisionAndMarksGrants(t *testing.T) {
