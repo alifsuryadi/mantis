@@ -2970,5 +2970,9 @@
   "{shown} of {total}": "{shown} sur {total}",
   "Companies, their asset scope, and every asset agents found.": "Les entreprises, leur périmètre d'actifs et tous les actifs trouvés par les agents.",
   "Search company name or scope": "Rechercher un nom d'entreprise ou un périmètre",
-  "No companies match the search.": "Aucune entreprise ne correspond à la recherche."
+  "No companies match the search.": "Aucune entreprise ne correspond à la recherche.",
+  "Path": "Chemin",
+  "Response content": "Contenu de la réponse",
+  "Filter by host": "Filtrer par hôte",
+  "Filters apply as you type.": "Les filtres s'appliquent pendant la saisie."
 }

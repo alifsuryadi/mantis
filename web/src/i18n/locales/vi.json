@@ -2970,5 +2970,9 @@
   "{shown} of {total}": "{shown} / {total}",
   "Companies, their asset scope, and every asset agents found.": "Các công ty, phạm vi tài sản của họ và mọi tài sản mà agent tìm thấy.",
   "Search company name or scope": "Tìm theo tên công ty hoặc phạm vi",
-  "No companies match the search.": "Không có công ty nào khớp với tìm kiếm."
+  "No companies match the search.": "Không có công ty nào khớp với tìm kiếm.",
+  "Path": "Đường dẫn",
+  "Response content": "Nội dung phản hồi",
+  "Filter by host": "Lọc theo host",
+  "Filters apply as you type.": "Bộ lọc được áp dụng ngay khi bạn gõ."
 }

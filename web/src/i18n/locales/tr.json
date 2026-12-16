@@ -2970,5 +2970,9 @@
   "{shown} of {total}": "{total} içinden {shown}",
   "Companies, their asset scope, and every asset agents found.": "Şirketler, varlık kapsamları ve ajanların bulduğu tüm varlıklar.",
   "Search company name or scope": "Şirket adı veya kapsam ara",
-  "No companies match the search.": "Aramayla eşleşen şirket yok."
+  "No companies match the search.": "Aramayla eşleşen şirket yok.",
+  "Path": "Yol",
+  "Response content": "Yanıt içeriği",
+  "Filter by host": "Ana bilgisayara göre filtrele",
+  "Filters apply as you type.": "Filtreler siz yazarken uygulanır."
 }

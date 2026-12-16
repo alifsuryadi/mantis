@@ -2970,5 +2970,9 @@
   "{shown} of {total}": "{shown} / {total}",
   "Companies, their asset scope, and every asset agents found.": "公司、其资产范围，以及智能体发现的所有资产。",
   "Search company name or scope": "搜索公司名称或范围",
-  "No companies match the search.": "没有与搜索匹配的公司。"
+  "No companies match the search.": "没有与搜索匹配的公司。",
+  "Path": "路径",
+  "Response content": "响应内容",
+  "Filter by host": "按主机筛选",
+  "Filters apply as you type.": "输入时即应用筛选。"
 }

@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import {
+  ActivityIcon,
   ArrowDownWideNarrowIcon,
   ArrowUpNarrowWideIcon,
   ChevronLeftIcon,
@@ -10,16 +11,26 @@ import {
   DownloadIcon,
   EraserIcon,
   FilterXIcon,
+  LinkIcon,
   ListChecksIcon,
   Loader2Icon,
-  RadioTowerIcon,
   SearchIcon,
+  SlidersHorizontalIcon,
   Trash2Icon,
   UploadIcon,
+  WrenchIcon,
   XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
+import {
+  CONSOLE_TABLE_CLASS,
+  LINE_TAB_CLASS,
+  LINE_TABS_LIST_CLASS,
+  MethodBadge,
+  TABLE_SCROLL_CLASS,
+  TabCount,
+} from "@/components/console-ui";
 import { HttpCodeBlock } from "@/components/http-code-block";
 import { LinkTrafficDialog } from "@/components/link-traffic-dialog";
 import { PageTitle } from "@/components/page-title";
@@ -38,10 +49,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { SortableHead } from "@/components/ui/sortable-head";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -62,9 +75,9 @@ import { StreamMessagesPanel } from "./_components/stream-messages";
 import { TamperHooksPanel } from "./_components/tamper-hooks-panel";
 import { createTrafficPageState, trafficPageReducer } from "./_state/traffic-page.reducer";
 
-function MethodBadge({ method }: { method: string }) {
-  return <Badge className="shrink-0 font-mono">{method}</Badge>;
-}
+// Header buttons and the small buttons of the table's second toolbar row.
+const HEADER_BUTTON_CLASS = "h-9 rounded-[10px] px-3.5 font-bold text-[13px]";
+const SMALL_BUTTON_CLASS = "h-8 rounded-[9px] px-2.5 font-semibold text-[12.5px]";
 
 // Older captures may predate Host persistence because net/http keeps Host
 // outside Request.Header. Fill it for display while newly recorded traffic is
@@ -156,6 +169,15 @@ export default function TrafficPage() {
   // datetime-local uses the operator's timezone; the API always receives an explicit UTC offset.
   const since = applied.since ? new Date(applied.since).toISOString() : "";
   const until = applied.until ? new Date(applied.until).toISOString() : "";
+  const [advancedOpen, setAdvancedOpen] = React.useState(false);
+  // Filters that live in the Advanced filters drawer, for the count on its button.
+  const advancedCount = [
+    applied.body,
+    applied.path,
+    applied.respMin || applied.respMax,
+    applied.since,
+    applied.until,
+  ].filter(Boolean).length;
   const hasAdvancedFilter =
     Boolean(applied.body || applied.path || applied.respMin || applied.respMax || applied.since || applied.until) ||
     filters.status !== "all" ||
@@ -404,32 +426,32 @@ export default function TrafficPage() {
   const rangeEnd = page * size + exchanges.length;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
+    <div className="flex min-h-0 flex-1 flex-col gap-4 md:gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-3.5">
+        <div className="min-w-0">
           <PageTitle>{t("Traffic")}</PageTitle>
-          <p className="text-muted-foreground text-sm">{t("Global recording proxy · all HTTP traffic")}</p>
-        </div>
-        <div className="flex min-w-0 flex-wrap items-center justify-end gap-4 text-sm">
-          <span
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium",
-              traffic?.enabled
-                ? "border-emerald-500/20 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                : "border-transparent bg-muted text-muted-foreground",
-            )}
-          >
-            <RadioTowerIcon className="size-3.5" />
-            {traffic?.enabled ? t("Recording") : t("Disabled")}
-          </span>
-          {traffic?.proxy && (
-            <span title={traffic.proxy} className="max-w-full truncate font-mono text-xs text-muted-foreground">
-              {traffic.proxy}
+          <p className="mt-2 text-[14.5px] text-muted-foreground">{t("Global recording proxy · all HTTP traffic")}</p>
+          <div className="mt-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-muted-foreground">
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] font-semibold text-[12px]",
+                traffic?.enabled ? "bg-primary/12 text-primary dark:bg-primary/18" : "bg-muted text-muted-foreground",
+              )}
+            >
+              <i aria-hidden className={cn("size-1.5 rounded-full bg-current", traffic?.enabled && "auth-ping")} />
+              {traffic?.enabled ? t("Recording") : t("Disabled")}
             </span>
-          )}
-          <span className="whitespace-nowrap text-xs text-muted-foreground tabular-nums">
-            {t("{count} records", { count: traffic?.count ?? 0 })}
-          </span>
+            {traffic?.proxy && (
+              <span title={traffic.proxy} className="max-w-full truncate font-mono text-[12.5px] text-foreground/80">
+                {traffic.proxy}
+              </span>
+            )}
+            <span className="whitespace-nowrap tabular-nums">
+              {t("{count} records", { count: traffic?.count ?? 0 })}
+            </span>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
           <input
             ref={harInputRef}
             type="file"
@@ -439,22 +461,20 @@ export default function TrafficPage() {
           />
           <Button
             variant="outline"
-            size="sm"
-            className="h-8"
+            className={HEADER_BUTTON_CLASS}
             disabled={harImporting}
             onClick={() => harInputRef.current?.click()}
           >
-            {harImporting ? <Loader2Icon className="size-3.5 animate-spin" /> : <UploadIcon className="size-3.5" />}
+            {harImporting ? <Loader2Icon className="animate-spin" /> : <UploadIcon />}
             {harImporting ? t("Importing HAR…") : t("Import HAR")}
           </Button>
           <Button
             variant="outline"
-            size="sm"
-            className="h-8"
+            className={HEADER_BUTTON_CLASS}
             disabled={harExporting || !traffic?.count}
             onClick={() => void handleHarExport()}
           >
-            {harExporting ? <Loader2Icon className="size-3.5 animate-spin" /> : <DownloadIcon className="size-3.5" />}
+            {harExporting ? <Loader2Icon className="animate-spin" /> : <DownloadIcon />}
             {harExporting ? t("Exporting HAR…") : t("Export HAR")}
           </Button>
         </div>
@@ -465,9 +485,16 @@ export default function TrafficPage() {
         onValueChange={(v) => dispatch({ type: "fieldsChanged", patch: { viewTab: v as "exchanges" | "hooks" } })}
         className="flex min-h-0 flex-1 flex-col gap-4"
       >
-        <TabsList className="w-fit">
-          <TabsTrigger value="exchanges">{t("Exchanges")}</TabsTrigger>
-          <TabsTrigger value="hooks">{t("Hooks")}</TabsTrigger>
+        <TabsList variant="line" className={LINE_TABS_LIST_CLASS}>
+          <TabsTrigger value="exchanges" className={LINE_TAB_CLASS}>
+            <ActivityIcon />
+            {t("Exchanges")}
+            <TabCount value={traffic?.count ?? null} />
+          </TabsTrigger>
+          <TabsTrigger value="hooks" className={LINE_TAB_CLASS}>
+            <WrenchIcon />
+            {t("Hooks")}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="hooks" className="mt-0 flex min-h-0 flex-1 flex-col gap-4">
@@ -525,447 +552,522 @@ export default function TrafficPage() {
             </Alert>
           ) : null}
 
-          {/* Toolbar */}
-          <div className="flex flex-wrap items-center gap-2">
-            <Popover
-              open={hostPicker.open}
-              onOpenChange={(open) => dispatch({ type: "hostPickerChanged", patch: { open } })}
-            >
-              <PopoverTrigger asChild>
-                <Button variant="outline" size="sm" className="h-8">
-                  <ListChecksIcon className="size-3.5" />
-                  {selectedHosts.length > 0
-                    ? t("Select targets ({count})", { count: selectedHosts.length })
-                    : t("Select targets…")}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent
-                className="w-[calc(100vw-2rem)] p-0 data-open:animate-none data-closed:animate-none sm:w-80"
-                align="start"
-                collisionPadding={16}
-              >
-                <div className="flex items-center justify-between border-b px-3 py-2">
-                  <span className="text-xs font-medium text-muted-foreground">{t("Batch delete by target")}</span>
-                  <div className="flex items-center gap-1">
-                    {hosts.length > 0 && (
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon-xs"
-                            onClick={() => dispatch({ type: "hostCountSortToggled" })}
-                            aria-label={
-                              hostPicker.countSortDirection === "desc"
-                                ? t("Packet count is currently descending; click to switch to ascending")
-                                : t("Packet count is currently ascending; click to switch to descending")
-                            }
-                          >
-                            {hostPicker.countSortDirection === "desc" ? (
-                              <ArrowDownWideNarrowIcon />
-                            ) : (
-                              <ArrowUpNarrowWideIcon />
-                            )}
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          {hostPicker.countSortDirection === "desc"
-                            ? t("By packet count, descending")
-                            : t("By packet count, ascending")}
-                        </TooltipContent>
-                      </Tooltip>
-                    )}
-                    {hosts.length > 0 && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 px-2 text-xs"
-                        onClick={() =>
-                          dispatch({
-                            type: "hostPickerChanged",
-                            patch: { selected: allSelected ? [] : hosts.map((h) => h.host) },
-                          })
-                        }
-                      >
-                        {allSelected ? t("Clear all") : t("Select all")}
-                      </Button>
-                    )}
-                  </div>
-                </div>
-                <div className="max-h-64 overflow-y-auto">
-                  {hosts.length === 0 ? (
-                    <div className="px-3 py-6 text-center text-xs text-muted-foreground">{t("No traffic records")}</div>
-                  ) : (
-                    sortedHosts.map((h, index) => (
-                      <label
-                        key={h.host}
-                        htmlFor={`traffic-host-${index}`}
-                        className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-xs hover:bg-accent"
-                      >
-                        <Checkbox
-                          id={`traffic-host-${index}`}
-                          checked={selectedHosts.includes(h.host)}
-                          onCheckedChange={() => dispatch({ type: "hostToggled", host: h.host })}
-                        />
-                        <span className="truncate font-mono">{h.host}</span>
-                        <span className="ml-auto shrink-0 tabular-nums text-muted-foreground">{h.count}</span>
-                      </label>
-                    ))
-                  )}
-                </div>
-                <div className="border-t p-2">
-                  <Button
-                    variant="destructive"
-                    size="sm"
-                    className="w-full"
-                    disabled={selectedHosts.length === 0}
-                    onClick={() => {
-                      dispatch({ type: "deleteRequested", mode: "selected" });
-                      dispatch({ type: "hostPickerChanged", patch: { open: false } });
-                    }}
-                  >
-                    {t("Delete selected ({count})", { count: selectedHosts.length })}
-                  </Button>
-                </div>
-              </PopoverContent>
-            </Popover>
-            <div className="relative w-48">
+          {/* Desktop: the card fills the screen and the table scrolls inside it. Phones: the toolbars take most of
+          the height, so the card grows with its content and the table scrolls up to 70% of the screen. */}
+          <Card className="flex flex-col gap-0 py-0 md:h-[calc(100vh-20rem)] md:min-h-[26rem]">
+            {/* Filters */}
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5 border-b px-4 py-3.5 *:data-[slot=select-trigger]:h-9! *:data-[slot=select-trigger]:rounded-[10px] *:data-[slot=select-trigger]:text-[13px]">
+              <InputGroup className="h-10 w-full rounded-[11px] sm:max-w-[220px]">
+                <InputGroupInput
+                  type="search"
+                  value={filters.input.query}
+                  onChange={(e) => dispatch({ type: "filterInputChanged", field: "query", value: e.target.value })}
+                  placeholder={t("Search everything (URL / method / type / status…)")}
+                  aria-label={t("Search everything (URL / method / type / status…)")}
+                />
+                <InputGroupAddon>
+                  <SearchIcon aria-hidden="true" />
+                </InputGroupAddon>
+              </InputGroup>
               <Input
                 placeholder="host…"
+                aria-label={t("Filter by host")}
                 value={filters.input.host}
                 onChange={(e) => dispatch({ type: "filterInputChanged", field: "host", value: e.target.value })}
-                className="h-8"
+                className="h-9 w-full rounded-[10px] font-mono text-[13px] sm:w-32"
               />
+              <Select value={filters.method} onValueChange={(method) => dispatch({ type: "methodChanged", method })}>
+                <SelectTrigger size="sm" className="w-32" aria-label={t("Method")}>
+                  <SelectValue placeholder={t("Method")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("All methods")}</SelectItem>
+                  {METHODS.map((m) => (
+                    <SelectItem key={m} value={m}>
+                      {m}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select
+                value={filters.status}
+                onValueChange={(status) => dispatch({ type: "statusFilterChanged", status })}
+              >
+                <SelectTrigger size="sm" className="w-32" aria-label={t("Status")}>
+                  <SelectValue placeholder={t("Status")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("All statuses")}</SelectItem>
+                  {STATUS_BUCKETS.map((s) => (
+                    <SelectItem key={s} value={s}>
+                      {s}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select
+                value={filters.rewritten}
+                onValueChange={(rewritten) => dispatch({ type: "rewrittenFilterChanged", rewritten })}
+              >
+                <SelectTrigger size="sm" className="w-32" aria-label={t("Rewritten")}>
+                  <SelectValue placeholder={t("Rewritten")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("All traffic")}</SelectItem>
+                  <SelectItem value="rewritten">{t("Rewritten")}</SelectItem>
+                  <SelectItem value="original">{t("Original")}</SelectItem>
+                </SelectContent>
+              </Select>
+              <span className="text-[13px] text-muted-foreground tabular-nums">
+                {t("{shown} of {total}", { shown: total, total: traffic?.count ?? 0 })}
+              </span>
+              <div className="ml-auto flex items-center gap-2">
+                {hasAdvancedFilter ? (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-9 rounded-[10px] text-muted-foreground hover:text-foreground"
+                    title={t("Clear filters")}
+                    aria-label={t("Clear filters")}
+                    onClick={() => dispatch({ type: "advancedFiltersCleared" })}
+                  >
+                    <FilterXIcon />
+                  </Button>
+                ) : null}
+                <Button
+                  variant="outline"
+                  className="h-9 rounded-[10px] px-3 font-semibold text-[13px]"
+                  aria-expanded={advancedOpen}
+                  onClick={() => setAdvancedOpen(true)}
+                >
+                  <SlidersHorizontalIcon />
+                  {t("Advanced filters")}
+                  {advancedCount > 0 ? (
+                    <span className="rounded-full bg-primary/15 px-1.5 py-px font-normal text-[11.5px] text-primary tabular-nums">
+                      {advancedCount}
+                    </span>
+                  ) : null}
+                </Button>
+              </div>
             </div>
-            <Button
-              variant="destructive"
-              size="sm"
-              className="h-8"
-              disabled={!applied.host || deleting}
-              title={applied.host ? undefined : t("Select a target on the left or enter a host first")}
-              onClick={() => dispatch({ type: "deleteRequested", mode: "filter" })}
-            >
-              <Trash2Icon className="size-3.5" />
-              {t("Delete this target")}
-            </Button>
-            {/* Outline rather than a second destructive button: this one ignores every
-            filter, so it must not look one mis-click away from "Delete this target". */}
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
-              disabled={!traffic?.count || deleting}
-              title={traffic?.count ? t("Delete all traffic and compact storage") : t("No traffic records yet")}
-              onClick={() => dispatch({ type: "deleteRequested", mode: "all" })}
-            >
-              <EraserIcon className="size-3.5" />
-              {t("Purge all")}
-            </Button>
-            <div className="relative max-w-sm flex-1">
-              <SearchIcon className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder={t("Search everything (URL / method / type / status…)")}
-                value={filters.input.query}
-                onChange={(e) => dispatch({ type: "filterInputChanged", field: "query", value: e.target.value })}
-                className="h-8 pl-8"
-              />
-            </div>
-            <Select value={filters.method} onValueChange={(method) => dispatch({ type: "methodChanged", method })}>
-              <SelectTrigger size="sm" className="w-32">
-                <SelectValue placeholder={t("Method")} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("All methods")}</SelectItem>
-                {METHODS.map((m) => (
-                  <SelectItem key={m} value={m}>
-                    {m}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select
-              value={String(size)}
-              onValueChange={(v) => dispatch({ type: "pagination/sizeChanged", size: Number(v) })}
-            >
-              <SelectTrigger size="sm" className="w-28">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {PAGE_SIZES.map((n) => (
-                  <SelectItem key={n} value={String(n)}>
-                    {t("{count} / page", { count: n })}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
 
-            <div className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
+            {/* Selection and clean-up */}
+            <div className="flex shrink-0 flex-wrap items-center gap-2 border-b bg-muted/35 px-4 py-2 text-[13px]">
+              <span className="text-muted-foreground tabular-nums">
+                {t("{count} flows selected", { count: selectedFlows.size })}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                className={SMALL_BUTTON_CLASS}
+                disabled={selectedFlows.size === 0}
+                onClick={() => dispatch({ type: "fieldsChanged", patch: { linking: true } })}
+              >
+                <LinkIcon className="size-3.5" />
+                {t("Link to finding")}
+              </Button>
+              {selectedFlows.size > 0 ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={SMALL_BUTTON_CLASS}
+                  onClick={() => dispatch({ type: "selection/cleared" })}
+                >
+                  {t("Clear selection")}
+                </Button>
+              ) : null}
+              <div className="ml-auto flex flex-wrap items-center gap-2">
+                <Popover
+                  open={hostPicker.open}
+                  onOpenChange={(open) => dispatch({ type: "hostPickerChanged", patch: { open } })}
+                >
+                  <PopoverTrigger asChild>
+                    <Button variant="outline" size="sm" className={SMALL_BUTTON_CLASS}>
+                      <ListChecksIcon className="size-3.5" />
+                      {selectedHosts.length > 0
+                        ? t("Select targets ({count})", { count: selectedHosts.length })
+                        : t("Select targets…")}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent
+                    className="w-[calc(100vw-2rem)] p-0 data-open:animate-none data-closed:animate-none sm:w-80"
+                    align="start"
+                    collisionPadding={16}
+                  >
+                    <div className="flex items-center justify-between border-b px-3 py-2">
+                      <span className="text-xs font-medium text-muted-foreground">{t("Batch delete by target")}</span>
+                      <div className="flex items-center gap-1">
+                        {hosts.length > 0 && (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="icon-xs"
+                                onClick={() => dispatch({ type: "hostCountSortToggled" })}
+                                aria-label={
+                                  hostPicker.countSortDirection === "desc"
+                                    ? t("Packet count is currently descending; click to switch to ascending")
+                                    : t("Packet count is currently ascending; click to switch to descending")
+                                }
+                              >
+                                {hostPicker.countSortDirection === "desc" ? (
+                                  <ArrowDownWideNarrowIcon />
+                                ) : (
+                                  <ArrowUpNarrowWideIcon />
+                                )}
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              {hostPicker.countSortDirection === "desc"
+                                ? t("By packet count, descending")
+                                : t("By packet count, ascending")}
+                            </TooltipContent>
+                          </Tooltip>
+                        )}
+                        {hosts.length > 0 && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-6 px-2 text-xs"
+                            onClick={() =>
+                              dispatch({
+                                type: "hostPickerChanged",
+                                patch: { selected: allSelected ? [] : hosts.map((h) => h.host) },
+                              })
+                            }
+                          >
+                            {allSelected ? t("Clear all") : t("Select all")}
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                    <div className="max-h-64 overflow-y-auto">
+                      {hosts.length === 0 ? (
+                        <div className="px-3 py-6 text-center text-xs text-muted-foreground">
+                          {t("No traffic records")}
+                        </div>
+                      ) : (
+                        sortedHosts.map((h, index) => (
+                          <label
+                            key={h.host}
+                            htmlFor={`traffic-host-${index}`}
+                            className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-xs hover:bg-accent"
+                          >
+                            <Checkbox
+                              id={`traffic-host-${index}`}
+                              checked={selectedHosts.includes(h.host)}
+                              onCheckedChange={() => dispatch({ type: "hostToggled", host: h.host })}
+                            />
+                            <span className="truncate font-mono">{h.host}</span>
+                            <span className="ml-auto shrink-0 tabular-nums text-muted-foreground">{h.count}</span>
+                          </label>
+                        ))
+                      )}
+                    </div>
+                    <div className="border-t p-2">
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        className="w-full"
+                        disabled={selectedHosts.length === 0}
+                        onClick={() => {
+                          dispatch({ type: "deleteRequested", mode: "selected" });
+                          dispatch({ type: "hostPickerChanged", patch: { open: false } });
+                        }}
+                      >
+                        {t("Delete selected ({count})", { count: selectedHosts.length })}
+                      </Button>
+                    </div>
+                  </PopoverContent>
+                </Popover>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  className={SMALL_BUTTON_CLASS}
+                  disabled={!applied.host || deleting}
+                  title={applied.host ? undefined : t("Select a target on the left or enter a host first")}
+                  onClick={() => dispatch({ type: "deleteRequested", mode: "filter" })}
+                >
+                  <Trash2Icon className="size-3.5" />
+                  {t("Delete this target")}
+                </Button>
+                {/* Outline rather than a second destructive button: this one ignores every
+                filter, so it must not look one mis-click away from "Delete this target". */}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className={cn(SMALL_BUTTON_CLASS, "text-destructive hover:bg-destructive/10 hover:text-destructive")}
+                  disabled={!traffic?.count || deleting}
+                  title={traffic?.count ? t("Delete all traffic and compact storage") : t("No traffic records yet")}
+                  onClick={() => dispatch({ type: "deleteRequested", mode: "all" })}
+                >
+                  <EraserIcon className="size-3.5" />
+                  {t("Purge all")}
+                </Button>
+              </div>
+            </div>
+
+            {/* History table */}
+            <div className={cn(TABLE_SCROLL_CLASS, "max-md:max-h-[70vh]")}>
+              <Table className={cn(CONSOLE_TABLE_CLASS, "min-w-[64rem]")}>
+                <TableHeader className="sticky top-0 z-10">
+                  <TableRow>
+                    <TableHead className="w-12 pr-0!">
+                      <Checkbox
+                        aria-label={t("Select this page's traffic")}
+                        checked={exchanges.length > 0 && exchanges.every((e) => selectedFlows.has(e.id))}
+                        onCheckedChange={(checked) =>
+                          dispatch({
+                            type: "flowsSelectionChanged",
+                            ids: exchanges.map((e) => e.id),
+                            checked: checked === true,
+                          })
+                        }
+                      />
+                    </TableHead>
+                    <SortableHead
+                      field="ts"
+                      label={t("Time")}
+                      activeField={sort.field}
+                      direction={sort.direction}
+                      onSort={toggleSort}
+                      className="w-40"
+                    />
+                    <TableHead className="w-40">{t("Host")}</TableHead>
+                    <TableHead className="w-24">{t("Method")}</TableHead>
+                    <TableHead>URL</TableHead>
+                    <SortableHead
+                      field="status"
+                      label={t("Status")}
+                      activeField={sort.field}
+                      direction={sort.direction}
+                      onSort={toggleSort}
+                      className="w-24"
+                    />
+                    <TableHead className="w-36">Content-Type</TableHead>
+                    <SortableHead
+                      field="resp_len"
+                      label={t("Response size")}
+                      activeField={sort.field}
+                      direction={sort.direction}
+                      onSort={toggleSort}
+                      align="right"
+                      className="w-32 text-right"
+                    />
+                    <TableHead className="w-10 pl-0!">
+                      <span className="sr-only">{t("Open")}</span>
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {exchanges.map((e) => (
+                    <TableRow
+                      key={e.id}
+                      className={cn("cursor-pointer", selected?.id === e.id && "bg-primary/8!")}
+                      onClick={() => selectExchange(e)}
+                    >
+                      <TableCell className="pr-0!">
+                        <Checkbox
+                          aria-label={t("Select traffic {id}", { id: e.id })}
+                          checked={selectedFlows.has(e.id)}
+                          onClick={(event) => event.stopPropagation()}
+                          onCheckedChange={(checked) =>
+                            dispatch({ type: "flowsSelectionChanged", ids: [e.id], checked: checked === true })
+                          }
+                        />
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-[13px] text-muted-foreground tabular-nums">
+                        {formatShortDateTime(e.ts)}
+                      </TableCell>
+                      <TableCell className="max-w-0 truncate font-mono text-[13px]" title={e.host}>
+                        {e.host}
+                      </TableCell>
+                      <TableCell>
+                        <MethodBadge method={e.method} />
+                      </TableCell>
+                      <TableCell className="max-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="min-w-0 truncate font-mono text-[12.5px]" title={e.url}>
+                            {e.url}
+                          </span>
+                          {e.rewritten ? (
+                            <span className="shrink-0 rounded-full bg-amber-500/12 px-2 py-px font-semibold text-[11px] text-amber-700 dark:text-amber-300">
+                              {t("Rewritten")}
+                            </span>
+                          ) : null}
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <span
+                          className={cn("font-mono text-[13px] font-semibold tabular-nums", httpStatusTone(e.status))}
+                        >
+                          {e.status}
+                        </span>
+                      </TableCell>
+                      <TableCell className="max-w-0 truncate text-[13px] text-muted-foreground" title={e.content_type}>
+                        {e.content_type}
+                      </TableCell>
+                      <TableCell className="text-right text-[13px] tabular-nums">{formatBytes(e.resp_len)}</TableCell>
+                      <TableCell className="pl-0! text-muted-foreground">
+                        <ChevronRightIcon className="size-4" />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {exchanges.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={9} className="py-12 text-center text-sm text-muted-foreground">
+                        {traffic === null ? t("Loading…") : t("No matching traffic.")}
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+
+            {/* Paging */}
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5 border-t px-4 py-2.5 text-[13px] text-muted-foreground">
+              <Select
+                value={String(size)}
+                onValueChange={(v) => dispatch({ type: "pagination/sizeChanged", size: Number(v) })}
+              >
+                <SelectTrigger size="sm" className="h-8 w-28 rounded-[9px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {PAGE_SIZES.map((n) => (
+                    <SelectItem key={n} value={String(n)}>
+                      {t("{count} / page", { count: n })}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <span className="tabular-nums">
                 {rangeStart}–{rangeEnd} / {total}
               </span>
-              <Button
-                variant="outline"
-                size="icon"
-                className="size-8"
-                disabled={page <= 0}
-                onClick={() => dispatch({ type: "previousPageRequested" })}
-              >
-                <ChevronLeftIcon />
-              </Button>
-              <span className="tabular-nums">
-                {page + 1} / {pageCount}
-              </span>
-              <Button
-                variant="outline"
-                size="icon"
-                className="size-8"
-                disabled={page + 1 >= pageCount}
-                onClick={() => dispatch({ type: "nextPageRequested", pageCount })}
-              >
-                <ChevronRightIcon />
-              </Button>
+              <div className="ml-auto flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="size-8 rounded-[9px]"
+                  disabled={page <= 0}
+                  aria-label={t("Previous page")}
+                  onClick={() => dispatch({ type: "previousPageRequested" })}
+                >
+                  <ChevronLeftIcon />
+                </Button>
+                <span className="tabular-nums">
+                  {page + 1} / {pageCount}
+                </span>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="size-8 rounded-[9px]"
+                  disabled={page + 1 >= pageCount}
+                  aria-label={t("Next page")}
+                  onClick={() => dispatch({ type: "nextPageRequested", pageCount })}
+                >
+                  <ChevronRightIcon />
+                </Button>
+              </div>
             </div>
-          </div>
+          </Card>
 
           {/* Advanced filters (issue #177): narrow 660k+ exchanges down to the one packet. */}
-          <div className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/30 px-2 py-1.5">
-            <span className="pl-1 text-xs font-medium text-muted-foreground">{t("Advanced filters")}</span>
-            <div className="relative w-56">
-              <Input
-                placeholder={t("Response content (body keyword, ≥3 chars)")}
-                value={filters.input.body}
-                onChange={(e) => dispatch({ type: "filterInputChanged", field: "body", value: e.target.value })}
-                className="h-8"
-              />
-            </div>
-            <div className="relative w-52">
-              <Input
-                placeholder={t("Path (e.g. /api/user/…)")}
-                value={filters.input.path}
-                onChange={(e) => dispatch({ type: "filterInputChanged", field: "path", value: e.target.value })}
-                className="h-8"
-              />
-            </div>
-            <Select
-              value={filters.status}
-              onValueChange={(status) => dispatch({ type: "statusFilterChanged", status })}
-            >
-              <SelectTrigger size="sm" className="w-28">
-                <SelectValue placeholder={t("Status")} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("All statuses")}</SelectItem>
-                {STATUS_BUCKETS.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {s}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select
-              value={filters.rewritten}
-              onValueChange={(rewritten) => dispatch({ type: "rewrittenFilterChanged", rewritten })}
-            >
-              <SelectTrigger size="sm" className="w-32">
-                <SelectValue placeholder={t("Rewritten")} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">{t("All traffic")}</SelectItem>
-                <SelectItem value="rewritten">{t("Rewritten")}</SelectItem>
-                <SelectItem value="original">{t("Original")}</SelectItem>
-              </SelectContent>
-            </Select>
-            <div className="flex items-center gap-1 text-xs text-muted-foreground">
-              <span>{t("Response size")}</span>
-              <Input
-                type="number"
-                min={0}
-                placeholder={t("Min (B)")}
-                value={filters.input.respMin}
-                onChange={(e) => dispatch({ type: "filterInputChanged", field: "respMin", value: e.target.value })}
-                className="h-8 w-24"
-              />
-              <span>–</span>
-              <Input
-                type="number"
-                min={0}
-                placeholder={t("Max (B)")}
-                value={filters.input.respMax}
-                onChange={(e) => dispatch({ type: "filterInputChanged", field: "respMax", value: e.target.value })}
-                className="h-8 w-24"
-              />
-            </div>
-            <label htmlFor="traffic-since" className="flex flex-wrap items-center gap-1 text-muted-foreground text-xs">
-              {t("Captured from")}
-              <Input
-                id="traffic-since"
-                type="datetime-local"
-                step={1}
-                max="9999-12-31T23:59:59"
-                value={filters.input.since}
-                onChange={(e) => {
-                  if (e.target.validity.valid)
-                    dispatch({ type: "filterInputChanged", field: "since", value: e.target.value });
-                }}
-                className="h-8 w-auto"
-              />
-            </label>
-            <label htmlFor="traffic-until" className="flex flex-wrap items-center gap-1 text-muted-foreground text-xs">
-              {t("Captured until")}
-              <Input
-                id="traffic-until"
-                type="datetime-local"
-                step={1}
-                max="9999-12-31T23:59:59"
-                value={filters.input.until}
-                onChange={(e) => {
-                  if (e.target.validity.valid)
-                    dispatch({ type: "filterInputChanged", field: "until", value: e.target.value });
-                }}
-                className="h-8 w-auto"
-              />
-            </label>
-            {hasAdvancedFilter ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8"
-                onClick={() => dispatch({ type: "advancedFiltersCleared" })}
-              >
-                <FilterXIcon className="size-3.5" />
-                {t("Clear filters")}
-              </Button>
-            ) : null}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-muted-foreground">
-              {t("{count} flows selected", { count: selectedFlows.size })}
-            </span>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={selectedFlows.size === 0}
-              onClick={() => dispatch({ type: "fieldsChanged", patch: { linking: true } })}
-            >
-              {t("Link to finding")}
-            </Button>
-            {selectedFlows.size > 0 ? (
-              <Button variant="ghost" size="sm" onClick={() => dispatch({ type: "selection/cleared" })}>
-                {t("Clear selection")}
-              </Button>
-            ) : null}
-          </div>
-          {/* History table */}
-          <div className="flex h-[calc(100vh-16.25rem)] min-h-0 flex-col">
-            <Card className="flex min-h-0 flex-1 flex-col overflow-hidden py-0">
-              <div className="min-h-0 flex-1 overflow-auto">
-                <Table>
-                  <TableHeader className="sticky top-0 z-10 bg-card">
-                    <TableRow>
-                      <TableHead className="w-10">
-                        <Checkbox
-                          aria-label={t("Select this page's traffic")}
-                          checked={exchanges.length > 0 && exchanges.every((e) => selectedFlows.has(e.id))}
-                          onCheckedChange={(checked) =>
-                            dispatch({
-                              type: "flowsSelectionChanged",
-                              ids: exchanges.map((e) => e.id),
-                              checked: checked === true,
-                            })
-                          }
-                        />
-                      </TableHead>
-                      <SortableHead
-                        field="ts"
-                        label={t("Time")}
-                        activeField={sort.field}
-                        direction={sort.direction}
-                        onSort={toggleSort}
-                        className="w-36"
-                      />
-                      <TableHead className="w-44">host</TableHead>
-                      <TableHead className="w-20">{t("Method")}</TableHead>
-                      <TableHead>URL</TableHead>
-                      <SortableHead
-                        field="status"
-                        label={t("Status")}
-                        activeField={sort.field}
-                        direction={sort.direction}
-                        onSort={toggleSort}
-                        className="w-20"
-                      />
-                      <TableHead className="w-36">content-type</TableHead>
-                      <SortableHead
-                        field="resp_len"
-                        label={t("Response size")}
-                        activeField={sort.field}
-                        direction={sort.direction}
-                        onSort={toggleSort}
-                        align="right"
-                        className="w-24 text-right"
-                      />
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {exchanges.map((e) => (
-                      <TableRow
-                        key={e.id}
-                        className={cn("cursor-pointer", selected?.id === e.id && "bg-accent hover:bg-accent")}
-                        onClick={() => selectExchange(e)}
-                      >
-                        <TableCell>
-                          <Checkbox
-                            aria-label={t("Select traffic {id}", { id: e.id })}
-                            checked={selectedFlows.has(e.id)}
-                            onClick={(event) => event.stopPropagation()}
-                            onCheckedChange={(checked) =>
-                              dispatch({ type: "flowsSelectionChanged", ids: [e.id], checked: checked === true })
-                            }
-                          />
-                        </TableCell>
-                        <TableCell className="text-xs text-muted-foreground tabular-nums">
-                          {formatShortDateTime(e.ts)}
-                        </TableCell>
-                        <TableCell className="font-mono text-xs">{e.host}</TableCell>
-                        <TableCell>
-                          <MethodBadge method={e.method} />
-                        </TableCell>
-                        <TableCell className="max-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="min-w-0 truncate font-mono text-xs">{e.url}</span>
-                            {e.rewritten ? (
-                              <Badge
-                                variant="outline"
-                                className="shrink-0 border-amber-500/30 bg-amber-500/10 px-1.5 py-0 text-[10px] font-medium text-amber-600 dark:text-amber-400"
-                              >
-                                {t("Rewritten")}
-                              </Badge>
-                            ) : null}
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <span
-                            className={cn("font-mono text-xs font-semibold tabular-nums", httpStatusTone(e.status))}
-                          >
-                            {e.status}
-                          </span>
-                        </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">{e.content_type}</TableCell>
-                        <TableCell className="text-right text-xs tabular-nums">{formatBytes(e.resp_len)}</TableCell>
-                      </TableRow>
-                    ))}
-                    {exchanges.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={8} className="py-12 text-center text-sm text-muted-foreground">
-                          {traffic === null ? t("Loading…") : t("No matching traffic.")}
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </TableBody>
-                </Table>
-              </div>
-            </Card>
-          </div>
+          <Sheet open={advancedOpen} onOpenChange={setAdvancedOpen}>
+            <SheetContent className="w-full! max-w-none! gap-0 p-0 sm:w-[420px]! sm:max-w-[420px]!">
+              <SheetHeader className="border-b p-6">
+                <SheetTitle>{t("Advanced filters")}</SheetTitle>
+                <SheetDescription>{t("Filters apply as you type.")}</SheetDescription>
+              </SheetHeader>
+              <FieldGroup className="min-h-0 flex-1 gap-5 overflow-y-auto p-6">
+                <Field>
+                  <FieldLabel htmlFor="traffic-body">{t("Response content")}</FieldLabel>
+                  <Input
+                    id="traffic-body"
+                    placeholder={t("Response content (body keyword, ≥3 chars)")}
+                    value={filters.input.body}
+                    onChange={(e) => dispatch({ type: "filterInputChanged", field: "body", value: e.target.value })}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="traffic-path">{t("Path")}</FieldLabel>
+                  <Input
+                    id="traffic-path"
+                    className="font-mono"
+                    placeholder={t("Path (e.g. /api/user/…)")}
+                    value={filters.input.path}
+                    onChange={(e) => dispatch({ type: "filterInputChanged", field: "path", value: e.target.value })}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="traffic-resp-min">{t("Response size")}</FieldLabel>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      id="traffic-resp-min"
+                      type="number"
+                      min={0}
+                      placeholder={t("Min (B)")}
+                      aria-label={t("Min (B)")}
+                      value={filters.input.respMin}
+                      onChange={(e) =>
+                        dispatch({ type: "filterInputChanged", field: "respMin", value: e.target.value })
+                      }
+                    />
+                    <span className="text-muted-foreground">–</span>
+                    <Input
+                      type="number"
+                      min={0}
+                      placeholder={t("Max (B)")}
+                      aria-label={t("Max (B)")}
+                      value={filters.input.respMax}
+                      onChange={(e) =>
+                        dispatch({ type: "filterInputChanged", field: "respMax", value: e.target.value })
+                      }
+                    />
+                  </div>
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="traffic-since">{t("Captured from")}</FieldLabel>
+                  <Input
+                    id="traffic-since"
+                    type="datetime-local"
+                    step={1}
+                    max="9999-12-31T23:59:59"
+                    value={filters.input.since}
+                    onChange={(e) => {
+                      if (e.target.validity.valid)
+                        dispatch({ type: "filterInputChanged", field: "since", value: e.target.value });
+                    }}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="traffic-until">{t("Captured until")}</FieldLabel>
+                  <Input
+                    id="traffic-until"
+                    type="datetime-local"
+                    step={1}
+                    max="9999-12-31T23:59:59"
+                    value={filters.input.until}
+                    onChange={(e) => {
+                      if (e.target.validity.valid)
+                        dispatch({ type: "filterInputChanged", field: "until", value: e.target.value });
+                    }}
+                  />
+                </Field>
+              </FieldGroup>
+              <SheetFooter className="flex-row justify-end gap-2 border-t p-4">
+                <Button
+                  variant="ghost"
+                  disabled={!hasAdvancedFilter}
+                  onClick={() => dispatch({ type: "advancedFiltersCleared" })}
+                >
+                  <FilterXIcon />
+                  {t("Clear filters")}
+                </Button>
+                <Button onClick={() => setAdvancedOpen(false)}>{t("Done")}</Button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
 
           {linking ? (
             <LinkTrafficDialog
