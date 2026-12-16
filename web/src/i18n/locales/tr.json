@@ -2980,5 +2980,9 @@
   "Browser tabs": "Tarayıcı sekmeleri",
   "Executions": "Çalıştırmalar",
   "Every tool call agents made, with input, output and status.": "Ajanların yaptığı her araç çağrısı; girdi, çıktı ve durumuyla.",
-  "No tool executions match the filters.": "Filtrelerle eşleşen araç çalıştırması yok."
+  "No tool executions match the filters.": "Filtrelerle eşleşen araç çalıştırması yok.",
+  "Every model call agents made, for review and audit.": "Ajanların yaptığı her model çağrısı, inceleme ve denetim için.",
+  "Recording off": "Kayıt kapalı",
+  "Pick a task in the filter first": "Önce filtreden bir görev seçin",
+  "Exact model name": "Tam model adı"
 }

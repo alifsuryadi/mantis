@@ -2980,5 +2980,9 @@
   "Browser tabs": "浏览器标签页",
   "Executions": "执行次数",
   "Every tool call agents made, with input, output and status.": "智能体发起的每一次工具调用，包含输入、输出和状态。",
-  "No tool executions match the filters.": "没有符合筛选条件的工具执行记录。"
+  "No tool executions match the filters.": "没有符合筛选条件的工具执行记录。",
+  "Every model call agents made, for review and audit.": "智能体发起的每一次模型调用，用于审阅和审计。",
+  "Recording off": "录制已关闭",
+  "Pick a task in the filter first": "请先在筛选中选择一个任务",
+  "Exact model name": "模型的完整名称"
 }

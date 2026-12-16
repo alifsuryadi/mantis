@@ -2980,5 +2980,9 @@
   "Browser tabs": "Các tab trình duyệt",
   "Executions": "Lượt thực thi",
   "Every tool call agents made, with input, output and status.": "Mọi lệnh gọi công cụ do agent thực hiện, kèm đầu vào, đầu ra và trạng thái.",
-  "No tool executions match the filters.": "Không có lượt thực thi công cụ nào khớp bộ lọc."
+  "No tool executions match the filters.": "Không có lượt thực thi công cụ nào khớp bộ lọc.",
+  "Every model call agents made, for review and audit.": "Mọi lệnh gọi mô hình do agent thực hiện, để xem xét và kiểm toán.",
+  "Recording off": "Đã tắt ghi",
+  "Pick a task in the filter first": "Hãy chọn một tác vụ trong bộ lọc trước",
+  "Exact model name": "Tên mô hình chính xác"
 }

@@ -2980,5 +2980,9 @@
   "Browser tabs": "Onglets du navigateur",
   "Executions": "Exécutions",
   "Every tool call agents made, with input, output and status.": "Chaque appel d'outil effectué par les agents, avec entrée, sortie et statut.",
-  "No tool executions match the filters.": "Aucune exécution d'outil ne correspond aux filtres."
+  "No tool executions match the filters.": "Aucune exécution d'outil ne correspond aux filtres.",
+  "Every model call agents made, for review and audit.": "Chaque appel de modèle effectué par les agents, pour revue et audit.",
+  "Recording off": "Enregistrement désactivé",
+  "Pick a task in the filter first": "Choisissez d'abord une tâche dans le filtre",
+  "Exact model name": "Nom exact du modèle"
 }
