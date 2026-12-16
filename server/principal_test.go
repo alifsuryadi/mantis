@@ -178,7 +178,7 @@ func runPrincipalTable(t *testing.T, f *principalFixture) {
 	}
 	artexTok, aliceTok := valid(f.artex), valid(f.alice)
 	legacyIat := legacyIssuedBefore.Add(-time.Minute)
-	legacy := signed(t, key, claimsFor(artexUsername, "", v, legacyIat, legacyIat.Add(jwtTTL)))
+	legacy := signed(t, key, claimsFor(adminUsername, "", v, legacyIat, legacyIat.Add(jwtTTL)))
 
 	revoked := valid(f.artex)
 	parsed, _ := parseSessionJWT(revoked, key)
@@ -188,9 +188,9 @@ func runPrincipalTable(t *testing.T, f *principalFixture) {
 	expiredRow := f.session(t, f.artex, later)
 	f.expireRow(t, expiredRow)
 	artexRow, aliceRow := f.session(t, f.artex, later), f.session(t, f.alice, later)
-	noIat := claimsFor(artexUsername, f.session(t, f.artex, later), v, now, later)
+	noIat := claimsFor(adminUsername, f.session(t, f.artex, later), v, now, later)
 	noIat.IssuedAt = nil
-	none, err := jwt.NewWithClaims(jwt.SigningMethodNone, claimsFor(artexUsername, artexRow, v, now, later)).SignedString(jwt.UnsafeAllowNoneSignatureType)
+	none, err := jwt.NewWithClaims(jwt.SigningMethodNone, claimsFor(adminUsername, artexRow, v, now, later)).SignedString(jwt.UnsafeAllowNoneSignatureType)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -203,16 +203,16 @@ func runPrincipalTable(t *testing.T, f *principalFixture) {
 		{"not a JWT", "Bearer not-a-token"},
 		{"three garbage parts", "Bearer a.b.c"},
 		{"cut signature", "Bearer " + artexTok[:len(artexTok)-4]},
-		{"other key", "Bearer " + signed(t, []byte("another-key-another-key-another-k"), claimsFor(artexUsername, artexRow, v, now, later))},
+		{"other key", "Bearer " + signed(t, []byte("another-key-another-key-another-k"), claimsFor(adminUsername, artexRow, v, now, later))},
 		{"alg none", "Bearer " + none},
-		{"token expired, row active", "Bearer " + signed(t, key, claimsFor(artexUsername, artexRow, v, now.Add(-2*time.Hour), now.Add(-time.Hour)))},
-		{"row expired, token not", "Bearer " + signed(t, key, claimsFor(artexUsername, expiredRow, v, now, later))},
+		{"token expired, row active", "Bearer " + signed(t, key, claimsFor(adminUsername, artexRow, v, now.Add(-2*time.Hour), now.Add(-time.Hour)))},
+		{"row expired, token not", "Bearer " + signed(t, key, claimsFor(adminUsername, expiredRow, v, now, later))},
 		{"revoked", "Bearer " + revoked},
-		{"no row", "Bearer " + signed(t, key, claimsFor(artexUsername, "no-such-session", v, now, later))},
-		{"ARTEX name on alice's row", "Bearer " + signed(t, key, claimsFor(artexUsername, aliceRow, v, now, later))},
+		{"no row", "Bearer " + signed(t, key, claimsFor(adminUsername, "no-such-session", v, now, later))},
+		{"ARTEX name on alice's row", "Bearer " + signed(t, key, claimsFor(adminUsername, aliceRow, v, now, later))},
 		{"alice's name on ARTEX's row", "Bearer " + signed(t, key, claimsFor(f.alice.Username, artexRow, v, now, later))},
-		{"name in other letter case", "Bearer " + signed(t, key, claimsFor(strings.ToLower(artexUsername), artexRow, v, now, later))},
-		{"old password version", "Bearer " + signed(t, key, claimsFor(artexUsername, artexRow, v+1, now, later))},
+		{"name in other letter case", "Bearer " + signed(t, key, claimsFor(strings.ToUpper(adminUsername), artexRow, v, now, later))},
+		{"old password version", "Bearer " + signed(t, key, claimsFor(adminUsername, artexRow, v+1, now, later))},
 		{"no iat", "Bearer " + signed(t, key, noIat)},
 		{"legacy shape for alice", "Bearer " + signed(t, key, claimsFor(f.alice.Username, "", v, legacyIat, legacyIat.Add(jwtTTL)))},
 	}
@@ -307,7 +307,7 @@ func TestPrincipalNotSetByRequest(t *testing.T) {
 	spoof := func(r *http.Request) {
 		for _, name := range []string{"X-User", "X-Username", "X-User-Id", "X-Forwarded-User", "X-Remote-User",
 			"Remote-User", "X-Auth-Request-User", "X-Auth-Request-Email", "X-Principal", "X-Webauth-User", "X-Forwarded-Email"} {
-			r.Header.Set(name, artexUsername)
+			r.Header.Set(name, adminUsername)
 		}
 		r.AddCookie(&http.Cookie{Name: "artex_token", Value: artexTok})
 		r.Header.Set("Content-Type", "application/json")
@@ -432,8 +432,8 @@ func TestRequirePermDoesNotCheckAgain(t *testing.T) {
 	w = httptest.NewRecorder()
 	h.ServeHTTP(w, requestWithToken("GET", "/api/tasks", tok))
 	after, _ := store.counts()
-	if w.Code != 204 || who != artexUsername || after-gets != 1 {
-		t.Errorf("status %d approver %q session reads %d, want 204, %q and 1", w.Code, who, after-gets, artexUsername)
+	if w.Code != 204 || who != adminUsername || after-gets != 1 {
+		t.Errorf("status %d approver %q session reads %d, want 204, %q and 1", w.Code, who, after-gets, adminUsername)
 	}
 	// The next request reads the row again and gets 503, not 401.
 	store.onGet = nil
@@ -476,7 +476,7 @@ func TestRequirePermResolvesExemptPath(t *testing.T) {
 	if got := status("not-a-token"); got != 401 {
 		t.Errorf("bad token: status %d, want 401", got)
 	}
-	if got := status(tok); got != 204 || p.UserID != 1 || p.Username != artexUsername {
+	if got := status(tok); got != 204 || p.UserID != 1 || p.Username != adminUsername {
 		t.Errorf("good token: status %d principal %+v, want 204 and ARTEX", got, p)
 	}
 	s.sessCache.revokedAll()

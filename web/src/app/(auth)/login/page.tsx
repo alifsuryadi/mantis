@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { APP_CONFIG } from "@/config/app-config";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
-import { auth } from "@/lib/auth";
+import { ADMIN_USERNAME, auth } from "@/lib/auth";
 
 import { AUTH_SUBMIT_CLASS, AuthHeading, AuthShell } from "../_components/auth-shell";
 import { initialLoginPageState, loginPageReducer } from "./_state/login-page.reducer";
@@ -70,7 +70,7 @@ export default function LoginPage() {
     }
     dispatch({ type: "submitStarted" });
     try {
-      const { token } = await api.login("ARTEX", password);
+      const { token } = await api.login(ADMIN_USERNAME, password);
       auth.setToken(token);
       window.location.replace("/function/tasks");
     } catch {
@@ -104,7 +104,7 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="username">{t("Username")}</Label>
-          <Input id="username" value="ARTEX" readOnly className="bg-muted text-muted-foreground" />
+          <Input id="username" value={ADMIN_USERNAME} readOnly className="bg-muted text-muted-foreground" />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="password">{t("Password")}</Label>
@@ -166,7 +166,7 @@ export default function LoginPage() {
           >
             <p className="rounded-lg border bg-muted/40 p-3 text-foreground/80">
               {t(
-                'This Terms of Use and Disclaimer (the "Statement") is the agreement between you and the Mantis/ARTEX project authors and contributors regarding your use of this software. Please read it carefully and fully understand each provision before use, especially the disclaimer, liability-limitation, and prohibition clauses highlighted in bold or color blocks.',
+                'This Terms of Use and Disclaimer (the "Statement") is the agreement between you and the authors and contributors of Mantis and of the open-source project it is based on regarding your use of this software. Please read it carefully and fully understand each provision before use, especially the disclaimer, liability-limitation, and prohibition clauses highlighted in bold or color blocks.',
               )}
               <span className="font-medium text-foreground">
                 {" "}

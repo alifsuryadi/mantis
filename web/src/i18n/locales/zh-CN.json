@@ -2448,7 +2448,7 @@
   "This task has not produced any exploration nodes yet.": "这个任务还没有产生探索节点。",
   "This task is linked to {count} assets in total": "本任务共关联 {count} 个资产",
   "This task will be permanently deleted together with its execution records and exploration graph.": "此任务及其执行记录和探索图谱将被永久删除。",
-  "This Terms of Use and Disclaimer (the \"Statement\") is the agreement between you and the Mantis/ARTEX project authors and contributors regarding your use of this software. Please read it carefully and fully understand each provision before use, especially the disclaimer, liability-limitation, and prohibition clauses highlighted in bold or color blocks.": "本《使用条款与免责声明》（以下简称“声明”）是您与 Mantis/ARTEX 项目作者和贡献者之间关于使用本软件的协议。使用前请仔细阅读并充分理解各项条款，尤其是以加粗或色块强调的免责声明、责任限制和禁止事项。",
+  "This Terms of Use and Disclaimer (the \"Statement\") is the agreement between you and the authors and contributors of Mantis and of the open-source project it is based on regarding your use of this software. Please read it carefully and fully understand each provision before use, especially the disclaimer, liability-limitation, and prohibition clauses highlighted in bold or color blocks.": "本《使用条款与免责声明》（以下简称“声明”）是您与 Mantis 及其所基于的开源项目的作者和贡献者之间关于使用本软件的协议。使用前请仔细阅读并充分理解各项条款，尤其是以加粗或色块强调的免责声明、责任限制和禁止事项。",
   "This tool depends on {capture}.": "此工具依赖{capture}。",
   "This vulnerability is already being retested; view the existing session": "该漏洞正在复测，可查看已有会话",
   "This will permanently delete {count} asset records. This action cannot be undone.": "将永久删除 {count} 条资产记录。此操作无法撤销。",
