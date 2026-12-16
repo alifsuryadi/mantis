@@ -23,7 +23,14 @@ import {
 import { toast } from "sonner";
 
 import { AssetDslSearch } from "@/components/asset-dsl-search";
-import { CONSOLE_TABLE_CLASS, LINE_TAB_CLASS, LINE_TABS_LIST_CLASS, TabCount } from "@/components/console-ui";
+import {
+  CONSOLE_TABLE_CLASS,
+  LINE_TAB_CLASS,
+  LINE_TABS_LIST_CLASS,
+  MethodBadge,
+  TABLE_SCROLL_CLASS,
+  TabCount,
+} from "@/components/console-ui";
 import { PageTitle } from "@/components/page-title";
 import { ScopeTextEditor } from "@/components/scope-text-editor";
 import {
@@ -75,30 +82,6 @@ import { cn } from "@/lib/utils";
 import { useActiveCompanyID } from "@/stores/company/company-store";
 
 import { assetsPageReducer, initialAssetsPageState } from "./_state/assets-page.reducer";
-
-const METHOD_COLOR: Record<string, string> = {
-  GET: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
-  POST: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
-  PUT: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
-  PATCH: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
-  DELETE: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
-  HEAD: "bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300",
-  OPTIONS: "bg-slate-100 text-slate-600 dark:bg-slate-500/15 dark:text-slate-300",
-};
-
-function MethodBadge({ method }: { method: string }) {
-  const m = method.toUpperCase();
-  return (
-    <span
-      className={cn(
-        "inline-block rounded-md px-2 py-1 font-mono text-[11px] font-semibold leading-none",
-        METHOD_COLOR[m] ?? "bg-muted text-muted-foreground",
-      )}
-    >
-      {m || "—"}
-    </span>
-  );
-}
 
 const PAGE_SIZES = [25, 50, 100, 200];
 
@@ -1010,11 +993,6 @@ function AssetCard({
     </Card>
   );
 }
-
-// The scroll area around a table. The table's own wrapper stops scrolling so that this area scrolls both ways
-// and the sticky header sticks to it.
-const TABLE_SCROLL_CLASS =
-  "min-h-0 flex-1 overflow-auto scrollbar-thin scrollbar-track-transparent [&>[data-slot=table-container]]:overflow-visible";
 
 // A value pill in the asset tables: scope entries, ports, technologies, parameters.
 const SCOPE_PILL_CLASS =
