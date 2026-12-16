@@ -2,7 +2,7 @@ package agent
 
 import (
 	"encoding/json"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 	"strings"
 	"testing"
 )

@@ -29,9 +29,9 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // Compactor performs background cold-node compaction for many explorations.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // TestTaskCategoryBatchRoute pins the contract of the batch move endpoint: it is

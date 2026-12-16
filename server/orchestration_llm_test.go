@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 type listedGlobalEngineLLM struct {

@@ -16,10 +16,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/evidence/exportverify"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/evidence/exportverify"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 func trafficEvidenceServer(t *testing.T) (*Server, *db.RecordedFinding, func(string, string, string) *httptest.ResponseRecorder) {

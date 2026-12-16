@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Pure: report_finding advertises counterevidence / confidence_rationale as

@@ -15,10 +15,10 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/chatbridge"
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/chatbridge"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // A single process-wide worker bounds optional work independently of task

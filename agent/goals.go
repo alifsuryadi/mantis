@@ -8,12 +8,12 @@ import (
 	"log"
 	"strings"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/agentcore"
 	"github.com/alifsuryadi/nalar/llm"
 	acperm "github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // goalsDefaultTmpl is the built-in EDITABLE body (section [A]) of the goals-decomposer

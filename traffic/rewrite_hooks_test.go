@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/traffic/rewrite"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 )
 
 func TestTamperHookHeaderAndBodyMutationAndTrace(t *testing.T) {

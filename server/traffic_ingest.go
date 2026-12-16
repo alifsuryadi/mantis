@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"unicode/utf8"
 
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // Ingest caps: a browser tab can produce a burst of entries, but the ingest

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/config"
+	"github.com/alifsuryadi/mantis/config"
 )
 
 // nativeHTTPObserver belongs to one tool invocation. Each call of its concrete

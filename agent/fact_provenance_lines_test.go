@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Every evidence line must be in the one tool result the fact is tied to:

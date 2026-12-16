@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/evidence/exportverify"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/evidence/exportverify"
 )
 
 // These tests hold evidence/exportverify to the real export writer. They need

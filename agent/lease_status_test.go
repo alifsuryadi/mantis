@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 func TestLeaseStatusAndWaitForLeaseTableDriven(t *testing.T) {

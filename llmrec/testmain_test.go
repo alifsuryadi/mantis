@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Run against this package's own database (db.SuffixTestDatabase, #80): the

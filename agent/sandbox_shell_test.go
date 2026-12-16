@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/sandbox"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 type fakeShellRunner struct {

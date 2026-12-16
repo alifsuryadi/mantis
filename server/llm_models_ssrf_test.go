@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 func dialTestServerForHosts(routes map[string]string, fallback func(ctx context.Context, network, addr string) (net.Conn, error)) func(ctx context.Context, network, addr string) (net.Conn, error) {

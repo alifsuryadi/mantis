@@ -32,10 +32,10 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 	"github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/traffic/rewrite"
 	"github.com/lqqyt2423/go-mitmproxy/cert"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 	_ "modernc.org/sqlite"

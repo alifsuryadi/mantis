@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // The traffic_get description that says traffic_search never finds a value a

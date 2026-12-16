@@ -3,7 +3,7 @@ package intercept
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // The target side (NormalizeTarget) and the rule side

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/evidence"
-	"github.com/alifsuryadi/telisik/report"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/evidence"
+	"github.com/alifsuryadi/mantis/report"
 )
 
 func writeFindingsEvidenceZip(out io.Writer, findings []*db.DBFinding, stage string, now time.Time) error {

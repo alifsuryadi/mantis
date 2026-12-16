@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // LogLine is one captured backend log entry exposed by the /api/logs endpoints.

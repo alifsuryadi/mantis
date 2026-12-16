@@ -14,12 +14,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmpool"
+	"github.com/alifsuryadi/mantis/llmrec"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmpool"
-	"github.com/alifsuryadi/telisik/llmrec"
 )
 
 type taskAgentBundle struct {

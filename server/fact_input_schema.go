@@ -5,7 +5,7 @@ import (
 	"log"
 	"slices"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // SeedTool only inserts new rows. Repair existing built-ins too, while keeping

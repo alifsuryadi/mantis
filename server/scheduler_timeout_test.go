@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Tasks time out in deadline order, not in id order: a task created later with

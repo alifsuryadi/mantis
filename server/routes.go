@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/alifsuryadi/telisik/server/perm"
+	"github.com/alifsuryadi/mantis/server/perm"
 )
 
 // apiMux is the /api/ mux plus the permission recorded for each pattern.

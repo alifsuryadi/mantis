@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/archivestore"
-	pgdb "github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/archivestore"
+	pgdb "github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 const taskArchivePollInterval = 2 * time.Second

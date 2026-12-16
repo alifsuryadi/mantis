@@ -1,4 +1,4 @@
-# Telisik on Kubernetes: the panel, PostgreSQL and artex-runner with the
+# Mantis on Kubernetes: the panel, PostgreSQL and artex-runner with the
 # Kubernetes sandbox backend (ARTEX_RUNNER_BACKEND=kubernetes). Every agent
 # command runs in a per-task worker pod behind its own egress-proxy pod. Needs
 # Kubernetes 1.31+ and a CNI that enforces NetworkPolicy. The release
@@ -18,28 +18,29 @@
 # install does not leave the runner without them.
 
 images:
-  # Tag for the four images. There is no default: runner images up to 0.7.1
-  # have no Kubernetes backend. A tag or digest per image overrides it.
+  # Tag for the four images, for example "1.0.0". There is no default: the
+  # upstream runner images up to 0.7.1 had no Kubernetes backend. A tag or
+  # digest per image overrides it.
   tag: ""
   # Panel (web UI, API and agent engine).
   artex:
-    repository: ghcr.io/baarai/artex
+    repository: ghcr.io/alifsuryadi/mantis
     tag: ""
     # sha256:... pulls the image by digest instead of tag.
     digest: ""
   # Sandbox runner: creates the task pods through the Kubernetes API.
   runner:
-    repository: ghcr.io/baarai/artex-runner
+    repository: ghcr.io/alifsuryadi/mantis-runner
     tag: ""
     digest: ""
   # Task worker and egress proxy. The runner creates task pods with exactly
   # these references, and the admission policies admit no other image.
   worker:
-    repository: ghcr.io/baarai/artex-worker
+    repository: ghcr.io/alifsuryadi/mantis-worker
     tag: ""
     digest: ""
   egressProxy:
-    repository: ghcr.io/baarai/artex-egress-proxy
+    repository: ghcr.io/alifsuryadi/mantis-egress-proxy
     tag: ""
     digest: ""
   pullPolicy: IfNotPresent

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // The gate inside the custom tools: GateRenderedURL and GateRenderedCommand

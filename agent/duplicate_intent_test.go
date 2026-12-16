@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 func testIntentNode(id int64, state, summary string, assets []int64) *db.Node {

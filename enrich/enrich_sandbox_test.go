@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 // A probe scheduled while ARTEX_SANDBOX=required must use the task egress policy,

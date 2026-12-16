@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/harness"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 func TestCoverageModeGatesGoalMetAndProveGoal(t *testing.T) {

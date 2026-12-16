@@ -4,8 +4,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/egress"
 )
 
 // startupNoiseProfile is the noise profile to apply at startup: the stored

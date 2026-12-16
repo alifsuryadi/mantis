@@ -1,4 +1,4 @@
-module github.com/alifsuryadi/telisik
+module github.com/alifsuryadi/mantis
 
 go 1.26.11
 

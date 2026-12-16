@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 // Global setting keys (stored in the settings key-value table, no dedicated table needed).

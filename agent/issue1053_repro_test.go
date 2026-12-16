@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Issue #1053. These tests drive the real record_fact and prove_goal handlers

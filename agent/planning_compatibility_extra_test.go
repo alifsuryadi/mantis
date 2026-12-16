@@ -3,8 +3,8 @@ package agent
 import (
 	"context"
 	"errors"
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
 	"testing"
 	"time"
 )

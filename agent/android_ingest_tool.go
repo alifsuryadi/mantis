@@ -12,10 +12,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/alifsuryadi/mantis/android"
+	"github.com/alifsuryadi/mantis/db"
 	acperm "github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/android"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 const (

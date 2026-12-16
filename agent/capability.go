@@ -9,8 +9,8 @@ import (
 	"strings"
 	"sync/atomic"
 
+	"github.com/alifsuryadi/mantis/db"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 var capabilityStrictOverride atomic.Int32 // 0=env, 1=shadow(false), 2=strict(true)

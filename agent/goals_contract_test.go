@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // scriptedDecomposerProvider replays a sequence of scripted stream turns and

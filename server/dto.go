@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmpolicy"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmpolicy"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // DTO/serialization layer: each handler emits EXACTLY the frontend's spec shapes

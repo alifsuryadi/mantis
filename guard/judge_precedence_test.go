@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 // Intercept rules run before the judge: a call a rule covers never reaches the

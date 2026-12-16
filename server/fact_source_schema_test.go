@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // PG: on an existing database whose stored record_fact row predates the source

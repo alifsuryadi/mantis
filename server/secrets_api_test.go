@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // No read endpoint returns a stored secret in clear, and a masked placeholder

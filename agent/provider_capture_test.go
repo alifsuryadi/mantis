@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/llmrec"
+	"github.com/alifsuryadi/mantis/llmrec"
 )
 
 // The transport is the only layer that still sees the wire bodies: norma builds

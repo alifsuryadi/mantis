@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // Opt-in model regression: sends synthetic review inputs only, never executes

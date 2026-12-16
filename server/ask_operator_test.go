@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 // A worker's image_path is read from its run directory tasks/<id>/i<N>; the copy is

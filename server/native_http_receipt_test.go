@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 func newNativeReceiptTestServer(t *testing.T) *Server {

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 type syntheticTelemetryProvider struct {

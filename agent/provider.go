@@ -25,14 +25,14 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alifsuryadi/mantis/llmpolicy"
+	"github.com/alifsuryadi/mantis/llmrec"
 	"github.com/alifsuryadi/nalar/agentcore"
 	"github.com/alifsuryadi/nalar/compaction"
 	"github.com/alifsuryadi/nalar/llm"
 	acperm "github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/llmpolicy"
-	"github.com/alifsuryadi/telisik/llmrec"
 )
 
 // Config describes the LLM backend resolved from the environment.

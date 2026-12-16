@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // jwtKeyDirs returns fresh key, data and legacy base dirs and points

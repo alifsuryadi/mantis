@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 type Store struct {

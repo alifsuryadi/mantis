@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // runPlannerLoop starts the planner loop of task and stops it when the test ends.

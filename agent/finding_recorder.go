@@ -3,7 +3,7 @@ package agent
 import (
 	"context"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // FindingRecorder is injected by the host; agents never synthesize or copy

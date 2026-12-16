@@ -4,14 +4,14 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/agentcore"
 	"github.com/alifsuryadi/nalar/harness"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // MainAgent is the thin human-interface orchestrator (docs §4.2 / §7). The human

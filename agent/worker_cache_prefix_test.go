@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmrec"
 	"github.com/alifsuryadi/nalar/llm"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmrec"
 )
 
 type captureReqProvider struct {

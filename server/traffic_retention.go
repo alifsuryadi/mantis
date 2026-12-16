@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Traffic retention deletes recorded exchanges older than the configured

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // TestSelectTaskProcsKeepsOtherTasks checks the task scoping of the local kill

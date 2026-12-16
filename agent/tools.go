@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 	acperm "github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // compactIntents distills intents to {id, summary, state, asset_ids, parents,

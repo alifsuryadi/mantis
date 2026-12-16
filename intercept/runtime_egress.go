@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 // ADBEndpointsEnv is an opt-in comma- or whitespace-separated list of exact

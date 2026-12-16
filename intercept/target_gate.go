@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Block codes of the gate decision. Like the codes of a target request they

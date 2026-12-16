@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 // The domain tools read and write the platform's own records (the exploration

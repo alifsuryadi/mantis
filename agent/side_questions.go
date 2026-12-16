@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/alifsuryadi/mantis/sidequestion"
 	"github.com/alifsuryadi/nalar/agentcore"
-	"github.com/alifsuryadi/telisik/sidequestion"
 )
 
 func attachSideCapture(ctx context.Context, opts *agentcore.Options) context.Context {

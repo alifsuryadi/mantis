@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/agent"
-	pgdb "github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/agent"
+	pgdb "github.com/alifsuryadi/mantis/db"
 	"github.com/klauspost/compress/zstd"
 )
 

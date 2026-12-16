@@ -3,8 +3,8 @@ package server
 import (
 	"strings"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 func sameLLMCredentialRoute(cfg agent.Config, provider, baseURL, proxy string) bool {

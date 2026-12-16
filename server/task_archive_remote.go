@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	pgdb "github.com/alifsuryadi/telisik/db"
+	pgdb "github.com/alifsuryadi/mantis/db"
 )
 
 // An outbox bridges the local PostgreSQL transaction and object storage. Never

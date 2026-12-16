@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/llmpolicy"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/llmpolicy"
 )
 
 // previewLLMPolicy resolves draft settings without credentials, database access,

@@ -12,8 +12,8 @@ import (
 	"fmt"
 	"sort"
 
+	"github.com/alifsuryadi/mantis/db"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // digestMemberEntry builds the compact per-member view expand_digest returns —

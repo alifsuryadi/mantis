@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alifsuryadi/telisik/chatbridge"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/chatbridge"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // The inbound chat bridge (issue #5): one long-poll loop per registered

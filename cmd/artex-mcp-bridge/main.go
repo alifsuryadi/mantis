@@ -16,9 +16,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alifsuryadi/mantis/sandbox"
 	"github.com/alifsuryadi/nalar/mcp"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 const socket = "/tmp/artex-mcp.sock"

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"strings"
 
+	"github.com/alifsuryadi/mantis/knowledge"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/knowledge"
 )
 
 // knowledgeLookup is a read-only taxonomy lookup shared by the planner and the

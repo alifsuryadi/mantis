@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // A stored catalog entry that collides with a global runtime var (e.g. a legacy

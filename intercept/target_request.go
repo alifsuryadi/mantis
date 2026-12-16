@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Block codes a target request can end with. They are carried in the

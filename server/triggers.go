@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // ---------- P3 agent triggers (custom agents only) ----------

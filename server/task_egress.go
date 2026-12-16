@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 // Bounds on the audit tail this endpoint reads. The file grows for the whole

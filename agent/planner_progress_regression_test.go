@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // Uses the real Planner and tool handlers; only the provider response is scripted.

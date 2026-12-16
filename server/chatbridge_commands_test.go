@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/chatbridge"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/chatbridge"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // bridgeCommandServer is a Server with one task and an enabled fake bridge
@@ -207,7 +207,7 @@ func TestChatBridgeRelayAnswer(t *testing.T) {
 	// Excerpts are off by default: the chat hears that there is an answer,
 	// not what it says.
 	s.bridgeRelayAnswer(req, task.ID, answer, nil)
-	if got := fake.sent["100"]; len(got) != 1 || !strings.Contains(got[0], "answered. Read it in Telisik") || strings.Contains(got[0], "admin") {
+	if got := fake.sent["100"]; len(got) != 1 || !strings.Contains(got[0], "answered. Read it in Mantis") || strings.Contains(got[0], "admin") {
 		t.Fatalf("relay without excerpts = %q", got)
 	}
 

@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 type procEntry struct {

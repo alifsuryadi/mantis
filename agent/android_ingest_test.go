@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/android"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/android"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 func TestAndroidSurfaceCellsVectorsAndDeviceFlag(t *testing.T) {

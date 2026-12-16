@@ -1,5 +1,5 @@
 #!/bin/sh
-# Telisik supervisor start script (Linux / macOS / Docker ENTRYPOINT)
+# Mantis supervisor start script (Linux / macOS / Docker ENTRYPOINT)
 #
 # Usage:
 #   ./start.sh                       run in the foreground (Ctrl-C to stop)

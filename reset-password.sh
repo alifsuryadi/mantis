@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Telisik admin password reset script
+# Mantis admin password reset script
 #
 # The login username is fixed as admin (ARTEX before migration 0039); the password is stored as a bcrypt hash on
 # the admin row of the users table (in the auth.password_hash setting on a database
@@ -8,7 +8,7 @@
 # transaction increments auth.password_version and revokes the account's sessions.
 # This script uses pgcrypto to generate the bcrypt hash
 # in-database, compatible with the backend (x/crypto/bcrypt). The running process
-# reads that version only at startup, so Telisik must be restarted after a reset.
+# reads that version only at startup, so Mantis must be restarted after a reset.
 #
 # Two deployments:
 #   local (default) — host connects to the database directly with psql. Connection
@@ -297,4 +297,4 @@ else
 fi
 
 unset ARTEX_RESET_NEWPASS
-echo "✓ Telisik admin password has been reset. Restart Telisik, then log in with username admin and the new password. Sessions from before the restart stop working."
+echo "✓ Mantis admin password has been reset. Restart Mantis, then log in with username admin and the new password. Sessions from before the restart stop working."

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/sidequestion"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/sidequestion"
 )
 
 func sideFixture(t *testing.T) (*DB, sidequestion.Snapshot) {

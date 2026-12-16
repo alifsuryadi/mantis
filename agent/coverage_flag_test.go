@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // A failed coverage-flag read stays enabled: the log says so, the worker keeps

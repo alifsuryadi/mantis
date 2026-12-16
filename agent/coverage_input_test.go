@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // record_coverage opts out of the harness schema check and decodes its own

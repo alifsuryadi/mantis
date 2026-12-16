@@ -24,7 +24,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 const (

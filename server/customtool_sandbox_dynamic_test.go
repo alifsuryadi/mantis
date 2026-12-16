@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 // A scope approval or revocation that lands while an http tool call is in

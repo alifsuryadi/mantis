@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // csrfRequest builds a request to http://example.com (the httptest default

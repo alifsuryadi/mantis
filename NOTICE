@@ -1,7 +1,7 @@
-Telisik
+Mantis
 Copyright 2026 PT Visionet Data Internasional (modifications)
 
-Telisik is based on ARTEX by Autumn-27 and BaaRai, licensed under AGPL-3.0.
+Mantis is based on ARTEX by Autumn-27 and BaaRai, licensed under AGPL-3.0.
 Modified by PT Visionet Data Internasional since December 2026.
 
   Original project: https://github.com/Autumn-27/ARTEX
@@ -20,21 +20,25 @@ Third-party components are listed in THIRD_PARTY_LICENSES.md.
 Modifications by PT Visionet Data Internasional
 -----------------------------------------------
 December 2026
-  - Renamed the product from ARTEX to Telisik in user-visible text: web
+  - Renamed the product from ARTEX in user-visible text, first to Telisik
+    and then (16 December 2026) to Mantis: web
     console (title, texts, all six translations, package name), Go
     messages shown to users, chat bots, MCP clients and the model, the
-    assessment User-Agent (now Telisik-Assessment/1.0), scripts,
+    assessment User-Agent (now Mantis-Assessment/1.0), scripts,
     Dockerfiles, compose files, the browser extension, and documentation.
   - Changed the Go module path from github.com/Autumn-27/artex to
-    github.com/alifsuryadi/telisik.
+    github.com/alifsuryadi/mantis.
   - Replaced the Norma dependency (github.com/Autumn-27/norma, replaced by
     github.com/BaaRai/Norma v0.4.14) with Nalar
     (github.com/alifsuryadi/nalar v0.5.0), a rebranded Norma v0.4.14.
-  - Renamed the Helm chart from artex to telisik (deploy/helm/telisik).
-  - Moved the upstream release and bot workflows to
-    .github/workflows-disabled.
+  - Renamed the Helm chart from artex to mantis (deploy/helm/mantis) and
+    the repository to github.com/alifsuryadi/mantis.
+  - Moved the upstream bot workflow to .github/workflows-disabled and
+    adapted the release workflow to publish the Mantis images under
+    ghcr.io/alifsuryadi (mantis, mantis-runner, mantis-worker,
+    mantis-egress-proxy).
   - Changed the vulnerability reporting channel in SECURITY.md and the
-    Terms of Use dialog wording to name Telisik.
+    Terms of Use dialog wording to name Mantis.
   - Added this NOTICE, THIRD_PARTY_LICENSES.md, third_party/nalar/ and the
     Credits section in README.md.
   - Restyled the web console after the VisioNet "Mantis v3.4" mockup and
@@ -45,8 +49,7 @@ December 2026
     the sign-in pages, a light/night switch in the header and on the
     sign-in pages, theme-aware colors for the asset coverage graph, and
     the Mantis mark as the browser tab icon and app icon
-    (web/src/app/favicon.ico, web/src/app/icon.png). The repository,
-    Go module and backend still carry the Telisik name.
+    (web/src/app/favicon.ico, web/src/app/icon.png).
 
 The built-in login account ARTEX (seeded by db/migrations/0029) is renamed
 to admin by db/migrations/0039; existing sessions sign in again. The web
@@ -62,8 +65,9 @@ Kept unchanged on purpose, for compatibility with existing installations:
     __artex_enc envelope key.
   - Cookie and browser storage keys (artex_token, artex.*), X-ARTEX-*
     headers, iptables chains, Kubernetes/Docker labels and annotations,
-    container image, compose service and binary names (cmd/artex-*), and
+    local container image names (artex:local and its siblings), compose
+    service and binary names (cmd/artex-*, release archives artex-*), and
     paths such as /opt/artex.
-  - Go code comments, CHANGELOG.md history and the logo artwork files
-    (web/public/logo.*). The console UI shows the Mantis mark instead;
-    the files remain for the README.
+  - Go code comments, CHANGELOG.md history and the remaining upstream
+    logo artwork files (web/public/logo.png, web/public/logo.webp). The
+    console UI and the README show the Mantis mark instead.

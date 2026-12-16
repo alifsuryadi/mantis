@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/sandbox"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // TestSandboxWebFetchBlocksNonScopeIP verifies that in ARTEX_SANDBOX=required

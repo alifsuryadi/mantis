@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 const testToken = "123456789:AAtest_token-abcdefghijklmnop"

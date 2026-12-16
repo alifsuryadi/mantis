@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Telisik install script: 1) all-Docker  2) local build & run
+# Mantis install script: 1) all-Docker  2) local build & run
 set -euo pipefail
 cd "$(cd "$(dirname "$0")" && pwd)"
 
@@ -400,7 +400,7 @@ JSON
 }
 
 echo "=============================="
-echo "  Telisik Install"
+echo "  Mantis Install"
 echo "  1) All-Docker install"
 echo "  2) Run locally (go build)"
 echo "=============================="

@@ -4,8 +4,8 @@ import (
 	"net"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/internal/testnet"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/internal/testnet"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // registerRealRecordingProxy starts a recording proxy and registers it as the

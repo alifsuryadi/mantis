@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmrec"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmrec"
 )
 
 // pgLLMContextSummary returns aggregated context-size telemetry from

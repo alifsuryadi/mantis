@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/llmrec"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/llmrec"
 )
 
 // Hierarchical run budgets (agent/budget.go), off unless an ARTEX_*_BUDGET_* env

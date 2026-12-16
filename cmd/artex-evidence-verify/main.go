@@ -20,7 +20,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/alifsuryadi/telisik/evidence/exportverify"
+	"github.com/alifsuryadi/mantis/evidence/exportverify"
 )
 
 func main() {

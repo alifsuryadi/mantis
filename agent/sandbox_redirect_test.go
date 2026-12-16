@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 func TestSandboxRedirectCheck(t *testing.T) {

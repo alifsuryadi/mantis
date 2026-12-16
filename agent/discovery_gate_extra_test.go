@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 func TestDiscoveryCoverageCrossHostAndMinimumWordlist(t *testing.T) {

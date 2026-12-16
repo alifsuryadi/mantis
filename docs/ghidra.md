@@ -1,12 +1,12 @@
 # Ghidra static binary analysis
 
-Telisik can analyze native binaries with a self-hosted Ghidra sidecar: the agent uploads an artifact from its run directory, waits for `analyzeHeadless` to finish, then decompiles functions, reads strings and imports, and ranks the attack surface. The sidecar analyzes the file; it never executes it.
+Mantis can analyze native binaries with a self-hosted Ghidra sidecar: the agent uploads an artifact from its run directory, waits for `analyzeHeadless` to finish, then decompiles functions, reads strings and imports, and ranks the attack surface. The sidecar analyzes the file; it never executes it.
 
-This is an optional service. Without it Telisik runs exactly as before: the `ghidra_*` tools stay in the catalog but answer "Ghidra is not configured", and the `ghidra` skill tells the agent to continue with the tools it has.
+This is an optional service. Without it Mantis runs exactly as before: the `ghidra_*` tools stay in the catalog but answer "Ghidra is not configured", and the `ghidra` skill tells the agent to continue with the tools it has.
 
 ## Enabling it
 
-The bundled overlay starts the pinned `biniamfd/ghidra-headless-rest` image and points Telisik at it:
+The bundled overlay starts the pinned `biniamfd/ghidra-headless-rest` image and points Mantis at it:
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.ghidra.yml up -d
@@ -33,7 +33,7 @@ The overlay defaults `ARTEX_GHIDRA_URL` to the bundled service; a value already 
 
 Sidecar-side knobs (`MAX_CONCURRENT_ANALYSES`, `MAX_UPLOAD_SIZE`, `ANALYSIS_TIMEOUT`, `RETENTION_SECONDS`, `SECURITY_SCORER_ENABLED`, …) are set in `docker-compose.ghidra.yml`. The overlay analyzes one binary at a time and accepts uploads up to 512 MiB.
 
-The image is published for `linux/amd64` only. On an arm64 host Docker Desktop runs it under emulation: it works, but analysis is several times slower. Telisik itself is unaffected either way.
+The image is published for `linux/amd64` only. On an arm64 host Docker Desktop runs it under emulation: it works, but analysis is several times slower. Mantis itself is unaffected either way.
 
 ## Tools
 
@@ -82,7 +82,7 @@ A Ghidra analysis is CPU- and memory-heavy and takes minutes on a large binary; 
 
 | Symptom | Cause |
 |---|---|
-| every tool answers "Ghidra is not configured" | `ARTEX_GHIDRA_URL` is empty in the Telisik container |
+| every tool answers "Ghidra is not configured" | `ARTEX_GHIDRA_URL` is empty in the Mantis container |
 | `ghidra_status` fails with a connection error | the sidecar is not up yet, or the URL is wrong; `docker compose -f docker-compose.yml -f docker-compose.ghidra.yml ps` |
 | job stays `running` for a long time | normal for a large binary; poll, do not re-upload |
 | job is `interrupted` | the sidecar restarted mid-analysis; upload again |

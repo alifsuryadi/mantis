@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Every form below runs nmap, or may run it: a deny or ask argv rule on nmap

@@ -9,7 +9,7 @@ export const APP_CONFIG = {
   version: packageJson.version,
   copyright: `© ${currentYear} VisioNet. Mantis is a VisioNet product.`,
   // Shown in the About dialog, which carries the AGPL-3.0 notices (see components/about-dialog.tsx).
-  sourceUrl: "https://github.com/alifsuryadi/telisik",
+  sourceUrl: "https://github.com/alifsuryadi/mantis",
   upstreamName: "ARTEX",
   upstreamUrl: "https://github.com/BaaRai/ARTEX",
   meta: {

@@ -3,8 +3,8 @@ package server
 import (
 	"strings"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmpolicy"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmpolicy"
 )
 
 // Pointers preserve omitted versus explicit settings, including legacy clients

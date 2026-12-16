@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/agent"
 )
 
 func TestRecordFactInputSchemaUpgrade(t *testing.T) {

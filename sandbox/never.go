@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/alifsuryadi/telisik/internal/managementnet"
+	"github.com/alifsuryadi/mantis/internal/managementnet"
 )
 
 // neverCIDRs are never reachable through a task's proxy, whatever its scope, in

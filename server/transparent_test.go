@@ -4,8 +4,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 func TestManagerTransparentTCPOptInFlag(t *testing.T) {

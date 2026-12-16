@@ -28,7 +28,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 	"golang.org/x/net/idna"
 )
 

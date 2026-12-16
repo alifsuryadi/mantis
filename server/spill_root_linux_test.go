@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/agent"
 )
 
 // Root test of the command-output spill. The agent turned <run dir>/cmd-output into

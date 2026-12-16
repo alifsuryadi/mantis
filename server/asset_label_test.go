@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 func TestAssetLabelBracketsIPv6WithPort(t *testing.T) {

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/agent"
 	"github.com/alifsuryadi/nalar/harness"
-	"github.com/alifsuryadi/telisik/agent"
 )
 
 // A NOA budget refusal is deterministic: the engine must not rerun the intent,

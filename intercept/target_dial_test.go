@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Step 2.1: the pinned dialer of the platform-owned HTTP clients. Without a

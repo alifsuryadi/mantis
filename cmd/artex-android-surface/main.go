@@ -12,7 +12,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/alifsuryadi/telisik/android"
+	"github.com/alifsuryadi/mantis/android"
 )
 
 func main() {

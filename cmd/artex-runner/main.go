@@ -14,7 +14,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 var version = "dev"

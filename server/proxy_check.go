@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // --- proxy pool health check (#545, part 3) ---

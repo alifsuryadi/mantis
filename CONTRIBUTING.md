@@ -60,4 +60,4 @@ old and new digests in the PR so reviewers can verify the change.
 
 ## Security
 
-- Do not open a public issue for a vulnerability in Telisik itself. Follow the [private reporting instructions](SECURITY.md#reporting-a-vulnerability).
+- Do not open a public issue for a vulnerability in Mantis itself. Follow the [private reporting instructions](SECURITY.md#reporting-a-vulnerability).

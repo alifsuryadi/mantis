@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 var (

@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 func startUDPEchoServer(t *testing.T, addr string) (*net.UDPConn, *atomic.Int32) {

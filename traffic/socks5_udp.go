@@ -14,7 +14,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/mantis/egress"
 )
 
 var (

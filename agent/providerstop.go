@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/alifsuryadi/telisik/llmrec"
+	"github.com/alifsuryadi/mantis/llmrec"
 )
 
 // IsRefusalStop reports whether a provider stop reason means the provider's

@@ -1,4 +1,4 @@
-# Telisik bundled ffuf wordlists
+# Mantis bundled ffuf wordlists
 
 Small, curated, offline-first wordlists so `ffuf` works out of the box in every
 deployment (Docker image, release zip, local checkout) without downloading
@@ -16,15 +16,15 @@ When running locally (no Docker), the same files are at `./wordlists/`.
 
 ## Image footprint and licenses
 
-The 4 bundled wordlists are curated in-house for Telisik (not redistributed
-third-party files) and are licensed under **AGPL-3.0** (same as Telisik):
+The 4 bundled wordlists are curated in-house for Mantis (not redistributed
+third-party files) and are licensed under **AGPL-3.0** (same as Mantis):
 
 | File | Entries | Size (bytes) | License | Source |
 |---|---:|---:|---|---|
-| `common.txt` | 391 | 3,091 | AGPL-3.0 | Telisik curated |
-| `api.txt` | 964 | 10,121 | AGPL-3.0 | Telisik curated |
-| `subdomains.txt` | 453 | 3,160 | AGPL-3.0 | Telisik curated |
-| `params.txt` | 949 | 9,641 | AGPL-3.0 | Telisik curated |
+| `common.txt` | 391 | 3,091 | AGPL-3.0 | Mantis curated |
+| `api.txt` | 964 | 10,121 | AGPL-3.0 | Mantis curated |
+| `subdomains.txt` | 453 | 3,160 | AGPL-3.0 | Mantis curated |
+| `params.txt` | 949 | 9,641 | AGPL-3.0 | Mantis curated |
 | **Wordlists subtotal** | **2,757** | **26,013** | | |
 
 The list files hold entries only, with no comment header: ffuf reads every line,

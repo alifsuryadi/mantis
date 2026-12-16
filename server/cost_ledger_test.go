@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // The cost ledger: profile prices (EUR per 1M tokens) turn token buckets into

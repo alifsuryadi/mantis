@@ -18,8 +18,8 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/server/perm"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/server/perm"
 )
 
 // principalFixture is a server with two users, ARTEX and alice, on the

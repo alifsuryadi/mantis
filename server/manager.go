@@ -19,17 +19,17 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/config"
+	pgdb "github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/enrich"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
+	"github.com/alifsuryadi/mantis/traffic"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/config"
-	pgdb "github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/enrich"
-	"github.com/alifsuryadi/telisik/guard"
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/sandbox"
-	"github.com/alifsuryadi/telisik/traffic"
-	"github.com/alifsuryadi/telisik/traffic/rewrite"
 )
 
 // Task is one engagement: a description + goal + its own exploration store,

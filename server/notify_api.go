@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 // This file is the HTTP API for the notification delivery feature. All routes are
@@ -475,7 +475,7 @@ func notifyTestMessage(baseURL string) notify.Message {
 			Name:      "Test message · channel configuration OK",
 			VulnClass: "Connectivity test",
 			Severity:  "low",
-			Summary:   "This is a test message for a Telisik notification channel; receiving it means the channel is configured correctly.",
+			Summary:   "This is a test message for a Mantis notification channel; receiving it means the channel is configured correctly.",
 			Assets:    []string{"artex.example.com"},
 			DetailURL: baseURL,
 		}},

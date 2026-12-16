@@ -20,7 +20,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // cgNode is the minimal node view the cold-graph algorithms need.

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/sandbox"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // TestExecInSandboxMissingContextIsNotRunnerUnavailable covers the error-

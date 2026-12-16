@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/sandbox"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // requestProbe records the system prompt and tool names of each request.

@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/llmrec"
+	"github.com/alifsuryadi/mantis/llmrec"
 )
 
 type recordCaptureHandler struct {
