@@ -2974,5 +2974,8 @@
   "Path": "Đường dẫn",
   "Response content": "Nội dung phản hồi",
   "Filter by host": "Lọc theo host",
-  "Filters apply as you type.": "Bộ lọc được áp dụng ngay khi bạn gõ."
+  "Filters apply as you type.": "Bộ lọc được áp dụng ngay khi bạn gõ.",
+  "Go": "Đi",
+  "The shared browser is not running": "Trình duyệt dùng chung chưa chạy",
+  "Browser tabs": "Các tab trình duyệt"
 }

@@ -2974,5 +2974,8 @@
   "Path": "Yol",
   "Response content": "Yanıt içeriği",
   "Filter by host": "Ana bilgisayara göre filtrele",
-  "Filters apply as you type.": "Filtreler siz yazarken uygulanır."
+  "Filters apply as you type.": "Filtreler siz yazarken uygulanır.",
+  "Go": "Git",
+  "The shared browser is not running": "Paylaşılan tarayıcı çalışmıyor",
+  "Browser tabs": "Tarayıcı sekmeleri"
 }

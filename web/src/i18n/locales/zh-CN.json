@@ -2974,5 +2974,8 @@
   "Path": "路径",
   "Response content": "响应内容",
   "Filter by host": "按主机筛选",
-  "Filters apply as you type.": "输入时即应用筛选。"
+  "Filters apply as you type.": "输入时即应用筛选。",
+  "Go": "前往",
+  "The shared browser is not running": "共享浏览器未运行",
+  "Browser tabs": "浏览器标签页"
 }

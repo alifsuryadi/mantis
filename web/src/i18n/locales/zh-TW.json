@@ -2974,5 +2974,8 @@
   "Path": "路徑",
   "Response content": "回應內容",
   "Filter by host": "依主機篩選",
-  "Filters apply as you type.": "輸入時即套用篩選。"
+  "Filters apply as you type.": "輸入時即套用篩選。",
+  "Go": "前往",
+  "The shared browser is not running": "共享瀏覽器未執行",
+  "Browser tabs": "瀏覽器分頁"
 }
