@@ -10,10 +10,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/guard"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/nalar/llm"
 )
 
 // Every agent kind hands its tool calls to the hooks it is given, on the context

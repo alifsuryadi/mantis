@@ -15,13 +15,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/llmrec"
-	"github.com/Autumn-27/artex/server/perm"
-	"github.com/Autumn-27/artex/sidequestion"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/transcript"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmrec"
+	"github.com/alifsuryadi/mantis/server/perm"
+	"github.com/alifsuryadi/mantis/sidequestion"
+	"github.com/alifsuryadi/nalar/llm"
+	"github.com/alifsuryadi/nalar/transcript"
 )
 
 type sideRun struct {

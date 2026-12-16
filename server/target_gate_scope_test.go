@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/guard"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/nalar/llm"
 )
 
 // Target-gate wiring: every platform-owned session starts on a context that

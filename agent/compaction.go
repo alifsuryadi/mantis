@@ -29,9 +29,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/transcript"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/nalar/llm"
+	"github.com/alifsuryadi/nalar/transcript"
 )
 
 // Compactor performs background cold-node compaction for many explorations.

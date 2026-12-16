@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	acperm "github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
+	acperm "github.com/alifsuryadi/nalar/permission"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 // compactIntents distills intents to {id, summary, state, asset_ids, parents,

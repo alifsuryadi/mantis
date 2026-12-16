@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"net/url"
 
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 // withWebFetch returns tools plus the WebFetch tool of an agent session. Every

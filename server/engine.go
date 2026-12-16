@@ -14,12 +14,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
+	"github.com/alifsuryadi/nalar/harness"
+	"github.com/alifsuryadi/nalar/llm"
 	"github.com/jackc/pgx/v5/pgconn"
 )
 

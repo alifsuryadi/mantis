@@ -9,8 +9,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 // An http tool with use_recording_proxy goes through the recording proxy on

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/enrich"
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/enrich"
+	"github.com/alifsuryadi/mantis/intercept"
 
 	"github.com/miekg/dns"
 )

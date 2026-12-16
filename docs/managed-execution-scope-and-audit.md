@@ -214,7 +214,7 @@ isolation, TLS inspection and audit do not make reverse shells universally
 impossible. Stronger restrictions require explicit action/protocol/target policies
 and a corresponding compatibility decision.
 
-A request from ARTEX to allowed target A can induce A to contact B. Neither Docker
+A request from Mantis to allowed target A can induce A to contact B. Neither Docker
 nor a local proxy controls A's network. The original #553 investigation requirement
 therefore remains open even if every direct request to A is collected:
 
@@ -271,7 +271,7 @@ execution with diagnostics; management/audit features do not thereby gain a new
 bwrap dependency. Preserve the explicitly degraded local mode and its warnings.
 
 Keep all five controller release targets: Linux amd64/arm64, macOS amd64/arm64 and
-Windows amd64. See [release workflow](../.github/workflows/release.yml). Container
+Windows amd64. See [release workflow](../.github/workflows-disabled/release.yml). Container
 build targets are Linux amd64/arm64; image publication is not equivalent to runtime
 qualification on every architecture/host. A controller ZIP does not bundle a
 Docker daemon or establish native macOS/Windows tool isolation. Docker Desktop,

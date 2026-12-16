@@ -4,23 +4,32 @@ import * as React from "react";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  CpuIcon,
+  ActivityIcon,
+  BotIcon,
+  CrosshairIcon,
   EraserIcon,
   FlaskConicalIcon,
+  GaugeIcon,
+  GlobeIcon,
   KeyboardIcon,
-  RadioTowerIcon,
+  LinkIcon,
+  type LucideIcon,
+  PlugZapIcon,
+  RadarIcon,
+  RefreshCwIcon,
   SearchIcon,
-  ShieldAlertIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+  TriangleAlertIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { PageTitle } from "@/components/page-title";
 import { ReadErrorNotice } from "@/components/read-error-notice";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
 import { CHAT_SEND_MODE_OPTIONS, type ChatSendMode, setChatSendMode, useChatSendMode } from "@/lib/chat-send-mode";
@@ -28,7 +37,18 @@ import { writeQueryData } from "@/lib/query/client";
 import { queryKeys } from "@/lib/query/keys";
 import { useReadState } from "@/lib/query/use-fresh-read";
 import type { Settings } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
+import {
+  FIELD_BUTTON_CLASS,
+  FIELD_INPUT_CLASS,
+  FIELD_ROW_CLASS,
+  FieldLabel,
+  Hint,
+  SettingsSection,
+  sectionAnchor,
+  ToggleRow,
+} from "./_components/section";
 import { initialSystemSettingsPageState, systemSettingsPageReducer } from "./_state/system-settings-page.reducer";
 import { NoiseProfileCard } from "./noise-profile-card";
 import { SSRFVerificationCard } from "./ssrf-verification-card";
@@ -60,6 +80,7 @@ export default function SystemSettingsPage() {
   const { set: tavilyKeySet, input: tavilyKeyInput } = apiKeys.tavily;
   const { set: keenableKeySet, input: keenableKeyInput } = apiKeys.keenable;
   const { pythonInterpreter: pyInterp, workers } = runtime;
+  const panelRef = React.useRef<HTMLDivElement>(null);
   // Pure frontend preference: bypasses /api/settings, reads and writes localStorage directly.
   const sendMode = useChatSendMode();
 
@@ -330,316 +351,331 @@ export default function SystemSettingsPage() {
   const braveNeedsKey = webSearch && backend === "brave-free" && !braveKeySet;
 
   return (
-    <div className="flex flex-1 flex-col gap-4 md:gap-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">{t("System settings")}</h1>
-        <p className="text-muted-foreground text-sm">{t("Global runtime switches")}</p>
+    <div className="flex min-h-0 flex-1 flex-col gap-4 md:gap-5">
+      <div className="min-w-0">
+        <PageTitle>{t("System settings")}</PageTitle>
+        <p className="mt-2 max-w-3xl text-[14.5px] text-muted-foreground">{t("Global runtime switches.")}</p>
       </div>
       {!loaded && settingsQuery.isError && (
         <ReadErrorNotice error={settingsQuery.error} onRetry={() => void settingsQuery.refetch()} />
       )}
 
-      {/* Multi-column instead of grid: the web search card is several times taller than the others and
-          its height varies with the selected backend (brave/tavily key inputs are conditional). A grid
-          would stretch the row to the tallest card and leave blank space beside the others, while columns
-          balance-fill by content height. Card spacing uses mb rather than gap — in a multi-column layout
-          column-gap only covers the gaps between columns; row spacing must come from the children. */}
-      <div className="columns-1 gap-4 md:gap-6 lg:columns-2">
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <RadioTowerIcon className="size-4" />
-              {t("Traffic capture")}
-            </CardTitle>
-            <CardDescription>
-              {t(
-                "When enabled, every agent's HTTP traffic is stored in full through the recording proxy, and agents are injected with the traffic_search / traffic_get tools and proxy configuration (the prompt includes proxy notes).",
-              )}
-              <br />
-              {rich(
-                t(
-                  "When off (default) no traffic is recorded: the agent does <b>not</b> receive proxy configuration or traffic tools, and the prompt contains <b>no</b> proxy-related content. Agents are rebuilt immediately after switching.",
-                ),
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2.5">
-            <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="traffic-capture" className="text-sm font-normal text-muted-foreground">
-                {trafficCapture
+      {/* Section nav on the left (a scrolling strip on smaller screens), every setting in one panel on the right.
+          Each section keeps its own save button: the settings save separately, as before. */}
+      <div className="grid items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-5">
+        <SectionNav panelRef={panelRef} />
+
+        {/* From lg up the panel scrolls inside itself so the nav beside it stays in view. */}
+        <Card
+          ref={panelRef}
+          className="min-w-0 gap-0 px-4 py-1 sm:px-[22px] lg:h-[calc(100vh-13.5rem)] lg:min-h-[28rem] lg:overflow-y-auto lg:scrollbar-thin lg:scrollbar-track-transparent"
+        >
+          <SettingsSection
+            sectionKey="capture"
+            icon={ActivityIcon}
+            title={t("Traffic capture")}
+            description={
+              <>
+                <p>
+                  {t(
+                    "When enabled, every agent's HTTP traffic is stored in full through the recording proxy, and agents are injected with the traffic_search / traffic_get tools and proxy configuration (the prompt includes proxy notes).",
+                  )}
+                </p>
+                <p>
+                  {rich(
+                    t(
+                      "When off (default) no traffic is recorded: the agent does <b>not</b> receive proxy configuration or traffic tools, and the prompt contains <b>no</b> proxy-related content. Agents are rebuilt immediately after switching.",
+                    ),
+                  )}
+                </p>
+              </>
+            }
+          >
+            <ToggleRow
+              id="traffic-capture"
+              label={
+                trafficCapture
                   ? t("On · recording traffic and injecting proxy")
-                  : t("Off · no recording, no proxy injection")}
-              </Label>
-              <Switch
-                id="traffic-capture"
-                checked={trafficCapture}
-                disabled={!loaded || saving}
-                onCheckedChange={toggleTraffic}
-              />
-            </div>
+                  : t("Off · no recording, no proxy injection")
+              }
+              checked={trafficCapture}
+              disabled={!loaded || saving}
+              onChange={toggleTraffic}
+            />
             {loaded && !trafficCapture && (
-              <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
+              <Hint tone="warn">
                 {t(
                   "Traffic capture is off: findings stay recorded, but captured HTTP traffic is required for provable findings.",
                 )}
-              </p>
+              </Hint>
             )}
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <EraserIcon className="size-4" />
-              {t("Traffic retention")}
-            </CardTitle>
-            <CardDescription>
-              {t(
-                "Delete recorded HTTP traffic older than the retention window to bound disk growth. Findings keep their bound evidence copies. 0 keeps traffic forever.",
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex items-end gap-2">
-              <div className="flex flex-1 flex-col gap-1.5">
-                <Label htmlFor="traffic-retention" className="text-sm font-normal text-muted-foreground">
-                  {t("Retention (days)")}
-                </Label>
+          <SettingsSection
+            sectionKey="retention"
+            icon={EraserIcon}
+            title={t("Traffic retention")}
+            description={
+              <p>
+                {t(
+                  "Delete recorded HTTP traffic older than the retention window to bound disk growth. Findings keep their bound evidence copies. 0 keeps traffic forever.",
+                )}
+              </p>
+            }
+          >
+            <div className="grid gap-1.5">
+              <FieldLabel htmlFor="traffic-retention">{t("Retention (days)")}</FieldLabel>
+              <div className={FIELD_ROW_CLASS}>
                 <Input
                   id="traffic-retention"
                   type="number"
                   min={0}
+                  className={cn(FIELD_INPUT_CLASS, "sm:w-40")}
                   value={trafficRetention}
                   disabled={!loaded || savingRetention || pruning}
                   onChange={(e) => dispatch({ type: "retentionChanged", value: e.target.value })}
                 />
+                <Button
+                  className={FIELD_BUTTON_CLASS}
+                  disabled={!loaded || savingRetention || pruning}
+                  onClick={saveRetention}
+                >
+                  {savingRetention ? t("Saving…") : t("Save")}
+                </Button>
               </div>
-              <Button variant="outline" disabled={!loaded || savingRetention || pruning} onClick={saveRetention}>
-                {savingRetention ? t("Saving…") : t("Save")}
-              </Button>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-muted-foreground">{t("Prune now uses the saved retention window.")}</span>
-              <Button variant="outline" disabled={!loaded || savingRetention || pruning} onClick={() => prune.mutate()}>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <Button
+                variant="outline"
+                className={FIELD_BUTTON_CLASS}
+                disabled={!loaded || savingRetention || pruning}
+                onClick={() => prune.mutate()}
+              >
+                <EraserIcon />
                 {pruning ? t("Pruning…") : t("Prune now")}
               </Button>
+              <span className="text-[12.5px] text-muted-foreground">
+                {t("Prune now uses the saved retention window.")}
+              </span>
             </div>
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <NoiseProfileCard />
-        <DNSLogCard />
-        <SSRFVerificationCard />
+          <NoiseProfileCard />
+          <DNSLogCard />
+          <SSRFVerificationCard />
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <RadioTowerIcon className="size-4" />
-              {t("Automatic agent traffic binding")}
-            </CardTitle>
-            <CardDescription id="agent-traffic-binding-description">
-              {rich(
-                t(
-                  "Off by default. When enabled, the report agent triggered on vulnerability creation reviews existing HTTP requests/responses and links the matching traffic before writing the report. <b>Reading packets and the extra tool calls increase token consumption.</b>",
-                ),
-              )}
-              <br />
-              {t(
-                "Reporting still works for TCP, uncaptured traffic, or when no traffic matches. This switch does not affect traffic capture, manual binding, or viewing saved evidence. It takes effect for the next round of agents; once disabled, new automatic bindings are rejected immediately.",
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex items-center justify-between gap-4">
-            <Label htmlFor="agent-traffic-binding" className="text-sm font-normal text-muted-foreground">
-              {agentTrafficBinding ? t("On · increases token consumption") : t("Off · manual binding still available")}
-            </Label>
-            <Switch
+          <SettingsSection
+            sectionKey="binding"
+            icon={LinkIcon}
+            title={t("Agent traffic binding")}
+            description={
+              <div id="agent-traffic-binding-description" className="grid gap-1.5">
+                <p>
+                  {rich(
+                    t(
+                      "Off by default. When enabled, the report agent triggered on vulnerability creation reviews existing HTTP requests/responses and links the matching traffic before writing the report. <b>Reading packets and the extra tool calls increase token consumption.</b>",
+                    ),
+                  )}
+                </p>
+                <p>
+                  {t(
+                    "Reporting still works for TCP, uncaptured traffic, or when no traffic matches. This switch does not affect traffic capture, manual binding, or viewing saved evidence. It takes effect for the next round of agents; once disabled, new automatic bindings are rejected immediately.",
+                  )}
+                </p>
+              </div>
+            }
+          >
+            <ToggleRow
               id="agent-traffic-binding"
-              aria-describedby="agent-traffic-binding-description"
+              describedBy="agent-traffic-binding-description"
+              label={t("Automatic agent traffic binding")}
+              help={
+                agentTrafficBinding ? t("On · increases token consumption") : t("Off · manual binding still available")
+              }
               checked={agentTrafficBinding}
               disabled={!loaded || saving}
-              onCheckedChange={toggleAgentTrafficBinding}
+              onChange={toggleAgentTrafficBinding}
             />
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <RadioTowerIcon className="size-4" />
-              {t("Global proxy")}
-            </CardTitle>
-            <CardDescription>
-              {rich(
-                t(
-                  "All agents' <b>target traffic</b> egresses through this proxy (hide the source IP / use a jump host). Supports <b>http / https / socks5</b>, optionally with <code>user:pass</code> authentication. Empty = direct connection.",
-                ),
-              )}
-              <br />
-              {rich(
-                t(
-                  "With <b>traffic capture</b> on, it acts as the recording proxy's <b>upstream</b> (traffic is still stored in full, then egresses through this proxy); with capture off, it is injected directly into the agent's bash / WebFetch egress. Independent of the web search proxy and the LLM proxy.",
-                ),
-              )}
-              <br />
-              {rich(
-                t(
-                  "<b>Note</b>: with <b>capture off</b>, socks5 relies on each CLI tool honoring <code>ALL_PROXY</code> (curl works; some tools may ignore it). If you mainly use socks5, enable traffic capture — on that path the MITM does the dialing itself, invisible to tools and reliably effective.",
-                ),
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
-            <Label htmlFor="global-proxy" className="text-sm font-normal text-muted-foreground">
-              {t("Proxy address")}
-            </Label>
-            <div className="flex items-center gap-2">
-              <Input
-                id="global-proxy"
-                autoComplete="off"
-                placeholder={t("socks5://user:pass@host:1080 or http://host:port (empty = direct)")}
-                value={globalProxyInput}
-                disabled={!loaded || savingGlobalProxy}
-                onChange={(e) => dispatch({ type: "globalProxyChanged", value: e.target.value })}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => globalProxyTest.mutate()}
-                disabled={!loaded || testingGlobalProxy || !globalProxyInput.trim()}
-              >
-                {testingGlobalProxy ? t("Testing…") : t("Test connection")}
-              </Button>
-              <Button type="button" onClick={() => globalProxySave.mutate()} disabled={!loaded || savingGlobalProxy}>
-                {t("Save")}
-              </Button>
+          <SettingsSection
+            sectionKey="proxy"
+            icon={GlobeIcon}
+            title={t("Global proxy")}
+            description={
+              <>
+                <p>
+                  {rich(
+                    t(
+                      "All agents' <b>target traffic</b> egresses through this proxy (hide the source IP / use a jump host). Supports <b>http / https / socks5</b>, optionally with <code>user:pass</code> authentication. Empty = direct connection.",
+                    ),
+                  )}
+                </p>
+                <p>
+                  {rich(
+                    t(
+                      "With <b>traffic capture</b> on, it acts as the recording proxy's <b>upstream</b> (traffic is still stored in full, then egresses through this proxy); with capture off, it is injected directly into the agent's bash / WebFetch egress. Independent of the web search proxy and the LLM proxy.",
+                    ),
+                  )}
+                </p>
+                <p>
+                  {rich(
+                    t(
+                      "<b>Note</b>: with <b>capture off</b>, socks5 relies on each CLI tool honoring <code>ALL_PROXY</code> (curl works; some tools may ignore it). If you mainly use socks5, enable traffic capture — on that path the MITM does the dialing itself, invisible to tools and reliably effective.",
+                    ),
+                  )}
+                </p>
+              </>
+            }
+          >
+            <div className="grid gap-1.5">
+              <FieldLabel htmlFor="global-proxy">{t("Proxy address")}</FieldLabel>
+              <div className={FIELD_ROW_CLASS}>
+                <Input
+                  id="global-proxy"
+                  autoComplete="off"
+                  className={cn(FIELD_INPUT_CLASS, "font-mono")}
+                  placeholder={t("socks5://user:pass@host:1080 or http://host:port (empty = direct)")}
+                  value={globalProxyInput}
+                  disabled={!loaded || savingGlobalProxy}
+                  onChange={(e) => dispatch({ type: "globalProxyChanged", value: e.target.value })}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  className={FIELD_BUTTON_CLASS}
+                  onClick={() => globalProxyTest.mutate()}
+                  disabled={!loaded || testingGlobalProxy || !globalProxyInput.trim()}
+                >
+                  <PlugZapIcon />
+                  {testingGlobalProxy ? t("Testing…") : t("Test connection")}
+                </Button>
+                <Button
+                  type="button"
+                  className={FIELD_BUTTON_CLASS}
+                  onClick={() => globalProxySave.mutate()}
+                  disabled={!loaded || savingGlobalProxy}
+                >
+                  {t("Save")}
+                </Button>
+              </div>
+              <Hint>
+                {globalProxyInput.trim()
+                  ? t("Configured · all target traffic egresses through this proxy")
+                  : t("Not configured · target traffic egresses directly")}
+              </Hint>
             </div>
-            <p className="text-muted-foreground text-xs">
-              {globalProxyInput.trim()
-                ? t("Configured · all target traffic egresses through this proxy")
-                : t("Not configured · target traffic egresses directly")}
-            </p>
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <ShieldAlertIcon className="size-4" />
-              {t("Operation constraint injection")}
-            </CardTitle>
-            <CardDescription>
-              {rich(
-                t(
-                  'When enabled, each task\'s <b>operation constraints</b> (the allow/deny entries maintained under "Operation constraints" in the task overview) are spliced into the corresponding agent\'s system prompt to bound the exploration scope (e.g. "only test the current port", "no brute forcing").',
-                ),
-              )}
-              <br />
-              {rich(
-                t(
-                  "You can control injection into the <b>planner</b> and the <b>worker</b> separately; both are on by default. Switching takes effect immediately (read on the next turn) without rebuilding agents. When off, the agent no longer sees the constraints.",
-                ),
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="inject-planner" className="text-sm font-normal text-muted-foreground">
-                {injectPlanner ? t("Inject into planner · On") : t("Inject into planner · Off")}
-              </Label>
-              <Switch
+          <SettingsSection
+            sectionKey="constraints"
+            icon={ShieldCheckIcon}
+            title={t("Operation constraints")}
+            description={
+              <>
+                <p>
+                  {rich(
+                    t(
+                      'When enabled, each task\'s <b>operation constraints</b> (the allow/deny entries maintained under "Operation constraints" in the task overview) are spliced into the corresponding agent\'s system prompt to bound the exploration scope (e.g. "only test the current port", "no brute forcing").',
+                    ),
+                  )}
+                </p>
+                <p>
+                  {rich(
+                    t(
+                      "You can control injection into the <b>planner</b> and the <b>worker</b> separately; both are on by default. Switching takes effect immediately (read on the next turn) without rebuilding agents. When off, the agent no longer sees the constraints.",
+                    ),
+                  )}
+                </p>
+              </>
+            }
+          >
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <ToggleRow
                 id="inject-planner"
+                label={injectPlanner ? t("Inject into planner · On") : t("Inject into planner · Off")}
                 checked={injectPlanner}
                 disabled={!loaded}
-                onCheckedChange={toggleInjectPlanner}
+                onChange={toggleInjectPlanner}
               />
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="inject-worker" className="text-sm font-normal text-muted-foreground">
-                {injectWorker ? t("Inject into worker · On") : t("Inject into worker · Off")}
-              </Label>
-              <Switch
+              <ToggleRow
                 id="inject-worker"
+                label={injectWorker ? t("Inject into worker · On") : t("Inject into worker · Off")}
                 checked={injectWorker}
                 disabled={!loaded}
-                onCheckedChange={toggleInjectWorker}
+                onChange={toggleInjectWorker}
               />
             </div>
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <FlaskConicalIcon className="size-4" />
-              {t("Experimental features")}
-            </CardTitle>
-            <CardDescription>
-              {t(
-                "Mechanisms still being validated, off by default. They may change agent behavior or affect stability; enable only after understanding the impact.",
-              )}
-              <br />
-              {rich(
+          <SettingsSection
+            sectionKey="experimental"
+            icon={FlaskConicalIcon}
+            title={t("Experimental")}
+            description={
+              <p>
+                {t(
+                  "Mechanisms still being validated, off by default. They may change agent behavior or affect stability; enable only after understanding the impact.",
+                )}
+              </p>
+            }
+          >
+            <ToggleRow
+              id="noa-compaction"
+              label={noaCompaction ? t("noa context compaction · On") : t("noa context compaction · Off")}
+              help={rich(
                 t(
                   "<b>noa context compaction</b>: the model actively compacts long conversation history (norma v0.4.0). When enabled, the four agent types integrated into the platform (<b>planner / worker / main agent / chat</b>) switch to noa-managed context in place of the built-in compaction, and the pre-compaction originals are archived under the task working directory for later review. Switching takes effect immediately (for runs started afterwards) without rebuilding agents; when disabled, the built-in compaction is restored immediately.",
                 ),
               )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex items-center justify-between gap-4">
-            <Label htmlFor="noa-compaction" className="text-sm font-normal text-muted-foreground">
-              {noaCompaction ? t("noa context compaction · On") : t("noa context compaction · Off")}
-            </Label>
-            <Switch
-              id="noa-compaction"
               checked={noaCompaction}
               disabled={!loaded}
-              onCheckedChange={toggleNoaCompaction}
+              onChange={toggleNoaCompaction}
             />
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <SearchIcon className="size-4" />
-              {t("Web search")}
-            </CardTitle>
-            <CardDescription>
-              {rich(
-                t(
-                  "This is the web search <b>master switch + source config</b>. Only when it is enabled can <b>each agent's config</b> separately choose whether to enable <b>web_search</b> (returns only titles/links/snippets without fetching bodies; fetching is handled by WebFetch). Web search does <b>not</b> go through the recording proxy and is independent of traffic capture.",
-                ),
-              )}
-              <br />
-              {rich(
-                t(
-                  "Sources: <b>DuckDuckGo (ddgs)</b> (no key needed), <b>Brave (free tier)</b> (requires a Brave API Key), <b>Tavily</b> (requires a Tavily API Key) or <b>DeepSeek</b> (reuses the current LLM config). When the master switch is off, the per-agent web search switches are unavailable.",
-                ),
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-4">
-              <Label htmlFor="web-search" className="text-sm font-normal text-muted-foreground">
-                {webSearch
+          <SettingsSection
+            sectionKey="web-search"
+            icon={SearchIcon}
+            title={t("Web search")}
+            description={
+              <>
+                <p>
+                  {rich(
+                    t(
+                      "This is the web search <b>master switch + source config</b>. Only when it is enabled can <b>each agent's config</b> separately choose whether to enable <b>web_search</b> (returns only titles/links/snippets without fetching bodies; fetching is handled by WebFetch). Web search does <b>not</b> go through the recording proxy and is independent of traffic capture.",
+                    ),
+                  )}
+                </p>
+                <p>
+                  {rich(
+                    t(
+                      "Sources: <b>DuckDuckGo (ddgs)</b> (no key needed), <b>Brave (free tier)</b> (requires a Brave API Key), <b>Tavily</b> (requires a Tavily API Key) or <b>DeepSeek</b> (reuses the current LLM config). When the master switch is off, the per-agent web search switches are unavailable.",
+                    ),
+                  )}
+                </p>
+              </>
+            }
+          >
+            <ToggleRow
+              id="web-search"
+              label={t("Web search")}
+              help={
+                webSearch
                   ? t("Master switch on · can be enabled per agent config")
-                  : t("Off · agents cannot enable web search")}
-              </Label>
-              <Switch
-                id="web-search"
-                checked={webSearch}
-                disabled={!loaded || saving}
-                onCheckedChange={(v) => {
-                  dispatch({ type: "webSearchChanged", patch: { enabled: v } }); // optimistic
-                  webSearchSave.mutate({ web_search_enabled: v });
-                }}
-              />
-            </div>
+                  : t("Off · agents cannot enable web search")
+              }
+              checked={webSearch}
+              disabled={!loaded || saving}
+              onChange={(v) => {
+                dispatch({ type: "webSearchChanged", patch: { enabled: v } }); // optimistic
+                webSearchSave.mutate({ web_search_enabled: v });
+              }}
+            />
 
             {webSearch && (
-              <div className="flex items-center justify-between gap-4">
-                <Label className="text-sm font-normal text-muted-foreground">{t("Search source")}</Label>
+              <div className="grid gap-1.5">
+                <FieldLabel htmlFor="web-search-backend">{t("Search source")}</FieldLabel>
                 <Select
                   value={backend}
                   disabled={!loaded || saving}
@@ -648,7 +684,7 @@ export default function SystemSettingsPage() {
                     webSearchSave.mutate({ web_search_backend: v });
                   }}
                 >
-                  <SelectTrigger className="w-48 shrink-0">
+                  <SelectTrigger id="web-search-backend" className="h-10! w-full rounded-[10px] sm:w-80">
                     <SelectValue placeholder={t("Choose a source")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -663,23 +699,26 @@ export default function SystemSettingsPage() {
             )}
 
             {webSearch && backend === "deepseek" && (
-              <div className="border-border/60 bg-muted/30 flex flex-col gap-2 rounded-md border p-3">
-                <p className="text-sm font-medium">{t("DeepSeek official web search")}</p>
-                <p className="text-muted-foreground text-xs leading-relaxed">
+              <div className="grid gap-2 rounded-xl bg-amber-500/8 px-3.5 py-3 ring-1 ring-amber-500/30 ring-inset">
+                <p className="flex items-center gap-2 font-semibold text-sm">
+                  <TriangleAlertIcon aria-hidden className="size-4 text-amber-600 dark:text-amber-400" />
+                  {t("DeepSeek official web search")}
+                </p>
+                <p className="text-[12.5px] text-muted-foreground leading-relaxed">
                   {rich(
                     t(
                       "This source directly reuses the <b>currently active LLM config</b>. It therefore supports <b>official DeepSeek models only</b>, and that config <b>must use the anthropic protocol</b> — DeepSeek's OpenAI-protocol endpoint does not support server-side search. This source may stop working after switching LLM configs.",
                     ),
                   )}
                 </p>
-                <p className="text-muted-foreground text-xs leading-relaxed">
+                <p className="text-[12.5px] text-muted-foreground leading-relaxed">
                   {rich(
                     t(
                       "Unlike other sources, the search runs <b>server-side on DeepSeek</b>: each search consumes an extra model call (incurring token costs), search requests <b>do not go through the egress proxy above</b> and are <b>not recorded as traffic</b>; results contain <b>titles and links only</b> (no snippets); use WebFetch when you need the page body.",
                     ),
                   )}
                 </p>
-                <p className="text-muted-foreground text-xs leading-relaxed">
+                <p className="text-[12.5px] text-muted-foreground leading-relaxed">
                   {t(
                     'Verify these conditions yourself; the system does not block on them. Use the "Test search" button below to run a real search and check.',
                   )}
@@ -688,16 +727,17 @@ export default function SystemSettingsPage() {
             )}
 
             {webSearch && backend === "brave-free" && (
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="brave-key" className="text-sm font-normal text-muted-foreground">
+              <div className="grid gap-1.5">
+                <FieldLabel htmlFor="brave-key">
                   Brave Search API Key
-                  {braveKeySet && <span className="ml-2 text-xs text-emerald-500">{t("Configured")}</span>}
-                </Label>
-                <div className="flex items-center gap-2">
+                  {braveKeySet && <ConfiguredBadge />}
+                </FieldLabel>
+                <div className={FIELD_ROW_CLASS}>
                   <Input
                     id="brave-key"
                     type="password"
                     autoComplete="off"
+                    className={FIELD_INPUT_CLASS}
                     placeholder={braveKeySet ? t("Configured (leave empty to keep)") : t("Enter Brave API Key")}
                     value={braveKeyInput}
                     disabled={!loaded || savingKey}
@@ -705,6 +745,7 @@ export default function SystemSettingsPage() {
                   />
                   <Button
                     type="button"
+                    className={FIELD_BUTTON_CLASS}
                     onClick={() => braveKeySave.mutate()}
                     disabled={!loaded || savingKey || braveKeyInput.trim() === ""}
                   >
@@ -712,29 +753,30 @@ export default function SystemSettingsPage() {
                   </Button>
                 </div>
                 {braveNeedsKey && (
-                  <p className="text-xs text-amber-500">
+                  <Hint tone="warn">
                     {t(
                       "Brave is selected but no key is configured — the search tool stays disabled until you save one.",
                     )}
-                  </p>
+                  </Hint>
                 )}
-                <p className="text-muted-foreground text-xs">
+                <Hint>
                   {t("The free tier allows about 2,000 queries/month. Get a key at https://brave.com/search/api/.")}
-                </p>
+                </Hint>
               </div>
             )}
 
             {webSearch && backend === "tavily" && (
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="tavily-key" className="text-sm font-normal text-muted-foreground">
+              <div className="grid gap-1.5">
+                <FieldLabel htmlFor="tavily-key">
                   Tavily Search API Key
-                  {tavilyKeySet && <span className="ml-2 text-xs text-emerald-500">{t("Configured")}</span>}
-                </Label>
-                <div className="flex items-center gap-2">
+                  {tavilyKeySet && <ConfiguredBadge />}
+                </FieldLabel>
+                <div className={FIELD_ROW_CLASS}>
                   <Input
                     id="tavily-key"
                     type="password"
                     autoComplete="off"
+                    className={FIELD_INPUT_CLASS}
                     placeholder={
                       tavilyKeySet ? t("Configured (leave empty to keep)") : t("Enter Tavily API Key (tvly-…)")
                     }
@@ -746,6 +788,7 @@ export default function SystemSettingsPage() {
                   />
                   <Button
                     type="button"
+                    className={FIELD_BUTTON_CLASS}
                     onClick={() => tavilyKeySave.mutate()}
                     disabled={!loaded || savingTavilyKey || tavilyKeyInput.trim() === ""}
                   >
@@ -753,29 +796,28 @@ export default function SystemSettingsPage() {
                   </Button>
                 </div>
                 {webSearch && backend === "tavily" && !tavilyKeySet && (
-                  <p className="text-xs text-amber-500">
+                  <Hint tone="warn">
                     {t(
                       "Tavily is selected but no key is configured — the search tool stays disabled until you save one.",
                     )}
-                  </p>
+                  </Hint>
                 )}
-                <p className="text-muted-foreground text-xs">
-                  {t("Register and get an API key at https://tavily.com.")}
-                </p>
+                <Hint>{t("Register and get an API key at https://tavily.com.")}</Hint>
               </div>
             )}
 
             {webSearch && backend === "keenable" && (
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="keenable-key" className="text-sm font-normal text-muted-foreground">
+              <div className="grid gap-1.5">
+                <FieldLabel htmlFor="keenable-key">
                   {t("Keenable Search API Key (optional)")}
-                  {keenableKeySet && <span className="ml-2 text-xs text-emerald-500">{t("Configured")}</span>}
-                </Label>
-                <div className="flex items-center gap-2">
+                  {keenableKeySet && <ConfiguredBadge />}
+                </FieldLabel>
+                <div className={FIELD_ROW_CLASS}>
                   <Input
                     id="keenable-key"
                     type="password"
                     autoComplete="off"
+                    className={FIELD_INPUT_CLASS}
                     placeholder={
                       keenableKeySet
                         ? t("Configured (leave empty to keep)")
@@ -789,170 +831,297 @@ export default function SystemSettingsPage() {
                   />
                   <Button
                     type="button"
+                    className={FIELD_BUTTON_CLASS}
                     onClick={() => keenableKeySave.mutate()}
                     disabled={!loaded || savingKeenableKey || keenableKeyInput.trim() === ""}
                   >
                     {t("Save")}
                   </Button>
                 </div>
-                <p className="text-muted-foreground text-xs leading-relaxed">
+                <Hint className="leading-relaxed">
                   {rich(
                     t(
-                      "Queries leave this instance and go to api.keenable.ai. The request carries <b>X-Keenable-Title: ARTEX</b> so the provider can identify the caller. With no key, the public endpoint is rate-limited per IP; a key raises the limit, but the backend works without one.",
+                      "Queries leave this instance and go to api.keenable.ai. The request carries <b>X-Keenable-Title: Mantis</b> so the provider can identify the caller. With no key, the public endpoint is rate-limited per IP; a key raises the limit, but the backend works without one.",
                     ),
                   )}
-                </p>
+                </Hint>
               </div>
             )}
 
             {webSearch && (
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="ws-proxy" className="text-sm font-normal text-muted-foreground">
-                  {t("Egress proxy (optional)")}
-                </Label>
-                <div className="flex items-center gap-2">
+              <div className="grid gap-1.5">
+                <FieldLabel htmlFor="ws-proxy">{t("Egress proxy (optional)")}</FieldLabel>
+                <div className={FIELD_ROW_CLASS}>
                   <Input
                     id="ws-proxy"
                     autoComplete="off"
+                    className={cn(FIELD_INPUT_CLASS, "font-mono")}
                     placeholder={t("http://host:port or socks5://host:port (empty = direct)")}
                     value={proxyInput}
                     disabled={!loaded || savingProxy}
                     onChange={(e) => dispatch({ type: "webSearchChanged", patch: { proxy: e.target.value } })}
                   />
-                  <Button type="button" onClick={() => proxySave.mutate()} disabled={!loaded || savingProxy}>
+                  <Button
+                    type="button"
+                    className={FIELD_BUTTON_CLASS}
+                    onClick={() => proxySave.mutate()}
+                    disabled={!loaded || savingProxy}
+                  >
                     {t("Save")}
                   </Button>
                 </div>
-                <p className="text-muted-foreground text-xs">
+                <Hint>
                   {t(
                     "A dedicated egress proxy used only to reach search endpoints (VPN/SOCKS etc.). Unrelated to the traffic-recording MITM proxy; use it to reach endpoints when the network is blocked.",
                   )}
-                </p>
+                </Hint>
               </div>
             )}
 
             {webSearch && (
-              <div className="flex items-center justify-between gap-4 border-t pt-4">
-                <p className="text-muted-foreground text-xs">
-                  {t('Run a real "test" search with the current config (source + proxy + key) to verify it works.')}
-                </p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Button
                   type="button"
                   variant="outline"
+                  className={FIELD_BUTTON_CLASS}
                   onClick={() => searchTest.mutate()}
                   disabled={!loaded || testing}
-                  className="shrink-0"
                 >
+                  <SearchIcon />
                   {testing ? t("Testing…") : t("Test search")}
                 </Button>
+                <span className="text-[12.5px] text-muted-foreground">
+                  {t('Run a real "test" search with the current config (source + proxy + key) to verify it works.')}
+                </span>
               </div>
             )}
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <RadioTowerIcon className="size-4" />
-              {t("Custom scripts · Python interpreter")}
-            </CardTitle>
-            <CardDescription>
-              {rich(
-                t(
-                  "Custom <b>script</b> tools run Python with it. Auto-detected at startup (python3 first); you can enter an absolute path to a venv / specific version here; leave empty to auto-detect at runtime.",
-                ),
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
-            <div className="flex items-center gap-2">
+          <SettingsSection
+            sectionKey="python"
+            icon={TerminalIcon}
+            title={t("Python interpreter")}
+            description={
+              <p>
+                {rich(
+                  t(
+                    "Custom <b>script</b> tools run Python with it. Auto-detected at startup (python3 first); you can enter an absolute path to a venv / specific version here; leave empty to auto-detect at runtime.",
+                  ),
+                )}
+              </p>
+            }
+          >
+            <div className={FIELD_ROW_CLASS}>
               <Input
-                className="font-mono text-sm"
+                aria-label={t("Python interpreter")}
+                className={cn(FIELD_INPUT_CLASS, "font-mono")}
                 placeholder={t("/usr/bin/python3 (empty = auto-detect)")}
                 value={pyInterp}
                 disabled={!loaded || saving}
                 onChange={(e) => dispatch({ type: "runtimeChanged", patch: { pythonInterpreter: e.target.value } })}
               />
-              <Button variant="outline" onClick={() => pythonDetect.mutate()} disabled={!loaded || saving}>
+              <Button
+                variant="outline"
+                className={FIELD_BUTTON_CLASS}
+                onClick={() => pythonDetect.mutate()}
+                disabled={!loaded || saving}
+              >
+                <RefreshCwIcon />
                 {t("Re-detect")}
               </Button>
-              <Button onClick={() => pythonSave.mutate()} disabled={!loaded || saving}>
+              <Button className={FIELD_BUTTON_CLASS} onClick={() => pythonSave.mutate()} disabled={!loaded || saving}>
                 {t("Save")}
               </Button>
             </div>
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <CpuIcon className="size-4" />
-              {t("Work concurrency · worker agent count")}
-            </CardTitle>
-            <CardDescription>
-              {rich(
-                t(
-                  "The number of worker agents running concurrently per task (default 3). Higher values mean more parallel probing and higher consumption. Changes <b>apply to tasks started afterwards</b>; running tasks are unaffected.",
-                ),
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
+          <SettingsSection
+            sectionKey="workers"
+            icon={BotIcon}
+            title={t("Worker concurrency")}
+            description={
+              <p>
+                {rich(
+                  t(
+                    "The number of worker agents running concurrently per task (default 3). Higher values mean more parallel probing and higher consumption. Changes <b>apply to tasks started afterwards</b>; running tasks are unaffected.",
+                  ),
+                )}
+              </p>
+            }
+          >
             <div className="flex items-center gap-2">
               <Input
                 type="number"
                 min={1}
-                className="w-32 font-mono text-sm"
+                aria-label={t("Worker concurrency")}
+                className={cn(FIELD_INPUT_CLASS, "w-32 font-mono")}
                 placeholder="3"
                 value={workers}
                 disabled={!loaded || savingWorkers}
                 onChange={(e) => dispatch({ type: "runtimeChanged", patch: { workers: e.target.value } })}
               />
-              <Button onClick={saveWorkers} disabled={!loaded || savingWorkers}>
+              <Button className={FIELD_BUTTON_CLASS} onClick={saveWorkers} disabled={!loaded || savingWorkers}>
                 {t("Save")}
               </Button>
             </div>
-          </CardContent>
-        </Card>
+          </SettingsSection>
 
-        <Card className="mb-4 break-inside-avoid md:mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <KeyboardIcon className="size-4" />
-              {t("Chat input send key binding")}
-            </CardTitle>
-            <CardDescription>
-              {t(
-                "Shared by the main-agent chat inputs on the chat page and task details; takes effect immediately on selection, no saving needed.",
-              )}
-              <br />
-              {rich(
-                t(
-                  "This preference <b>lives only in this browser</b>, does not sync with the account, and must be set again after switching browsers or clearing site data.",
-                ),
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex items-center justify-between gap-4">
-            <Label htmlFor="chat-send-mode" className="text-sm font-normal text-muted-foreground">
-              {t("Send mode")}
-            </Label>
-            <Select value={sendMode} onValueChange={(v) => setChatSendMode(v as ChatSendMode)}>
-              <SelectTrigger id="chat-send-mode" className="w-72">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {CHAT_SEND_MODE_OPTIONS.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </CardContent>
+          <SettingsSection
+            sectionKey="send-key"
+            icon={KeyboardIcon}
+            title={t("Chat send key")}
+            description={
+              <>
+                <p>
+                  {t(
+                    "Shared by the main-agent chat inputs on the chat page and task details; takes effect immediately on selection, no saving needed.",
+                  )}
+                </p>
+                <p>
+                  {rich(
+                    t(
+                      "This preference <b>lives only in this browser</b>, does not sync with the account, and must be set again after switching browsers or clearing site data.",
+                    ),
+                  )}
+                </p>
+              </>
+            }
+          >
+            <div className="grid gap-1.5">
+              <FieldLabel htmlFor="chat-send-mode">{t("Send mode")}</FieldLabel>
+              <Select value={sendMode} onValueChange={(v) => setChatSendMode(v as ChatSendMode)}>
+                <SelectTrigger id="chat-send-mode" className="h-10! w-full rounded-[10px] sm:w-80">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {CHAT_SEND_MODE_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </SettingsSection>
         </Card>
       </div>
     </div>
+  );
+}
+
+// The sections of the panel, in page order, for the section nav.
+const SECTIONS: { key: string; icon: LucideIcon; title: () => string }[] = [
+  { key: "capture", icon: ActivityIcon, title: () => t("Traffic capture") },
+  { key: "retention", icon: EraserIcon, title: () => t("Traffic retention") },
+  { key: "noise", icon: GaugeIcon, title: () => t("Target noise") },
+  { key: "dnslog", icon: RadarIcon, title: () => "DNSLog" },
+  { key: "ssrf", icon: CrosshairIcon, title: () => t("SSRF verification") },
+  { key: "binding", icon: LinkIcon, title: () => t("Agent traffic binding") },
+  { key: "proxy", icon: GlobeIcon, title: () => t("Global proxy") },
+  { key: "constraints", icon: ShieldCheckIcon, title: () => t("Operation constraints") },
+  { key: "experimental", icon: FlaskConicalIcon, title: () => t("Experimental") },
+  { key: "web-search", icon: SearchIcon, title: () => t("Web search") },
+  { key: "python", icon: TerminalIcon, title: () => t("Python interpreter") },
+  { key: "workers", icon: BotIcon, title: () => t("Worker concurrency") },
+  { key: "send-key", icon: KeyboardIcon, title: () => t("Chat send key") },
+];
+
+// SectionNav jumps to a section of the panel and marks the one being read.
+function SectionNav({ panelRef }: { panelRef: React.RefObject<HTMLDivElement | null> }) {
+  const [active, setActive] = React.useState(SECTIONS[0].key);
+  const stripRef = React.useRef<HTMLElement>(null);
+  // After a click the clicked section stays marked while the page scrolls to it.
+  const lockUntil = React.useRef(0);
+
+  // Scroll spy: the active section is the last one whose top has passed the upper part of the screen.
+  React.useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (Date.now() < lockUntil.current) return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      // From lg up the panel scrolls itself; below that the page scrolls.
+      const inPanel = getComputedStyle(panel).overflowY !== "visible" && panel.scrollHeight > panel.clientHeight + 1;
+      const limit = inPanel ? panel.getBoundingClientRect().top + 40 : 140;
+      const atBottom = inPanel
+        ? panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 4
+        : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const nodes = panel.querySelectorAll<HTMLElement>("[data-settings-section]");
+      let current = SECTIONS[0].key;
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top <= limit) current = node.dataset.settingsSection ?? current;
+      }
+      // At the bottom the last sections can never reach the top: mark the last one.
+      if (atBottom && nodes.length) current = nodes[nodes.length - 1].dataset.settingsSection ?? current;
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    const panel = panelRef.current;
+    panel?.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      panel?.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [panelRef]);
+
+  // On the scrolling strip (small screens), keep the active button in view.
+  React.useEffect(() => {
+    const strip = stripRef.current;
+    const button = strip?.querySelector<HTMLElement>(`[data-section-key="${active}"]`);
+    if (!strip || !button || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: button.offsetLeft - 8, behavior: "smooth" });
+  }, [active]);
+
+  return (
+    <Card className="gap-0 p-0 lg:max-h-[calc(100vh-13.5rem)] lg:overflow-y-auto">
+      <nav
+        ref={stripRef}
+        aria-label={t("Sections")}
+        className="flex gap-1 overflow-x-auto p-2 scrollbar-thin scrollbar-track-transparent lg:grid lg:overflow-visible"
+      >
+        {SECTIONS.map((s) => (
+          <button
+            key={s.key}
+            type="button"
+            data-section-key={s.key}
+            aria-current={active === s.key ? "true" : undefined}
+            className={cn(
+              "flex min-h-[42px] flex-none items-center gap-2.5 rounded-[10px] px-3 text-start font-semibold text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground",
+              "aria-[current]:bg-sidebar aria-[current]:text-white aria-[current]:[&_svg]:text-primary dark:aria-[current]:ring-1 dark:aria-[current]:ring-white/10",
+            )}
+            onClick={() => {
+              setActive(s.key);
+              lockUntil.current = Date.now() + 1000;
+              document.getElementById(sectionAnchor(s.key))?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                block: "start",
+              });
+            }}
+          >
+            <s.icon aria-hidden className="size-[17px] flex-none" />
+            <span className="whitespace-nowrap lg:whitespace-normal">{s.title()}</span>
+          </button>
+        ))}
+      </nav>
+    </Card>
+  );
+}
+
+// ConfiguredBadge marks an API key that is stored on the server; the key itself is never shown.
+function ConfiguredBadge() {
+  return (
+    <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2 py-px font-semibold text-[11.5px] text-emerald-700 dark:text-emerald-300">
+      <span className="size-1.5 rounded-full bg-emerald-500" />
+      {t("Configured")}
+    </span>
   );
 }
 
@@ -1006,66 +1175,87 @@ function DNSLogCard() {
     }
   };
   return (
-    <Card className="mb-4 break-inside-avoid md:mb-6" data-testid="dnslog-settings">
-      <CardHeader>
-        <CardTitle>DNSLog (Interactsh)</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        {error && <p role="alert">{error}</p>}
-        {!saved && (
-          <Button variant="outline" disabled={busy} onClick={load}>
+    <SettingsSection sectionKey="dnslog" icon={RadarIcon} data-testid="dnslog-settings" title="DNSLog (Interactsh)">
+      {error && (
+        <p role="alert" className="break-words text-destructive text-sm">
+          {error}
+        </p>
+      )}
+      {!saved && (
+        <div>
+          <Button variant="outline" className={FIELD_BUTTON_CLASS} disabled={busy} onClick={load}>
             {busy ? t("Loading…") : t("Reload")}
           </Button>
-        )}
-        <div className="flex items-center justify-between">
-          <Label htmlFor="dnslog-enabled">{t("Enable")}</Label>
-          <Switch
-            id="dnslog-enabled"
-            checked={form.enabled}
+        </div>
+      )}
+      <ToggleRow
+        id="dnslog-enabled"
+        label={t("Enable")}
+        checked={form.enabled}
+        disabled={!saved || busy}
+        onChange={(enabled) => setForm({ ...form, enabled })}
+      />
+      <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
+        <div className="grid gap-1.5">
+          <FieldLabel htmlFor="dnslog-server">{t("URL")}</FieldLabel>
+          <Input
+            id="dnslog-server"
+            className={cn(FIELD_INPUT_CLASS, "font-mono")}
+            value={form.server}
+            placeholder="https://dnslog.example.com"
             disabled={!saved || busy}
-            onCheckedChange={(enabled) => setForm({ ...form, enabled })}
+            onChange={(e) => setForm({ ...form, server: e.target.value })}
           />
         </div>
-        <Label htmlFor="dnslog-server">{t("URL")}</Label>
-        <Input
-          id="dnslog-server"
-          value={form.server}
-          placeholder="https://dnslog.example.com"
-          disabled={!saved || busy}
-          onChange={(e) => setForm({ ...form, server: e.target.value })}
-        />
-        <Label htmlFor="dnslog-domain">{t("Domain")}</Label>
-        <Input
-          id="dnslog-domain"
-          value={form.domain}
-          placeholder="callbacks.example.com"
-          disabled={!saved || busy}
-          onChange={(e) => setForm({ ...form, domain: e.target.value })}
-        />
-        <Label htmlFor="dnslog-token">{t("Token")}</Label>
+        <div className="grid gap-1.5">
+          <FieldLabel htmlFor="dnslog-domain">{t("Domain")}</FieldLabel>
+          <Input
+            id="dnslog-domain"
+            className={cn(FIELD_INPUT_CLASS, "font-mono")}
+            value={form.domain}
+            placeholder="callbacks.example.com"
+            disabled={!saved || busy}
+            onChange={(e) => setForm({ ...form, domain: e.target.value })}
+          />
+        </div>
+      </div>
+      <div className="grid gap-1.5">
+        <FieldLabel htmlFor="dnslog-token">{t("Token")}</FieldLabel>
         <div className="flex gap-2">
           <Input
             id="dnslog-token"
             type="password"
             autoComplete="new-password"
+            className={FIELD_INPUT_CLASS}
             value={token ?? ""}
             placeholder={token === undefined && saved?.token_set ? t("Configured") : ""}
             disabled={!saved || busy}
             onChange={(e) => setToken(e.target.value)}
           />
-          <Button variant="outline" disabled={!saved || busy} onClick={() => setToken("")}>
+          <Button
+            variant="outline"
+            className={FIELD_BUTTON_CLASS}
+            disabled={!saved || busy}
+            onClick={() => setToken("")}
+          >
             {t("Clear")}
           </Button>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button disabled={!saved || busy || !dirty} onClick={() => void save()}>
-            {t("Save")}
-          </Button>
-          <Button variant="outline" disabled={!saved?.enabled || busy || dirty} onClick={() => void test()}>
-            {t("Test connection")}
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button className={FIELD_BUTTON_CLASS} disabled={!saved || busy || !dirty} onClick={() => void save()}>
+          {t("Save")}
+        </Button>
+        <Button
+          variant="outline"
+          className={FIELD_BUTTON_CLASS}
+          disabled={!saved?.enabled || busy || dirty}
+          onClick={() => void test()}
+        >
+          <PlugZapIcon />
+          {t("Test connection")}
+        </Button>
+      </div>
+    </SettingsSection>
   );
 }

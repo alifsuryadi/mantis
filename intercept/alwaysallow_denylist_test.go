@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 func TestArgvAllowDenylist(t *testing.T) {

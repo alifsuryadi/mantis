@@ -5,13 +5,13 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/guard"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/norma/agentcore"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/permission"
-	"github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/nalar/agentcore"
+	"github.com/alifsuryadi/nalar/llm"
+	"github.com/alifsuryadi/nalar/permission"
+	"github.com/alifsuryadi/nalar/tool"
 )
 
 // Exercise the actual SDK event -> hook -> execution -> result path. No real

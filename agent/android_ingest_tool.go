@@ -12,10 +12,10 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/android"
-	"github.com/Autumn-27/artex/db"
-	acperm "github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/android"
+	"github.com/alifsuryadi/mantis/db"
+	acperm "github.com/alifsuryadi/nalar/permission"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 const (

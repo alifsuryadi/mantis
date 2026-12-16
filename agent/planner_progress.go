@@ -11,10 +11,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/nalar/harness"
+	"github.com/alifsuryadi/nalar/llm"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 type planningWait struct {

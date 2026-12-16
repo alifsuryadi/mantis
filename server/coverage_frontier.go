@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // coverageFrontierOpen reports whether a coverage-mode task still has uncovered

@@ -3,18 +3,21 @@
 import * as React from "react";
 
 import {
+  ArrowLeftIcon,
   ArrowUpIcon,
   Bot,
   ChevronDownIcon,
   ChevronRightIcon,
   ListChecksIcon,
   Loader2Icon,
+  MessageSquareIcon,
   MoreHorizontalIcon,
   PaperclipIcon,
   PencilIcon,
   PinIcon,
   PinOffIcon,
   PlusIcon,
+  SearchIcon,
   Square,
   Trash2Icon,
   XIcon,
@@ -49,6 +52,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -119,10 +123,76 @@ function groupByAgent(conversations: Conversation[], agentByKey: Map<string, Age
 // console — shown while a turn is streaming.
 function LiveBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">
-      <span className="size-1 animate-pulse rounded-full bg-blue-500" />
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-500/12 px-2 py-[2px] font-semibold text-[11.5px] text-blue-700 dark:text-blue-300">
+      <span className="size-1.5 animate-pulse rounded-full bg-blue-500" />
       {t("Live")}
     </span>
+  );
+}
+
+// Horizontal padding of the thread, its suggestions and the composer (mockup: clamp(16px, 4vw, 48px)).
+const THREAD_GUTTER = "px-4 sm:px-[clamp(16px,4vw,48px)]";
+
+// The transcript renderer is shared with the task console, so the chat look of its bubbles is applied
+// from here: the operator's turn becomes a slate bubble with a squared top-right corner, the agent's
+// answer a white card with a squared top-left corner.
+const CHAT_BUBBLES_CLASS = [
+  "[&_.rounded-tr-sm.bg-primary]:rounded-[16px_4px_16px_16px] [&_.rounded-tr-sm.bg-primary]:bg-[#4D6080] [&_.rounded-tr-sm.bg-primary]:px-[15px] [&_.rounded-tr-sm.bg-primary]:py-2.5 [&_.rounded-tr-sm.bg-primary]:text-[14.5px] [&_.rounded-tr-sm.bg-primary]:text-white [&_.rounded-tr-sm.bg-primary]:leading-[1.55]",
+  "[&_.rounded-lg.bg-muted.px-3]:max-w-[min(760px,100%)] [&_.rounded-lg.bg-muted.px-3]:rounded-[4px_16px_16px_16px] [&_.rounded-lg.bg-muted.px-3]:bg-card [&_.rounded-lg.bg-muted.px-3]:px-[15px] [&_.rounded-lg.bg-muted.px-3]:py-[11px] [&_.rounded-lg.bg-muted.px-3]:shadow-[var(--shadow-card)] [&_.rounded-lg.bg-muted.px-3]:ring-1 [&_.rounded-lg.bg-muted.px-3]:ring-border",
+].join(" ");
+
+// PaneHeader is the bar above the thread: agent tile, title and a muted line under it. On phones the
+// thread replaces the list, so it also carries the way back to the list.
+function PaneHeader({
+  title,
+  badges,
+  subtitle,
+  onBack,
+  children,
+}: {
+  title: React.ReactNode;
+  badges?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  onBack: () => void;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="flex min-w-0 shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b bg-card/60 px-4 py-3 sm:px-5 sm:py-3.5">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="-ml-1 size-9 shrink-0 rounded-[10px] md:hidden"
+        onClick={onBack}
+        aria-label={t("Back")}
+        title={t("Back")}
+      >
+        <ArrowLeftIcon />
+      </Button>
+      <span className="grid size-[38px] shrink-0 place-items-center rounded-[11px] bg-sidebar text-primary">
+        <Bot className="size-[18px]" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-2">
+          <b className="min-w-0 truncate font-bold text-[15px]">{title}</b>
+          {badges}
+        </div>
+        {subtitle ? (
+          <div className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-muted-foreground">{subtitle}</div>
+        ) : null}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ThreadEmpty is the centred "start a conversation" state of an empty thread.
+function ThreadEmpty({ title, text }: { title: React.ReactNode; text?: React.ReactNode }) {
+  return (
+    <div className="grid place-items-center gap-1.5 px-4 py-12 text-center text-[14px] text-muted-foreground">
+      <MessageSquareIcon className="mb-1 size-[30px] text-[#C9AC90] dark:text-[#C7AC92]" aria-hidden="true" />
+      <b className="font-bold text-foreground">{title}</b>
+      {text ? <span className="max-w-md">{text}</span> : null}
+    </div>
   );
 }
 
@@ -143,6 +213,7 @@ function Composer({
   onRemoveAttachment,
   uploading,
   allowBtw,
+  footer,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -159,6 +230,8 @@ function Composer({
   onRemoveAttachment?: (path: string) => void;
   uploading?: boolean;
   allowBtw?: boolean;
+  // Extra controls on the composer's bottom row, between the attach button and send (LLM profile, todo).
+  footer?: React.ReactNode;
 }) {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const atts = attachments ?? [];
@@ -170,62 +243,35 @@ function Composer({
     onSend();
   }
   return (
-    <div className="border-t p-3">
-      {atts.length > 0 && (
-        <div className="mb-2 flex flex-wrap gap-1.5">
-          {atts.map((a) => (
-            <div
-              key={a.path}
-              className="flex items-center gap-1.5 rounded-md border bg-muted/50 px-2 py-1 text-xs"
-              title={a.path}
-            >
-              <PaperclipIcon className="size-3 shrink-0 text-primary" />
-              <span className="max-w-[160px] truncate">{a.name}</span>
-              <span className="text-muted-foreground">{formatBytes(a.size)}</span>
-              {onRemoveAttachment && (
-                <button
-                  type="button"
-                  className="ml-0.5 text-muted-foreground hover:text-foreground"
-                  onClick={() => onRemoveAttachment(a.path)}
-                  title={t("Remove")}
-                >
-                  <XIcon className="size-3" />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-      <div className="flex flex-wrap items-center gap-2">
-        {leftSlot ? <div className="w-full sm:w-auto">{leftSlot}</div> : null}
-        {onPickFiles && (
-          <>
-            <input
-              ref={fileInputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={(e) => {
-                // A FileList is live-bound to the input element: snapshot it into an array first, then clear value,
-                // otherwise the async onPickFiles (which may need to create a conversation first in draft mode) resumes with an empty list.
-                const picked = Array.from(e.target.files ?? []);
-                e.target.value = ""; // allow re-picking the same file
-                if (picked.length > 0) onPickFiles(picked);
-              }}
-            />
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={disabled || uploading}
-              title={t("Upload files")}
-            >
-              {uploading ? <Loader2Icon className="size-4 animate-spin" /> : <PaperclipIcon className="size-4" />}
-            </Button>
-          </>
+    <div className={cn("shrink-0 pt-2 pb-3 sm:pb-[18px]", THREAD_GUTTER)}>
+      <div className="rounded-[18px] bg-card p-2.5 shadow-[var(--shadow-card)] ring-1 ring-border transition-shadow focus-within:ring-2 focus-within:ring-[#4D6080] dark:focus-within:ring-[#93A8CC]">
+        {atts.length > 0 && (
+          <div className="mb-1.5 flex flex-wrap gap-1.5 px-1 pt-0.5">
+            {atts.map((a) => (
+              <div
+                key={a.path}
+                className="flex items-center gap-1.5 rounded-[9px] border bg-muted px-2 py-1 text-xs"
+                title={a.path}
+              >
+                <PaperclipIcon className="size-3 shrink-0 text-primary" />
+                <span className="max-w-[160px] truncate font-medium">{a.name}</span>
+                <span className="text-muted-foreground">{formatBytes(a.size)}</span>
+                {onRemoveAttachment && (
+                  <button
+                    type="button"
+                    className="ml-0.5 text-muted-foreground hover:text-foreground"
+                    onClick={() => onRemoveAttachment(a.path)}
+                    title={t("Remove")}
+                  >
+                    <XIcon className="size-3" />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
         )}
         <MentionTextarea
-          className="max-h-40 min-h-10 min-w-0 flex-1 resize-none"
+          className="max-h-[180px] min-h-12 resize-none rounded-none border-0 bg-transparent px-2 py-1.5 text-base leading-normal shadow-none focus-visible:ring-0 disabled:bg-transparent md:text-[15px] dark:bg-transparent dark:disabled:bg-transparent"
           rows={1}
           placeholder={placeholder}
           value={value}
@@ -233,28 +279,75 @@ function Composer({
           onValueChange={onChange}
           onKeyDown={onKeyDown}
         />
-        {running && allowBtw && isBtwCommand(value) && (
-          <Button size="icon" onClick={onSend} aria-label={t("Send side question")} title={t("Send side question")}>
-            <ArrowUpIcon />
-          </Button>
-        )}
-        {running ? (
-          // while a run is in flight the send button becomes a stop button —
-          // aborts just this session (the trigger queue keeps going).
-          <Button size="icon" variant="destructive" onClick={onStop} disabled={stopDisabled} title={t("Stop this run")}>
-            <Square className="size-3.5 fill-current" />
-          </Button>
-        ) : (
-          <Button
-            size="icon"
-            onClick={onSend}
-            disabled={disabled || (!value.trim() && atts.length === 0)}
-            title={t("Send message")}
-            aria-label={t("Send message")}
-          >
-            <ArrowUpIcon />
-          </Button>
-        )}
+        <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-2">
+          {leftSlot}
+          {onPickFiles && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  // A FileList is live-bound to the input element: snapshot it into an array first, then clear value,
+                  // otherwise the async onPickFiles (which may need to create a conversation first in draft mode) resumes with an empty list.
+                  const picked = Array.from(e.target.files ?? []);
+                  e.target.value = ""; // allow re-picking the same file
+                  if (picked.length > 0) onPickFiles(picked);
+                }}
+              />
+              <Button
+                size="icon"
+                variant="ghost"
+                className="size-9 shrink-0 rounded-[10px] text-muted-foreground"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={disabled || uploading}
+                title={t("Upload files")}
+                aria-label={t("Upload files")}
+              >
+                {uploading ? <Loader2Icon className="size-4 animate-spin" /> : <PaperclipIcon className="size-4" />}
+              </Button>
+            </>
+          )}
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">{footer}</div>
+          {running && allowBtw && isBtwCommand(value) && (
+            <Button
+              size="icon"
+              className="size-[42px] shrink-0 rounded-xl"
+              onClick={onSend}
+              aria-label={t("Send side question")}
+              title={t("Send side question")}
+            >
+              <ArrowUpIcon className="size-[18px]" />
+            </Button>
+          )}
+          {running ? (
+            // while a run is in flight the send button becomes a stop button —
+            // aborts just this session (the trigger queue keeps going).
+            <Button
+              size="icon"
+              variant="destructive"
+              className="size-[42px] shrink-0 rounded-xl"
+              onClick={onStop}
+              disabled={stopDisabled}
+              title={t("Stop this run")}
+              aria-label={t("Stop this run")}
+            >
+              <Square className="size-3.5 fill-current" />
+            </Button>
+          ) : (
+            <Button
+              size="icon"
+              className="size-[42px] shrink-0 rounded-xl shadow-[0_10px_22px_-12px_rgb(244_114_30/0.9)] transition-transform hover:scale-105"
+              onClick={onSend}
+              disabled={disabled || (!value.trim() && atts.length === 0)}
+              title={t("Send message")}
+              aria-label={t("Send message")}
+            >
+              <ArrowUpIcon className="size-[18px]" />
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -285,20 +378,19 @@ function LLMProfileRow({
       : t("Default");
 
   return (
-    <div className="flex min-w-0 shrink-0 items-center gap-1 px-1 pt-0.5 pb-1">
-      <ZapIcon className="text-muted-foreground/50 size-3 shrink-0" />
-      <span className="truncate text-muted-foreground/70 text-xs" title={label}>
-        {label}
-      </span>
+    <div className="flex min-w-0 items-center gap-1.5">
       <Popover open={open} onOpenChange={disabled ? undefined : setOpen}>
         <PopoverTrigger asChild>
           <button
             type="button"
             disabled={disabled}
-            className="flex shrink-0 items-center gap-0.5 text-primary text-xs hover:underline disabled:pointer-events-none disabled:opacity-40"
+            title={label}
+            aria-label={`${t("Select an LLM profile")}: ${label}`}
+            className="flex h-9 min-w-0 items-center gap-1.5 rounded-[10px] border border-input bg-card px-2.5 text-[13px] text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50"
           >
-            {t("Change")}
-            <ChevronDownIcon className="size-3" />
+            <ZapIcon className="size-3.5 shrink-0 text-primary" />
+            <span className="min-w-0 truncate">{label}</span>
+            <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
           </button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-64 p-1">
@@ -359,11 +451,14 @@ function DraftChat({
   profiles,
   defaultAgentKey = null,
   onStarted,
+  onBack,
 }: {
   agents: Agent[];
   profiles: LLMProfile[];
   defaultAgentKey?: string | null;
   onStarted: (c: Conversation, pending?: { input?: string; attachments?: ChatAttachment[] }) => void;
+  // Phones only: return from the thread to the conversation list.
+  onBack: () => void;
 }) {
   const [state, dispatch] = React.useReducer(draftChatReducer, null, () => ({
     ...initialDraftChatState,
@@ -418,7 +513,10 @@ function DraftChat({
 
   const agentPicker = (
     <Select value={agentKey} onValueChange={(key) => dispatch({ type: "agentChanged", agentKey: key })}>
-      <SelectTrigger className="w-full sm:w-40">
+      <SelectTrigger
+        className="h-9! w-auto min-w-0 max-w-44 rounded-[10px] text-[13px]"
+        aria-label={t("Select an agent…")}
+      >
         <SelectValue placeholder={t("Select an agent…")} />
       </SelectTrigger>
       <SelectContent>
@@ -443,15 +541,17 @@ function DraftChat({
 
   return (
     <>
+      <PaneHeader
+        title={t("New conversation")}
+        subtitle={<span className="min-w-0 truncate">{agent?.name ?? t("Select an agent…")}</span>}
+        onBack={onBack}
+      />
       {/* empty / landing state fills the panel */}
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
-        <div className="bg-primary/10 flex size-12 items-center justify-center rounded-full">
-          <Bot className="text-primary size-6" />
-        </div>
-        <div className="text-sm font-medium">
-          {t('Start a conversation with "{name}"', { name: agent?.name ?? t("Agent") })}
-        </div>
-        {agent?.description && <p className="text-muted-foreground max-w-md text-xs">{agent.description}</p>}
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-auto">
+        <ThreadEmpty
+          title={t('Start a conversation with "{name}"', { name: agent?.name ?? t("Agent") })}
+          text={agent?.description}
+        />
       </div>
 
       <Composer
@@ -463,12 +563,14 @@ function DraftChat({
         leftSlot={agentPicker}
         onPickFiles={pickFiles}
         uploading={uploading}
-      />
-      <LLMProfileRow
-        profiles={profiles}
-        selected={llmProfileId}
-        onChange={(id) => dispatch({ type: "llmProfileChanged", llmProfileId: id })}
-        disabled={sending || uploading}
+        footer={
+          <LLMProfileRow
+            profiles={profiles}
+            selected={llmProfileId}
+            onChange={(id) => dispatch({ type: "llmProfileChanged", llmProfileId: id })}
+            disabled={sending || uploading}
+          />
+        }
       />
     </>
   );
@@ -484,6 +586,7 @@ function ChatView({
   initial,
   onTitleMaybeChanged,
   onConvUpdated,
+  onBack,
 }: {
   conv: Conversation;
   agents: Agent[];
@@ -493,6 +596,8 @@ function ChatView({
   initial?: { input?: string; attachments?: ChatAttachment[] };
   onTitleMaybeChanged: () => void;
   onConvUpdated: () => void;
+  // Phones only: return from the thread to the conversation list.
+  onBack: () => void;
 }) {
   const approvalFocus: ReturnType<typeof useApprovalFocus> = useApprovalFocus({ conversationId: conv.id });
   // Upload method 1: already-uploaded attachments (stored under sessions/conv-<id>/uploads/) are sent with the next message.
@@ -754,52 +859,75 @@ function ChatView({
   return (
     <SideQuestionWorkspace side={side} label={agent?.name ?? conv.agent_key} composerLayout="inline">
       {/* header: which agent + live + token meta */}
-      <div className="flex min-w-0 flex-wrap items-center gap-2 border-b px-4 py-2.5">
-        <Bot className="text-muted-foreground size-4 shrink-0" />
-        <span className="min-w-0 max-w-48 truncate text-sm font-medium">{agent?.name ?? conv.agent_key}</span>
-        <span className="text-muted-foreground hidden shrink-0 font-mono text-xs sm:inline">{conv.agent_key}</span>
-        {agent && !agent.builtin && (
-          <Badge variant="outline" className="shrink-0 px-1.5 py-0 text-[10px]">
-            {t("Custom")}
-          </Badge>
-        )}
-        {agent?.description && (
-          <span className="text-muted-foreground min-w-0 truncate text-xs">{agent.description}</span>
-        )}
-        {running && <LiveBadge />}
+      <PaneHeader
+        onBack={onBack}
+        title={agent?.name ?? conv.agent_key}
+        badges={
+          <>
+            {agent && !agent.builtin && (
+              <Badge variant="outline" className="shrink-0 px-1.5 py-0 text-[10px]">
+                {t("Custom")}
+              </Badge>
+            )}
+            {running && <LiveBadge />}
+          </>
+        }
+        subtitle={
+          <>
+            <span className="hidden shrink-0 font-mono text-xs sm:inline">{conv.agent_key}</span>
+            {agent?.description && (
+              <>
+                <span className="hidden shrink-0 sm:inline" aria-hidden="true">
+                  ·
+                </span>
+                <span className="min-w-0 truncate">{agent.description}</span>
+              </>
+            )}
+          </>
+        }
+      >
         <SideQuestionButton side={side} />
-        <div className="text-muted-foreground ml-auto flex min-w-0 max-w-full items-center justify-end gap-x-3 gap-y-1 text-xs max-sm:w-full max-sm:flex-wrap">
-          {tokenTotal.turns > 0 && (
-            <span title={t("Agent loop turns (model calls)")} className="tabular-nums">
-              {t("{count} turns", { count: tokenTotal.turns })}
-            </span>
-          )}
-          {tokenTotal.any && (
-            <span title={t("input / cache(read) / output tokens")} className="min-w-0 truncate tabular-nums">
-              {t("input {input} · cache {cache} · output {output}", {
-                input: formatTokens(tokenTotal.i),
-                cache: formatTokens(tokenTotal.cr),
-                output: formatTokens(tokenTotal.o),
-              })}
-            </span>
-          )}
-        </div>
-      </div>
+        {(tokenTotal.turns > 0 || tokenTotal.any) && (
+          <div className="flex min-w-0 max-w-full items-center gap-x-3 gap-y-1 text-muted-foreground text-xs max-sm:w-full max-sm:flex-wrap sm:justify-end">
+            {tokenTotal.turns > 0 && (
+              <span
+                title={t("Agent loop turns (model calls)")}
+                className="shrink-0 rounded-full bg-muted px-2 py-[2px] font-semibold tabular-nums"
+              >
+                {t("{count} turns", { count: tokenTotal.turns })}
+              </span>
+            )}
+            {tokenTotal.any && (
+              <span
+                title={t("input / cache(read) / output tokens")}
+                className="min-w-0 truncate font-mono tabular-nums"
+              >
+                {t("input {input} · cache {cache} · output {output}", {
+                  input: formatTokens(tokenTotal.i),
+                  cache: formatTokens(tokenTotal.cr),
+                  output: formatTokens(tokenTotal.o),
+                })}
+              </span>
+            )}
+          </div>
+        )}
+      </PaneHeader>
 
       <ApprovalExecutionFocus focus={approvalFocus} history={focusHistory} />
 
       {/* messages */}
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         <ScrollArea type="auto" className="min-h-0 min-w-0 flex-1 [&_[data-slot=scroll-area-viewport]>div]:block!">
-          <div className="min-w-0 max-w-full px-4 py-3" ref={contentRef}>
+          <div className={`min-w-0 max-w-full py-6 ${THREAD_GUTTER} ${CHAT_BUBBLES_CLASS}`} ref={contentRef}>
             {messages.length === 0 && !running ? (
-              <div className="text-muted-foreground py-10 text-center text-sm">
-                {t('Start a conversation with "{name}"', { name: agent?.name ?? conv.agent_key })}
-              </div>
+              <ThreadEmpty
+                title={t('Start a conversation with "{name}"', { name: agent?.name ?? conv.agent_key })}
+                text={agent?.description}
+              />
             ) : (
               <>
                 {hasMore && (
-                  <div className="text-muted-foreground/70 pb-2 text-center text-[11px]">
+                  <div className="pb-2 text-center text-[11px] text-muted-foreground/70">
                     {t("Scroll up to load earlier messages…")}
                   </div>
                 )}
@@ -835,13 +963,15 @@ function ChatView({
         onPickFiles={pickFiles}
         onRemoveAttachment={(path) => dispatch({ type: "attachmentRemoved", path })}
         uploading={uploading}
-      />
-      <LLMProfileRow
-        profiles={profiles}
-        selected={currentProfileId}
-        onChange={changeProfile}
-        disabled={running || sending}
-        rightSlot={<TodoPopover seq={latestTodoSeq} fetchDetail={fetchDetail} />}
+        footer={
+          <LLMProfileRow
+            profiles={profiles}
+            selected={currentProfileId}
+            onChange={changeProfile}
+            disabled={running || sending}
+            rightSlot={<TodoPopover seq={latestTodoSeq} fetchDetail={fetchDetail} />}
+          />
+        }
       />
     </SideQuestionWorkspace>
   );
@@ -900,8 +1030,8 @@ const ConversationItem = React.memo(function ConversationItem({
   return (
     <div
       className={cn(
-        "group flex min-w-0 items-center gap-1 rounded-md pr-1 transition-colors",
-        active ? "bg-accent text-accent-foreground" : "hover:bg-accent/50",
+        "group flex min-w-0 items-center gap-1 rounded-xl pr-1 transition-colors",
+        active ? "bg-primary/12 shadow-[inset_3px_0_0_var(--primary)]" : "hover:bg-muted",
       )}
     >
       {selectionMode && (
@@ -909,7 +1039,7 @@ const ConversationItem = React.memo(function ConversationItem({
           checked={selectedForDelete}
           onCheckedChange={(checked) => onSelectedForDeleteChange(conv.id, checked === true)}
           aria-label={t('Select conversation "{title}"', { title: conv.title || t("New conversation") })}
-          className="ml-1 shrink-0"
+          className="ml-2.5 shrink-0"
         />
       )}
       {renaming ? (
@@ -928,7 +1058,7 @@ const ConversationItem = React.memo(function ConversationItem({
               onCancelRename();
             }
           }}
-          className="border-input bg-background min-w-0 flex-1 rounded-md border px-2 py-1 text-sm"
+          className="my-1.5 ml-1.5 h-9 min-w-0 flex-1 rounded-[10px] border border-input bg-background px-2.5 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
       ) : (
         <button
@@ -936,19 +1066,22 @@ const ConversationItem = React.memo(function ConversationItem({
           onClick={() => onSelect(conv.id)}
           onDoubleClick={() => onStartRename(conv)}
           title={t("Double-click to rename")}
-          className="min-w-0 flex-1 rounded-md px-2 py-1.5 text-left"
+          className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-xl py-2.5 pl-3 pr-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <div className="flex min-w-0 items-center gap-1.5">
-            {pinned && <PinIcon className="text-primary size-3 shrink-0" aria-label={t("Pinned")} />}
-            <div className="truncate text-sm">{conv.title || t("New conversation")}</div>
+            {pinned && <PinIcon className="size-3 shrink-0 text-primary" aria-label={t("Pinned")} />}
+            <div className="min-w-0 truncate font-bold text-[14px]">{conv.title || t("New conversation")}</div>
             {conv.running ? (
-              <Badge variant="secondary" className="shrink-0 gap-1" title={t("Agent is running")}>
+              <span
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-blue-500/12 px-2 py-[2px] font-semibold text-[11px] text-blue-700 dark:text-blue-300"
+                title={t("Agent is running")}
+              >
                 <Spinner className="size-3" aria-hidden="true" />
                 {t("Running")}
-              </Badge>
+              </span>
             ) : null}
           </div>
-          <div className="text-muted-foreground flex min-w-0 items-center gap-1 text-[11px]">
+          <div className="flex min-w-0 items-center gap-1 text-[12.5px] text-muted-foreground">
             {showAgent && (
               <>
                 <Bot className="size-3 shrink-0" />
@@ -973,7 +1106,7 @@ const ConversationItem = React.memo(function ConversationItem({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="text-muted-foreground shrink-0"
+            className="shrink-0 rounded-[9px] text-muted-foreground"
             aria-label={t('Manage conversation "{title}"', { title: conv.title || t("New conversation") })}
           >
             <MoreHorizontalIcon />
@@ -1037,7 +1170,7 @@ function AgentGroupHeader({
       aria-expanded={!collapsed}
       title={collapsed ? t('Expand "{name}"', { name: group.name }) : t('Collapse "{name}"', { name: group.name })}
       className={cn(
-        "sticky top-0 z-10 flex min-w-0 items-center gap-1.5 rounded-md bg-card px-1.5 py-1 text-left font-medium text-[11px] transition-colors hover:bg-accent/50",
+        "sticky top-0 z-10 mt-2 flex min-w-0 items-center gap-1.5 rounded-[9px] bg-card px-2 py-1.5 text-left font-bold text-[11.5px] uppercase tracking-[0.04em] transition-colors first:mt-0 hover:bg-muted",
         collapsed && hasActive ? "text-foreground" : "text-muted-foreground",
       )}
     >
@@ -1088,6 +1221,21 @@ export default function ChatPage() {
     },
     [setSelectedId],
   );
+  // Phones show one pane at a time (list or thread); md+ always shows both. Opening a conversation or a
+  // new draft from the list brings the thread forward, the thread header's back button returns.
+  const [mobilePane, setMobilePane] = React.useState<"list" | "thread">("thread");
+  const openConversation = React.useCallback(
+    (id: number | null) => {
+      setSelectedId(id);
+      setMobilePane("thread");
+    },
+    [setSelectedId],
+  );
+  const showList = React.useCallback(() => setMobilePane("list"), []);
+  // Title search over the loaded list. The server returns every conversation in one response, so this
+  // filters the full list, not one page of it.
+  const [search, setSearch] = React.useState("");
+  const searchQuery = search.trim().toLowerCase();
 
   const conversationListSeq = React.useRef(0);
   const reloadConvs = React.useCallback(async () => {
@@ -1179,10 +1327,16 @@ export default function ChatPage() {
 
   const selected = React.useMemo(() => convs.find((c) => c.id === selectedId) ?? null, [convs, selectedId]);
   const agentByKey = React.useMemo(() => new Map(agents.map((agent) => [agent.key, agent])), [agents]);
-  const filteredConversations = React.useMemo(
-    () => (agentFilter === null ? convs : convs.filter((conversation) => conversation.agent_key === agentFilter)),
-    [convs, agentFilter],
-  );
+  const filteredConversations = React.useMemo(() => {
+    const byAgent =
+      agentFilter === null ? convs : convs.filter((conversation) => conversation.agent_key === agentFilter);
+    if (!searchQuery) return byAgent;
+    return byAgent.filter(
+      (conversation) =>
+        (conversation.title || t("New conversation")).toLowerCase().includes(searchQuery) ||
+        `#${conversation.id}`.includes(searchQuery),
+    );
+  }, [convs, agentFilter, searchQuery]);
   const visibleConversations = React.useMemo(
     () => filteredConversations.slice(0, visibleConversationCount),
     [filteredConversations, visibleConversationCount],
@@ -1218,9 +1372,12 @@ export default function ChatPage() {
       .sort((a, b) => a.name.localeCompare(b.name, intlLocale));
   }, [convs, chatAgents, agentByKey, agentFilter]);
   const conversationCountLabel =
-    agentFilter === null
+    agentFilter === null && !searchQuery
       ? t("{count} total", { count: convs.length })
       : `${filteredConversations.length} / ${convs.length}`;
+
+  let emptyListText = agentFilter === null ? t("No conversations yet") : t("No conversations for this agent");
+  if (searchQuery) emptyListText = t("No matching conversations");
 
   function changeAgentFilter(key: string | null) {
     dispatch({ type: "agentFilterChanged", agentFilter: key });
@@ -1337,21 +1494,49 @@ export default function ChatPage() {
   return (
     <div
       data-content-padding="false"
-      className="flex h-[calc(100svh-3rem)] min-w-0 flex-col overflow-hidden p-3 sm:p-4 md:h-[calc(100svh-4rem)] md:p-6"
+      className="flex h-[calc(100svh-3.75rem)] min-w-0 flex-col overflow-hidden md:h-[calc(100svh-4.75rem)]"
     >
-      <div className="grid min-h-0 min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(10rem,15rem)_minmax(0,1fr)] gap-3 md:grid-cols-[18rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] md:gap-4">
+      <div className="grid min-h-0 min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] md:grid-cols-[290px_minmax(0,1fr)]">
         {/* left: conversation list */}
-        <div className="bg-card flex flex-col overflow-hidden rounded-lg border">
-          <div className="flex flex-col gap-2 border-b p-2">
-            <Button size="sm" className="w-full" onClick={() => selectConversation(null)}>
+        <aside
+          className={cn(
+            "flex min-h-0 min-w-0 flex-col overflow-hidden bg-card md:border-r",
+            mobilePane === "thread" && "max-md:hidden",
+          )}
+        >
+          <div className="flex shrink-0 flex-col gap-2.5 px-4 pt-4 pb-2">
+            <Button
+              className="h-10 w-full rounded-[11px] font-bold text-[13.5px] shadow-[0_10px_22px_-12px_rgb(244_114_30/0.9)]"
+              onClick={() => openConversation(null)}
+            >
               <PlusIcon /> {t("New conversation")}
             </Button>
+            <InputGroup className="h-10 w-full rounded-[11px] bg-muted">
+              <InputGroupInput
+                type="search"
+                placeholder={t("Search conversations")}
+                aria-label={t("Search conversations")}
+                value={search}
+                disabled={bulkDeleting}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  // Like the agent filter: a checked row the search hides must not be deleted unseen.
+                  if (selectedConversationIds.size > 0) dispatch({ type: "selection/cleared" });
+                }}
+              />
+              <InputGroupAddon>
+                <SearchIcon aria-hidden="true" />
+              </InputGroupAddon>
+            </InputGroup>
             <Select
               value={agentFilter === null ? "all" : `agent:${agentFilter}`}
               onValueChange={(value) => changeAgentFilter(value === "all" ? null : value.slice(6))}
               disabled={bulkDeleting}
             >
-              <SelectTrigger size="sm" className="w-full min-w-0" aria-label={t("Filter conversations by agent")}>
+              <SelectTrigger
+                className="h-9! w-full min-w-0 rounded-[10px] text-[13px]"
+                aria-label={t("Filter conversations by agent")}
+              >
                 <Bot />
                 <SelectValue placeholder={t("All agents")} />
               </SelectTrigger>
@@ -1368,14 +1553,14 @@ export default function ChatPage() {
             </Select>
             {convs.length > 0 &&
               (selectionMode ? (
-                <div className="flex items-center gap-2 px-1">
+                <div className="flex min-h-8 items-center gap-2 px-1">
                   <Checkbox
                     checked={conversationHeaderChecked}
                     onCheckedChange={(checked) => toggleAllConversations(checked === true)}
                     aria-label={t("Select all conversations matching the current filter")}
                     disabled={filteredConversations.length === 0 || bulkDeleting}
                   />
-                  <span className="text-muted-foreground min-w-0 flex-1 text-xs tabular-nums">
+                  <span className="min-w-0 flex-1 font-semibold text-muted-foreground text-xs tabular-nums">
                     {selectedConversationCount > 0
                       ? t("{count} selected", { count: selectedConversationCount })
                       : conversationCountLabel}
@@ -1396,8 +1581,8 @@ export default function ChatPage() {
                   </Button>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 px-1">
-                  <span className="text-muted-foreground min-w-0 flex-1 text-xs tabular-nums">
+                <div className="flex min-h-8 items-center gap-2 px-1">
+                  <span className="min-w-0 flex-1 font-semibold text-muted-foreground text-xs tabular-nums">
                     {conversationCountLabel}
                   </span>
                   <Button
@@ -1418,11 +1603,9 @@ export default function ChatPage() {
             type="auto"
             className="min-h-0 min-w-0 flex-1 [&_[data-slot=scroll-area-viewport]>div]:block!"
           >
-            <div className="flex min-w-0 flex-col gap-0.5 p-2">
+            <div className="flex min-w-0 flex-col gap-0.5 px-3 pt-1 pb-3">
               {filteredConversations.length === 0 && (
-                <p className="text-muted-foreground px-2 py-6 text-center text-xs">
-                  {agentFilter === null ? t("No conversations yet") : t("No conversations for this agent")}
-                </p>
+                <p className="px-2.5 py-[18px] text-center text-[13px] text-muted-foreground">{emptyListText}</p>
               )}
               {pinnedConversations.map((c) => (
                 <ConversationItem
@@ -1432,7 +1615,7 @@ export default function ChatPage() {
                   active={selectedId === c.id}
                   renaming={renamingId === c.id}
                   renameText={renamingId === c.id ? renameText : ""}
-                  onSelect={selectConversation}
+                  onSelect={openConversation}
                   onStartRename={startRename}
                   onRenameText={setRenameText}
                   onCommitRename={commitRename}
@@ -1464,7 +1647,7 @@ export default function ChatPage() {
                           active={selectedId === c.id}
                           renaming={renamingId === c.id}
                           renameText={renamingId === c.id ? renameText : ""}
-                          onSelect={selectConversation}
+                          onSelect={openConversation}
                           onStartRename={startRename}
                           onRenameText={setRenameText}
                           onCommitRename={commitRename}
@@ -1484,7 +1667,7 @@ export default function ChatPage() {
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="mt-1 w-full"
+                  className="mt-1 h-9 w-full rounded-[10px] font-semibold text-[13px] text-muted-foreground"
                   onClick={() => dispatch({ type: "moreConversationsShown" })}
                 >
                   {t("Load more")}
@@ -1492,10 +1675,12 @@ export default function ChatPage() {
               )}
             </div>
           </ScrollArea>
-        </div>
+        </aside>
 
-        {/* right: chat view */}
-        <div className="bg-card flex min-w-0 flex-col overflow-hidden rounded-lg border">
+        {/* right: chat view (sits on the page background, like the mockup's thread) */}
+        <section
+          className={cn("flex min-h-0 min-w-0 flex-col overflow-hidden", mobilePane === "list" && "max-md:hidden")}
+        >
           {selected ? (
             <ChatView
               key={selected.id}
@@ -1505,10 +1690,17 @@ export default function ChatPage() {
               initial={pendingByConv[selected.id]}
               onTitleMaybeChanged={reloadConvs}
               onConvUpdated={reloadConvs}
+              onBack={showList}
             />
           ) : sourceRequested ? (
-            <div role="status" className="p-6 text-sm text-muted-foreground">
-              {convsLoaded ? t("The conversation has been deleted") : t("Loading the conversation…")}
+            <div className="flex flex-col items-start gap-2 p-4 sm:p-6">
+              <Button variant="ghost" size="sm" className="-ml-2 h-9 rounded-[10px] md:hidden" onClick={showList}>
+                <ArrowLeftIcon data-icon="inline-start" />
+                {t("Back")}
+              </Button>
+              <div role="status" className="text-sm text-muted-foreground">
+                {convsLoaded ? t("The conversation has been deleted") : t("Loading the conversation…")}
+              </div>
             </div>
           ) : (
             <DraftChat
@@ -1523,9 +1715,10 @@ export default function ChatPage() {
                 setSelectedId(c.id);
                 void reloadConvs();
               }}
+              onBack={showList}
             />
           )}
-        </div>
+        </section>
       </div>
       <AlertDialog open={bulkDeleteOpen} onOpenChange={(open) => dispatch({ type: "bulkDeleteOpenChanged", open })}>
         <AlertDialogContent>

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // ref names exactly one scope: one positive task id or one positive

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 )
 
 func TestHARRoundTripPlainBase64BinaryEmptyAndLargeBlob(t *testing.T) {
@@ -198,7 +198,7 @@ func TestHARRoundTripPlainBase64BinaryEmptyAndLargeBlob(t *testing.T) {
 	if meta.Exported != 4 || meta.TotalMatched != 4 || meta.Truncated || meta.TruncatedReason != "" {
 		t.Fatalf("ExportHAR meta = %+v", meta)
 	}
-	if exported.Log.Version != "1.2" || exported.Log.Creator.Name != "ARTEX" || exported.Log.Creator.Version != "2.3.0" {
+	if exported.Log.Version != "1.2" || exported.Log.Creator.Name != "Mantis" || exported.Log.Creator.Version != "2.3.0" {
 		t.Fatalf("ExportHAR header = %+v", exported.Log)
 	}
 	if len(exported.Log.Entries) != 4 {

@@ -21,7 +21,7 @@ export type CommandsFilters = {
   task: string;
 };
 
-/** Per-tool call counts, fetched only while the stats dialog is open. */
+/** Per-tool call counts under the current filters; `open` toggles the stats drawer. */
 export type CommandsStats = {
   open: boolean;
   items: ToolStat[];

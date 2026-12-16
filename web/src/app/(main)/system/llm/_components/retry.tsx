@@ -17,6 +17,7 @@ import { toast } from "sonner";
 
 import { ReadErrorNotice } from "@/components/read-error-notice";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { t } from "@/i18n";
@@ -176,7 +177,7 @@ function NumField({
       id={id}
       type="number"
       min={min}
-      className="w-28 shrink-0"
+      className="h-9 w-32 shrink-0 rounded-[10px] text-[13px]"
       value={text}
       placeholder={placeholder}
       onChange={(e) => {
@@ -206,26 +207,26 @@ export function RetryRuleFields({
   const meta = RETRY_LAYERS[layer];
   const human = humanMs(value.interval_ms);
   return (
-    <div className={compact ? "grid gap-2" : "grid gap-3 rounded-lg border p-3"}>
-      <div className="grid gap-0.5">
-        <div className="flex flex-wrap items-baseline gap-2">
-          <Label className="text-sm">{meta.title}</Label>
-          <span className="text-muted-foreground text-xs">{meta.where}</span>
+    <div className={compact ? "grid gap-2.5" : "grid gap-3.5 border-t px-5 py-5 first:border-t-0"}>
+      <div className="grid gap-1">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <Label className={compact ? "font-semibold text-[13.5px]" : "font-bold text-[15px]"}>{meta.title}</Label>
+          <span className="text-[12.5px] text-muted-foreground">{meta.where}</span>
         </div>
         {/* Which errors reach this layer, down to status codes — if the knobs seem to have no effect, the error most likely does not land on this layer at all. */}
-        <p className="text-muted-foreground text-xs">
-          <span className="font-medium text-foreground">{t("Triggers")}</span>: {meta.trigger}
+        <p className="text-[12.5px] text-muted-foreground leading-relaxed">
+          <span className="font-semibold text-foreground">{t("Triggers")}</span>: {meta.trigger}
         </p>
         {!compact && meta.skips && (
-          <p className="text-muted-foreground text-xs">
-            <span className="font-medium text-foreground">{t("Skipped here")}</span>: {meta.skips}
+          <p className="text-[12.5px] text-muted-foreground leading-relaxed">
+            <span className="font-semibold text-foreground">{t("Skipped here")}</span>: {meta.skips}
           </p>
         )}
-        {!compact && <p className="text-muted-foreground text-xs">{meta.desc}</p>}
+        {!compact && <p className="text-[12.5px] text-muted-foreground leading-relaxed">{meta.desc}</p>}
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
         <div className="flex items-center gap-2">
-          <Label htmlFor={`${idPrefix}-${layer}-n`} className="text-muted-foreground text-xs">
+          <Label htmlFor={`${idPrefix}-${layer}-n`} className="font-semibold text-[12.5px] text-foreground/80">
             {meta.attemptsLabel}
           </Label>
           <NumField
@@ -237,7 +238,7 @@ export function RetryRuleFields({
           />
         </div>
         <div className="flex items-center gap-2">
-          <Label htmlFor={`${idPrefix}-${layer}-ms`} className="text-muted-foreground text-xs">
+          <Label htmlFor={`${idPrefix}-${layer}-ms`} className="font-semibold text-[12.5px] text-foreground/80">
             {t("Interval ms")}
           </Label>
           <NumField
@@ -247,13 +248,15 @@ export function RetryRuleFields({
             placeholder={t("Default backoff")}
             onChange={(n) => onChange({ ...value, interval_ms: n })}
           />
-          <span className="text-muted-foreground text-xs">
+          <span className="text-[12.5px] text-muted-foreground">
             {human ? t("Fixed {value}", { value: human }) : meta.defInterval}
           </span>
         </div>
       </div>
       {!compact && (
-        <p className="text-muted-foreground text-xs">{t("Empty = use the default; {hint}.", { hint: meta.offHint })}</p>
+        <p className="text-[12.5px] text-muted-foreground">
+          {t("Empty = use the default; {hint}.", { hint: meta.offHint })}
+        </p>
       )}
     </div>
   );
@@ -268,17 +271,17 @@ export function ProfileRetryFields({
   onChange: (o: LLMRetryOverride) => void;
 }) {
   return (
-    <div className="grid gap-3 rounded-lg border p-3">
-      <div className="grid gap-0.5">
-        <Label className="text-sm">{t("Retry overrides")}</Label>
-        <p className="text-muted-foreground text-xs">
+    <div className="grid gap-3.5">
+      <div>
+        <h3 className="font-bold text-[15px]">{t("Retry overrides")}</h3>
+        <p className="mt-0.5 text-[13px] text-muted-foreground">
           {t(
             'Applies only to this profile, overriding the global defaults from "Retry & backoff". Each field left empty = follow the global; attempts -1 = disable this layer; a filled interval replaces the exponential backoff with a fixed one. The breaker and intent rerun are process-level and can only be tuned on the global page.',
           )}
         </p>
       </div>
       {(["connect", "empty", "stream"] as const).map((k) => (
-        <div key={k} className="border-t pt-3 first:border-t-0 first:pt-0">
+        <div key={k} className="rounded-xl border bg-card p-3.5">
           <RetryRuleFields
             compact
             layer={k}
@@ -329,15 +332,15 @@ export function RetryPolicyPanel() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-dashed p-10 text-muted-foreground text-sm">
+      <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed p-10 text-muted-foreground text-sm">
         <Loader2Icon className="size-4 animate-spin" /> {t("Loading retry policy…")}
       </div>
     );
   }
 
   return (
-    <div className="grid gap-4">
-      <div className="rounded-lg border bg-muted/30 p-3 text-muted-foreground text-xs leading-relaxed">
+    <Card className="gap-0 overflow-hidden py-0">
+      <div className="border-b bg-muted/40 px-5 py-4 text-[13px] text-muted-foreground leading-relaxed">
         {t(
           "A failed model call passes through five retry layers in turn, innermost to outermost: <b>connect → empty response → same-provider safe window → pool breaker → intent rerun</b>. An outer layer only gets what the inner ones exhausted, so the attempt counts <b>multiply</b> — max out every layer and a single hiccup can burn dozens of requests. Leaving everything empty keeps the current defaults, identical to the behavior before this page existed. The first three layers can be overridden per model profile.",
         )
@@ -345,7 +348,7 @@ export function RetryPolicyPanel() {
           .map((part, i) =>
             i % 2 === 1 ? (
               // biome-ignore lint/suspicious/noArrayIndexKey: static split of one translated sentence
-              <span key={i} className="text-foreground">
+              <span key={i} className="font-semibold text-foreground">
                 {part}
               </span>
             ) : (
@@ -354,21 +357,30 @@ export function RetryPolicyPanel() {
           )}
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div>
         {(Object.keys(RETRY_LAYERS) as LayerKey[]).map((k) => (
           <RetryRuleFields key={k} layer={k} idPrefix="gl" value={policy[k]} onChange={set(k)} />
         ))}
       </div>
 
-      <div className="flex gap-2">
-        <Button onClick={save} disabled={saving || !policyFresh}>
+      <div className="flex flex-wrap items-center justify-end gap-2 border-t bg-card px-5 py-3.5">
+        <Button
+          variant="outline"
+          className="h-9 rounded-[10px] px-3.5 font-bold text-[13px]"
+          onClick={() => setPolicy(ZERO_POLICY)}
+          disabled={saving}
+        >
+          {t("Reset all to defaults")}
+        </Button>
+        <Button
+          className="h-9 rounded-[10px] px-3.5 font-bold text-[13px] shadow-[0_10px_22px_-12px_rgb(244_114_30/0.9)]"
+          onClick={save}
+          disabled={saving || !policyFresh}
+        >
           {saving ? <Loader2Icon className="animate-spin" /> : <SaveIcon />}
           {t("Save")}
         </Button>
-        <Button variant="outline" onClick={() => setPolicy(ZERO_POLICY)} disabled={saving}>
-          {t("Reset all to defaults")}
-        </Button>
       </div>
-    </div>
+    </Card>
   );
 }

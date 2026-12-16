@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Mantis type (VisioNet mockup v3.4): Plus Jakarta Sans for everything, JetBrains Mono for code.
+Bundled, so offline installs keep them. */
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 
 /* Theme preset styles: these override CSS variables based on the selected data-theme-preset */
 @import "../styles/presets/brutalist.css";
@@ -49,83 +54,95 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
+  --font-display: "Plus Jakarta Sans Variable", var(--font-sans), system-ui, sans-serif;
 }
 
-/* Default theme styles (used when no data-theme-preset is set or when 'default' is selected).
-These serve as the fallback; there is no separate default.css file. */
+/* Mantis default theme (VisioNet mockup v3.4), used when no data-theme-preset is set or 'default'
+is selected. There is no separate default.css file; generate:presets reads the primary colors from here.
+
+Cream surfaces in light, deep blue in night. The sidebar is navy in both modes. Orange is the
+VisioNet accent: primary actions, the active page, focus rings. Severities keep their own colors. */
 :root {
-  --radius: 0.625rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.75rem;
+  --background: #f5efe9;
+  --foreground: #1e2636;
+  --card: #ffffff;
+  --card-foreground: #1e2636;
+  --popover: #ffffff;
+  --popover-foreground: #1e2636;
+  --primary: #f4721e;
+  --primary-foreground: #ffffff;
+  --secondary: #f9f4ef;
+  --secondary-foreground: #1e2636;
+  --muted: #f9f4ef;
+  --muted-foreground: #5f687b;
+  --accent: #f3ebe3;
+  --accent-foreground: #1e2636;
+  --destructive: #b8321a;
+  --border: #eadfd4;
+  --input: #e2d2c2;
+  --ring: #f4721e;
+  --signal: #f4721e;
+  --signal-foreground: #ffffff;
+  --chart-1: #f4721e;
+  --chart-2: #4d6080;
+  --chart-3: #c9ac90;
+  --chart-4: #2e7d5b;
+  --chart-5: #96701e;
+  --sidebar: #2a3852;
+  --sidebar-foreground: #e9e4de;
+  --sidebar-primary: #f4721e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #445067;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #3b4860;
+  --sidebar-ring: #f4721e;
+  --shadow-card: 0 1px 2px rgb(30 38 54 / 0.05), 0 10px 30px -14px rgb(30 38 54 / 0.22);
 
   /* fonts */
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --font-sans: "Plus Jakarta Sans Variable", var(--font-geist);
+  --font-mono: "JetBrains Mono Variable", var(--font-geist-mono);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #111621;
+  --foreground: #efe8e1;
+  --card: #1a2130;
+  --card-foreground: #efe8e1;
+  --popover: #1a2130;
+  --popover-foreground: #efe8e1;
+  --primary: #f4721e;
+  --primary-foreground: #ffffff;
+  --secondary: #212a3b;
+  --secondary-foreground: #efe8e1;
+  --muted: #212a3b;
+  --muted-foreground: #a0a9bb;
+  --accent: #262f41;
+  --accent-foreground: #efe8e1;
+  --destructive: #ff6e52;
+  --border: #2b3447;
+  --input: #2b3447;
+  --ring: #ff8b47;
+  --signal: #ff8b47;
+  --signal-foreground: #111621;
+  --chart-1: #ff8b47;
+  --chart-2: #93a8cc;
+  --chart-3: #c7ac92;
+  --chart-4: #62c99a;
+  --chart-5: #e5b862;
+  --sidebar: #0c111a;
+  --sidebar-foreground: #e9e4de;
+  --sidebar-primary: #f4721e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #292e35;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1f242c;
+  --sidebar-ring: #f4721e;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 30px -14px rgb(0 0 0 / 0.5);
 }
 
 @layer base {
@@ -140,6 +157,48 @@ These serve as the fallback; there is no separate default.css file. */
   html {
     @apply font-sans;
   }
+  ::selection {
+    background: color-mix(in oklab, var(--signal) 30%, transparent);
+  }
+}
+
+/* The page you are on: an orange bar at the sidebar edge and an orange icon, as in the mockup. */
+[data-sidebar="menu-button"][data-active="true"],
+[data-sidebar="menu-sub-button"][data-active="true"] {
+  position: relative;
+}
+[data-sidebar="menu-button"][data-active="true"]::before,
+[data-sidebar="menu-sub-button"][data-active="true"]::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--sidebar-primary);
+}
+[data-sidebar="menu-button"][data-active="true"] > svg {
+  color: var(--sidebar-primary);
+}
+/* A warm glow at the foot of the navy sidebar. */
+/* The phone drawer is already position: fixed, which anchors the glow too. */
+[data-slot="sidebar-inner"] {
+  position: relative;
+}
+[data-slot="sidebar-inner"]::after,
+[data-sidebar="sidebar"][data-mobile="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 180px;
+  background: radial-gradient(80% 100% at 0 100%, rgb(244 114 30 / 0.16), transparent 70%);
+  pointer-events: none;
+}
+/* Cards float on the cream page with a soft shadow (default theme only). */
+html:not([data-theme-preset]) [data-slot="card"],
+html[data-theme-preset="default"] [data-slot="card"] {
+  box-shadow: var(--shadow-card);
 }
 
 @layer utilities {
@@ -199,6 +258,9 @@ These serve as the fallback; there is no separate default.css file. */
   html[data-font="dmSans"] body {
     --font-sans: var(--font-dm-sans);
   }
+  html[data-font="plusJakartaSans"] body {
+    --font-sans: "Plus Jakarta Sans Variable", var(--font-geist);
+  }
   html[data-font="publicSans"] body {
     --font-sans: var(--font-public-sans);
   }
@@ -233,6 +295,96 @@ These serve as the fallback; there is no separate default.css file. */
 
 html {
   overscroll-behavior: none;
+}
+
+/* Fields on the sign-in card: tall cream wells with a navy focus ring, as in the mockup. */
+.auth-card [data-slot="input"] {
+  height: 50px;
+  border-radius: 13px;
+  border-color: transparent;
+  background: #f2e8de;
+  box-shadow: inset 0 0 0 1px #e2d2c2;
+  font-size: 16px;
+  padding-inline: 14px;
+}
+.auth-card [data-slot="input"]:focus-visible {
+  background: #fffdfb;
+  box-shadow:
+    inset 0 0 0 2px #4d6080,
+    0 0 0 4px rgb(77 96 128 / 0.14);
+}
+.auth-card [data-slot="input"]:read-only {
+  color: #5f687b;
+}
+.auth-card [data-slot="checkbox"]:not([data-state="checked"]) {
+  border-color: #c9ac90;
+  background: #fffdfb;
+}
+.auth-card [data-slot="label"] {
+  color: #4d6080;
+  font-weight: 600;
+}
+.dark .auth-card [data-slot="input"] {
+  background: #212a3b;
+  box-shadow: inset 0 0 0 1px #2b3447;
+}
+.dark .auth-card [data-slot="input"]:focus-visible {
+  background: #1a2130;
+  box-shadow:
+    inset 0 0 0 2px #93a8cc,
+    0 0 0 4px rgb(147 168 204 / 0.16);
+}
+.dark .auth-card [data-slot="input"]:read-only {
+  color: #a0a9bb;
+}
+.dark .auth-card [data-slot="checkbox"]:not([data-state="checked"]) {
+  border-color: #55627a;
+  background: #212a3b;
+}
+.dark .auth-card [data-slot="label"] {
+  color: #93a8cc;
+}
+
+/* Sign-in page (mockup v3.4): the name catches a slow sheen, the card rises once, the status dot pings.
+All motion is skipped when reduced motion is requested. */
+.auth-sheen {
+  background: linear-gradient(100deg, #e9d9ca 25%, #ffffff 50%, #e9d9ca 75%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth-sheen {
+    animation: auth-sheen 6s linear infinite;
+  }
+  .auth-rise {
+    animation: auth-rise 0.9s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .auth-ping {
+    animation: auth-ping 2s infinite;
+  }
+}
+@keyframes auth-sheen {
+  to {
+    background-position: -250% 0;
+  }
+}
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes auth-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgb(244 114 30 / 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgb(244 114 30 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(244 114 30 / 0);
+  }
 }
 
 .disable-transitions * {

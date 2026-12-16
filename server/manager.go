@@ -19,17 +19,17 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/config"
-	pgdb "github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/enrich"
-	"github.com/Autumn-27/artex/guard"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/artex/traffic"
-	"github.com/Autumn-27/artex/traffic/rewrite"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/config"
+	pgdb "github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/enrich"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
+	"github.com/alifsuryadi/mantis/traffic"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 // Task is one engagement: a description + goal + its own exploration store,

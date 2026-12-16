@@ -727,7 +727,7 @@ func (c *checker) variations(reqs []recorded) {
 	w("Secret volume", func(p *corev1.Pod) {
 		p.Spec.Volumes = append(p.Spec.Volumes, corev1.Volume{Name: "tmp2", VolumeSource: corev1.VolumeSource{Secret: &corev1.SecretVolumeSource{SecretName: "artex-secrets"}}})
 	})
-	w("panel data claim", func(p *corev1.Pod) { p.Spec.Volumes[0].PersistentVolumeClaim.ClaimName = "rel-artex-data" })
+	w("panel data claim", func(p *corev1.Pod) { p.Spec.Volumes[0].PersistentVolumeClaim.ClaimName = "rel-mantis-data" })
 	w("tmp on disk", func(p *corev1.Pod) { p.Spec.Volumes[1].EmptyDir.Medium = "" })
 	w("tmp 4Gi", func(p *corev1.Pod) { s := q("4Gi"); p.Spec.Volumes[1].EmptyDir.SizeLimit = &s })
 	w("home 512Mi", func(p *corev1.Pod) { s := q("512Mi"); p.Spec.Volumes[2].EmptyDir.SizeLimit = &s })
@@ -1065,8 +1065,8 @@ func (c *checker) variations(reqs []recorded) {
 	exec("proxy, DNS probe with stdin", pp.Name, &corev1.PodExecOptions{Container: "egress-proxy", Command: []string{"getent", "hosts", "kubernetes.default.svc"}, Stdin: true})
 	exec("proxy pod, worker container", pp.Name, &corev1.PodExecOptions{Container: "worker", Command: []string{"getent", "hosts", "kubernetes.default.svc"}})
 	exec("proxy, no container named", pp.Name, &corev1.PodExecOptions{Command: []string{"getent", "hosts", "kubernetes.default.svc"}})
-	exec("panel pod", "rel-artex-panel-7d9f8c6b5-abcde", &corev1.PodExecOptions{Container: "panel", Command: []string{"true"}})
-	exec("the DNS probe in a pod that is not a task pod", "rel-artex-panel-7d9f8c6b5-abcde",
+	exec("panel pod", "rel-mantis-panel-7d9f8c6b5-abcde", &corev1.PodExecOptions{Container: "panel", Command: []string{"true"}})
+	exec("the DNS probe in a pod that is not a task pod", "rel-mantis-panel-7d9f8c6b5-abcde",
 		&corev1.PodExecOptions{Container: "egress-proxy", Command: []string{"getent", "hosts", "kubernetes.default.svc"}})
 	for _, x := range []struct{ name, pod string }{{"worker", wp.Name}, {"proxy", pp.Name}} {
 		for _, s := range []struct {
@@ -1091,7 +1091,7 @@ func (c *checker) variations(reqs []recorded) {
 	fw := pod("worker")
 	fw.Labels = map[string]string{"app": "other"}
 	c.expect(false, "delete: pod with a task name, not the runner's labels", req{gvr: podGVR, gvk: gvk(podGVR, "Pod"), op: admission.Delete, old: fw, name: fw.Name})
-	for _, x := range []struct{ name, resource string }{{"rel-artex-panel", "services"}, {"rel-artex-runner", "networkpolicies"}, {"rel-artex-postgres-0", "pods"}} {
+	for _, x := range []struct{ name, resource string }{{"rel-mantis-panel", "services"}, {"rel-mantis-runner", "networkpolicies"}, {"rel-mantis-postgres-0", "pods"}} {
 		old := &metav1.PartialObjectMetadata{ObjectMeta: metav1.ObjectMeta{Name: x.name, Namespace: c.ns}}
 		c.expect(false, "delete: "+x.resource+"/"+x.name, req{gvr: gvrs[x.resource], gvk: gvk(gvrs[x.resource], kinds[x.resource]), op: admission.Delete, old: old, name: x.name})
 	}

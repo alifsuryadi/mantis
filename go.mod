@@ -1,9 +1,9 @@
-module github.com/Autumn-27/artex
+module github.com/alifsuryadi/mantis
 
 go 1.26.11
 
 require (
-	github.com/Autumn-27/norma v0.4.11
+	github.com/alifsuryadi/nalar v0.5.0
 	github.com/andybalholm/brotli v1.3.0
 	github.com/aws/aws-sdk-go-v2 v1.49.1
 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30
@@ -75,5 +75,3 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
 )
-
-replace github.com/Autumn-27/norma => github.com/BaaRai/Norma v0.4.14

@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // --- proxy pool health check (#545, part 3) ---

@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
+import { ADMIN_USERNAME } from "@/lib/auth";
 
 export function ChangePasswordDialog({
   open,
@@ -73,7 +74,7 @@ export function ChangePasswordDialog({
             <DialogTitle>{t("Change password")}</DialogTitle>
             <DialogDescription>
               {descBefore}
-              <b>ARTEX</b>
+              <b>{ADMIN_USERNAME}</b>
               {descAfter}
             </DialogDescription>
           </DialogHeader>

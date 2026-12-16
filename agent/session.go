@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Autumn-27/norma/agentcore"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/nalar/agentcore"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 // newSession builds every Norma session ARTEX runs. Norma's background-task

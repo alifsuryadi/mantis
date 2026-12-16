@@ -21,8 +21,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/agent"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 // Root tests of the three executor paths: the Bash tool through the PATH shim, a

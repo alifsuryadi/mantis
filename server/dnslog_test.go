@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 func TestDNSLogSettingsAndTools(t *testing.T) {

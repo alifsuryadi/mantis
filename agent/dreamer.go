@@ -10,7 +10,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/nalar/llm"
 )
 
 // Dreamer is an opt-in, tool-free prototype for consolidating task memory.

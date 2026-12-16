@@ -1,0 +1,38 @@
+Nalar
+Copyright 2026 PT Visionet Data Internasional (modifications)
+
+Nalar is based on Norma by Autumn-27 (and fork by BaaRai), licensed under
+Apache License 2.0. Modified by PT Visionet Data Internasional since
+December 2026.
+
+  Original project: https://github.com/Autumn-27/Norma
+  Fork used as base: https://github.com/BaaRai/Norma (tag v0.4.14)
+  Original copyright: Copyright 2026 Autumn-27
+  License: Apache License 2.0, see the LICENSE file
+
+The LICENSE file and the original copyright notice are kept unchanged.
+
+Third-party code
+----------------
+The noa package contains code ported from acp-kernel
+(MIT License, Copyright (c) 2026 ranxianglei), as noted in
+noa/types.go and noa/prompts_rules.go.
+
+Modifications by PT Visionet Data Internasional
+-----------------------------------------------
+Per section 4(b) of the Apache License 2.0, the files listed below were
+changed. The full record of every change is the git history of this
+repository; upstream commits up to tag v0.4.14 are kept unchanged.
+
+December 2026 (v0.5.0)
+  - Renamed the project from "Norma" to "Nalar" in user-visible text:
+    README.md, code comments, the default X-Keenable-Title value
+    (tool/websearch.go), the MCP clientInfo name (mcp/mcp.go) and the
+    WebFetch User-Agent (tool/webfetch.go).
+  - Changed the Go module path from github.com/Autumn-27/norma to
+    github.com/alifsuryadi/nalar in go.mod and every Go import.
+  - Added this NOTICE file and the Credits section in README.md.
+
+Kept unchanged on purpose, for compatibility with existing users:
+  - Environment variables NORMA_DISABLE_RIPGREP and NORMA_RIPGREP_NO_INSTALL.
+  - The background task directory os.TempDir()/norma.

@@ -20,10 +20,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/internal/testnet"
-	"github.com/Autumn-27/artex/traffic"
-	"github.com/Autumn-27/artex/traffic/rewrite"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/internal/testnet"
+	"github.com/alifsuryadi/mantis/traffic"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 )
 
 func evidenceFixture(t *testing.T) (*Store, db.RecordFindingInput, string) {

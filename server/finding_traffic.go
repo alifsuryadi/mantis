@@ -13,11 +13,11 @@ import (
 	"strconv"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/evidence"
-	"github.com/Autumn-27/artex/server/perm"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/evidence"
+	"github.com/alifsuryadi/mantis/server/perm"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 func (s *Server) evidenceStore() *evidence.Store {

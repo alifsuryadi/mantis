@@ -16,10 +16,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/evidence"
-	"github.com/Autumn-27/artex/traffic"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/evidence"
+	"github.com/alifsuryadi/mantis/traffic"
+	"github.com/alifsuryadi/nalar/llm"
 )
 
 // scriptedStep returns the assistant message and stop reason for one Complete() turn.

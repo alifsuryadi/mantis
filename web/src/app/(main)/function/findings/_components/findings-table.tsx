@@ -4,15 +4,7 @@ import * as React from "react";
 
 import Link from "next/link";
 
-import {
-  ArrowUpRightIcon,
-  ChevronRightIcon,
-  FileTextIcon,
-  FlaskConicalIcon,
-  RotateCcwIcon,
-  ShieldAlertIcon,
-  Trash2Icon,
-} from "lucide-react";
+import { ArrowUpRightIcon, ChevronRightIcon, FileTextIcon, ShieldAlertIcon, Trash2Icon } from "lucide-react";
 
 import { CopyButton } from "@/components/copy-button";
 import { Markdown } from "@/components/markdown";
@@ -52,6 +44,18 @@ import { cn } from "@/lib/utils";
 
 export const SEVERITIES: Severity[] = ["critical", "high", "medium", "low"];
 
+// The console table look, applied with child selectors only so it stays out of the tables an expanded
+// row renders (the Markdown report). Column widths are fixed; the checkbox and chevron columns override
+// the padding with `!`.
+const FINDINGS_TABLE_CLASS = cn(
+  "min-w-[84rem] table-fixed text-sm",
+  "[&>thead>tr>th]:h-auto [&>thead>tr>th]:bg-muted [&>thead>tr>th]:px-3.5 [&>thead>tr>th]:py-2.5 [&>thead>tr>th]:font-semibold [&>thead>tr>th]:text-[12.5px] [&>thead>tr>th]:text-muted-foreground",
+  "[&>tbody>tr>td]:px-3.5 [&>tbody>tr>td]:py-3",
+  "[&>tbody>tr]:border-border [&>tbody>tr:hover]:bg-muted/60",
+);
+
+const ROW_ACTION_CLASS = "h-8 rounded-[9px] px-2.5 font-semibold text-[13px]";
+
 export const FINDING_STATUSES: FindingStatus[] = [
   "pending",
   "in_progress",
@@ -88,10 +92,12 @@ export function ReportStateBadge({ state }: { state?: FindingReportState }) {
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center whitespace-nowrap rounded-md border px-2 py-0.5 font-medium text-xs",
+        "inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-[3px] font-semibold text-[12.5px]",
         toneClasses[meta.tone],
+        "border-0",
       )}
     >
+      <i className="size-1.5 rounded-full bg-current" />
       {meta.label}
     </span>
   );
@@ -119,8 +125,9 @@ export function VerificationBadge({ finding }: { finding: Pick<Finding, "verific
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center whitespace-nowrap rounded-md border px-2 py-0.5 font-medium text-xs",
+        "inline-flex w-fit items-center whitespace-nowrap rounded-full px-2.5 py-[3px] font-semibold text-xs",
         toneClasses[meta.tone],
+        "border-0",
       )}
     >
       {label}
@@ -209,25 +216,25 @@ export function FindingsTable({
 
   return (
     /* Fixed column widths keep expanded content from stretching the table; narrow screens scroll horizontally inside the table only. */
-    <Table className="min-w-[68rem] table-fixed">
+    <Table className={FINDINGS_TABLE_CLASS}>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-8">
+          <TableHead className="w-9 px-2.5!">
             <Checkbox
               checked={headerChecked}
               onCheckedChange={(checked) => onToggleSelectedPage(selectableIds, checked === true)}
               aria-label={selectAllLabel}
             />
           </TableHead>
-          <TableHead className="w-8" />
-          <TableHead className="w-20">{t("Severity")}</TableHead>
+          <TableHead className="w-8 px-1!" />
+          <TableHead className="w-[104px]">{t("Severity")}</TableHead>
           <TableHead>{t("Vulnerability")}</TableHead>
-          <TableHead className="w-44">{t("Asset")}</TableHead>
-          <TableHead className="w-28">{t("Status")}</TableHead>
-          <TableHead className="w-36">{t("Report")}</TableHead>
+          <TableHead className="w-40">{t("Asset")}</TableHead>
+          <TableHead className="w-36">{t("Status")}</TableHead>
+          <TableHead className="w-40">{t("Report")}</TableHead>
           <TableHead className="w-32">{t("Task")}</TableHead>
           <TableHead className="w-24">{t("Time")}</TableHead>
-          <TableHead className="w-48">{t("Actions")}</TableHead>
+          <TableHead className="w-[212px]">{t("Actions")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -254,7 +261,7 @@ export function FindingsTable({
                   onToggleRow(f);
                 }}
               >
-                <TableCell onClick={(e) => e.stopPropagation()}>
+                <TableCell className="px-2.5!" onClick={(e) => e.stopPropagation()}>
                   {f.finding_id && (
                     <Checkbox
                       checked={selectedIds.has(f.finding_id)}
@@ -263,13 +270,18 @@ export function FindingsTable({
                     />
                   )}
                 </TableCell>
-                <TableCell>
+                <TableCell className="px-1!">
                   <ChevronRightIcon
                     className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-90")}
                   />
                 </TableCell>
                 <TableCell>
-                  <StatusBadge domain="severity" value={f.severity} dot />
+                  <StatusBadge
+                    domain="severity"
+                    value={f.severity}
+                    dot
+                    className="rounded-full border-0 px-2.5 py-[3px] font-semibold text-[12.5px]"
+                  />
                 </TableCell>
                 <TableCell className="max-w-md">
                   <div className="flex min-w-0 flex-col gap-0.5">
@@ -277,15 +289,15 @@ export function FindingsTable({
                       <Link
                         href={`/function/findings/detail?id=${f.finding_id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="truncate font-medium hover:text-primary hover:underline"
+                        className="truncate font-bold hover:text-primary hover:underline"
                         title={t("View finding details")}
                       >
                         {f.name || f.vulnclass || t("Uncategorized")}
                       </Link>
                     ) : (
-                      <span className="truncate font-medium">{f.name || f.vulnclass || t("Uncategorized")}</span>
+                      <span className="truncate font-bold">{f.name || f.vulnclass || t("Uncategorized")}</span>
                     )}
-                    <span className="truncate text-xs text-muted-foreground">{f.summary}</span>
+                    <span className="truncate text-[13px] text-muted-foreground">{f.summary}</span>
                     <div className="flex flex-wrap items-center gap-1">
                       <Badge variant="outline">{t("Traffic evidence: {count}", { count: f.traffic_count ?? 0 })}</Badge>
                       <VerificationBadge finding={f} />
@@ -316,7 +328,12 @@ export function FindingsTable({
                   {f.finding_id ? (
                     <Select value={f.status} onValueChange={(v) => onStatusChange(f, v as FindingStatus)}>
                       <SelectTrigger size="sm" className="h-7 w-full border-none px-1 shadow-none focus-visible:ring-0">
-                        <StatusBadge domain="finding" value={f.status} dot />
+                        <StatusBadge
+                          domain="finding"
+                          value={f.status}
+                          dot
+                          className="rounded-full border-0 px-2.5 py-[3px] font-semibold text-[12.5px]"
+                        />
                       </SelectTrigger>
                       <SelectContent position="popper" align="end">
                         {FINDING_STATUSES.map((st) => (
@@ -327,7 +344,12 @@ export function FindingsTable({
                       </SelectContent>
                     </Select>
                   ) : (
-                    <StatusBadge domain="finding" value={f.status} dot />
+                    <StatusBadge
+                      domain="finding"
+                      value={f.status}
+                      dot
+                      className="rounded-full border-0 px-2.5 py-[3px] font-semibold text-[12.5px]"
+                    />
                   )}
                 </TableCell>
                 <TableCell onClick={(e) => e.stopPropagation()}>
@@ -372,7 +394,7 @@ export function FindingsTable({
                 <TableCell onClick={(e) => e.stopPropagation()}>
                   <div className="flex items-center gap-1">
                     {retest ? (
-                      <Button asChild size="sm" variant="ghost">
+                      <Button asChild size="sm" variant="outline" className={ROW_ACTION_CLASS}>
                         <Link href={`/chat?c=${retest.conversation_id}`} title={t("View the retest in progress")}>
                           <Spinner data-icon="inline-start" />
                           {t("Retesting")}
@@ -382,17 +404,16 @@ export function FindingsTable({
                     {!retest && f.finding_id && !f.inherited ? (
                       <Button
                         size="sm"
-                        variant="ghost"
+                        variant="outline"
+                        className={ROW_ACTION_CLASS}
                         onClick={() => onRetest(f)}
                         title={t("Retest this vulnerability in a separate conversation")}
                       >
-                        <RotateCcwIcon data-icon="inline-start" />
                         {t("Retest")}
                       </Button>
                     ) : null}
                     {f.finding_id && f.task_id && (
-                      <Button size="sm" variant="ghost" onClick={() => onDeepen(f)}>
-                        <FlaskConicalIcon data-icon="inline-start" />
+                      <Button size="sm" variant="outline" className={ROW_ACTION_CLASS} onClick={() => onDeepen(f)}>
                         {t("Deepen")}
                       </Button>
                     )}

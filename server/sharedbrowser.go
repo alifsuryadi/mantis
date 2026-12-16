@@ -142,7 +142,7 @@ type sharedBrowser struct {
 	cdpProxy     *cdpProxy
 	profileScope string // isolated per-task / per-session scope
 	proxy        string
-	caSPKI       string // SHA-256 base64 SPKI pin of ARTEX's recording CA
+	caSPKI       string // SHA-256 base64 SPKI pin of Mantis's recording CA
 	lastErr      string
 
 	pages    map[string]*sbPage

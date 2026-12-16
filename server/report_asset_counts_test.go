@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/report"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/report"
 )
 
 // The task report summarises the task's own assets, not every asset in the

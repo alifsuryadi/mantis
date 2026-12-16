@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/android"
-	"github.com/Autumn-27/artex/db"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/mantis/android"
+	"github.com/alifsuryadi/mantis/db"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 func manyAndroidSources() []string {
