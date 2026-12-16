@@ -2984,5 +2984,13 @@
   "Every model call agents made, for review and audit.": "智能体发起的每一次模型调用，用于审阅和审计。",
   "Recording off": "录制已关闭",
   "Pick a task in the filter first": "请先在筛选中选择一个任务",
-  "Exact model name": "模型的完整名称"
+  "Exact model name": "模型的完整名称",
+  "About {name}": "关于 {name}",
+  "{name} {version} is a VisioNet product.": "{name} {version} 是 VisioNet 的产品。",
+  "{name} is based on {upstream}, an open-source project, and keeps the copyright notices of its authors and contributors. It is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).": "{name} 基于开源项目 {upstream}，并保留其作者和贡献者的版权声明。本软件采用 GNU Affero 通用公共许可证 v3.0（AGPL-3.0）授权。",
+  "This program comes with ABSOLUTELY NO WARRANTY. You may redistribute and modify it under the terms of the AGPL-3.0.": "本程序不提供任何担保。您可以依据 AGPL-3.0 的条款重新分发和修改本程序。",
+  "Source code of this version": "此版本的源代码",
+  "Upstream project": "上游项目",
+  "GNU AGPL-3.0 license text": "GNU AGPL-3.0 许可证全文",
+  "About & licenses": "关于与许可证"
 }

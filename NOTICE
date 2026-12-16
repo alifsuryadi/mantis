@@ -48,9 +48,14 @@ December 2026
     (web/src/app/favicon.ico, web/src/app/icon.png). The repository,
     Go module and backend still carry the Telisik name.
 
+The built-in login account ARTEX (seeded by db/migrations/0029) is renamed
+to admin by db/migrations/0039; existing sessions sign in again. The web
+console names only Mantis; its About & licenses dialog (from the sign-in
+footer and the user menu) states that Mantis is based on ARTEX, keeps its
+authors' copyright notices, is licensed under the AGPL-3.0, and links the
+source code.
+
 Kept unchanged on purpose, for compatibility with existing installations:
-  - The built-in login username ARTEX (seeded by db/migrations/0029 and
-    used as the JWT subject).
   - All ARTEX_* environment variables, NORMA_* variables and the
     os.TempDir()/norma directory used by Nalar.
   - Database name and user defaults (artex), SQL migrations and the stored

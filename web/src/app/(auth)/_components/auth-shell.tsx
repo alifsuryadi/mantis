@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { AboutLink } from "@/components/about-dialog";
 import { MantisMark, VisioNetLogo } from "@/components/brand/wordmark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_CONFIG } from "@/config/app-config";
@@ -61,7 +62,10 @@ export function AuthShell({ children }: { readonly children: ReactNode }) {
 
         <footer className="col-span-full flex flex-wrap justify-between gap-3 self-end text-[#8b93a3] text-[12.5px]">
           <span>{APP_CONFIG.copyright}</span>
-          <span>v{APP_CONFIG.version}</span>
+          <span className="flex items-center gap-3">
+            <AboutLink className="underline-offset-2 hover:text-foreground hover:underline" />
+            <span>v{APP_CONFIG.version}</span>
+          </span>
         </footer>
       </div>
     </div>

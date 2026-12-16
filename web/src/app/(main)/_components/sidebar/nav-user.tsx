@@ -2,8 +2,9 @@
 
 import * as React from "react";
 
-import { EllipsisVertical, KeyRound, LogOut, Monitor, Moon, Settings, Sun, UserRound } from "lucide-react";
+import { EllipsisVertical, Info, KeyRound, LogOut, Monitor, Moon, Settings, Sun, UserRound } from "lucide-react";
 
+import { AboutDialog } from "@/components/about-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -31,7 +32,7 @@ const THEME_MODES = [
   { value: "system", label: t("System"), icon: Monitor },
 ] as const;
 
-// Up to two letters for the avatar: "Admin VisioNet" → "AV", "ARTEX" → "AR".
+// Up to two letters for the avatar: "Admin VisioNet" → "AV", "admin" → "AD".
 function initials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   if (words.length > 1) return (words[0][0] + words[1][0]).toUpperCase();
@@ -49,6 +50,7 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar();
   const [pwOpen, setPwOpen] = React.useState(false);
+  const [aboutOpen, setAboutOpen] = React.useState(false);
   const [prefsOpen, setPrefsOpen] = React.useState(false);
   // Set by the Preferences item. The panel opens only once the menu has closed
   // (onCloseAutoFocus): opened earlier, the menu's own closing click and focus
@@ -144,6 +146,10 @@ export function NavUser({
               <KeyRound />
               {t("Change password")}
             </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setAboutOpen(true)}>
+              <Info />
+              {t("About & licenses")}
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
               <LogOut />
@@ -153,6 +159,7 @@ export function NavUser({
         </DropdownMenu>
       </SidebarMenuItem>
       <ChangePasswordDialog open={pwOpen} onOpenChange={setPwOpen} />
+      <AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} />
     </SidebarMenu>
   );
 }

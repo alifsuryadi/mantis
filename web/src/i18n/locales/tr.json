@@ -2984,5 +2984,13 @@
   "Every model call agents made, for review and audit.": "Ajanların yaptığı her model çağrısı, inceleme ve denetim için.",
   "Recording off": "Kayıt kapalı",
   "Pick a task in the filter first": "Önce filtreden bir görev seçin",
-  "Exact model name": "Tam model adı"
+  "Exact model name": "Tam model adı",
+  "About {name}": "{name} hakkında",
+  "{name} {version} is a VisioNet product.": "{name} {version} bir VisioNet ürünüdür.",
+  "{name} is based on {upstream}, an open-source project, and keeps the copyright notices of its authors and contributors. It is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).": "{name}, açık kaynaklı bir proje olan {upstream} temel alınarak geliştirilmiştir ve yazarlarının ile katkıda bulunanlarının telif hakkı bildirimlerini korur. GNU Affero Genel Kamu Lisansı v3.0 (AGPL-3.0) ile lisanslanmıştır.",
+  "This program comes with ABSOLUTELY NO WARRANTY. You may redistribute and modify it under the terms of the AGPL-3.0.": "Bu program HİÇBİR GARANTİ olmadan sunulur. AGPL-3.0 koşulları altında yeniden dağıtabilir ve değiştirebilirsiniz.",
+  "Source code of this version": "Bu sürümün kaynak kodu",
+  "Upstream project": "Üst proje",
+  "GNU AGPL-3.0 license text": "GNU AGPL-3.0 lisans metni",
+  "About & licenses": "Hakkında ve lisanslar"
 }

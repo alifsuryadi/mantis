@@ -2984,5 +2984,13 @@
   "Every model call agents made, for review and audit.": "Chaque appel de modèle effectué par les agents, pour revue et audit.",
   "Recording off": "Enregistrement désactivé",
   "Pick a task in the filter first": "Choisissez d'abord une tâche dans le filtre",
-  "Exact model name": "Nom exact du modèle"
+  "Exact model name": "Nom exact du modèle",
+  "About {name}": "À propos de {name}",
+  "{name} {version} is a VisioNet product.": "{name} {version} est un produit VisioNet.",
+  "{name} is based on {upstream}, an open-source project, and keeps the copyright notices of its authors and contributors. It is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).": "{name} est basé sur {upstream}, un projet open source, et conserve les mentions de droit d'auteur de ses auteurs et contributeurs. Il est distribué sous la licence publique générale GNU Affero v3.0 (AGPL-3.0).",
+  "This program comes with ABSOLUTELY NO WARRANTY. You may redistribute and modify it under the terms of the AGPL-3.0.": "Ce programme est fourni SANS AUCUNE GARANTIE. Vous pouvez le redistribuer et le modifier selon les termes de l'AGPL-3.0.",
+  "Source code of this version": "Code source de cette version",
+  "Upstream project": "Projet d'origine",
+  "GNU AGPL-3.0 license text": "Texte de la licence GNU AGPL-3.0",
+  "About & licenses": "À propos et licences"
 }

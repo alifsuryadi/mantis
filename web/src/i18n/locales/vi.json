@@ -2984,5 +2984,13 @@
   "Every model call agents made, for review and audit.": "Mọi lệnh gọi mô hình do agent thực hiện, để xem xét và kiểm toán.",
   "Recording off": "Đã tắt ghi",
   "Pick a task in the filter first": "Hãy chọn một tác vụ trong bộ lọc trước",
-  "Exact model name": "Tên mô hình chính xác"
+  "Exact model name": "Tên mô hình chính xác",
+  "About {name}": "Giới thiệu {name}",
+  "{name} {version} is a VisioNet product.": "{name} {version} là một sản phẩm của VisioNet.",
+  "{name} is based on {upstream}, an open-source project, and keeps the copyright notices of its authors and contributors. It is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).": "{name} được xây dựng dựa trên {upstream}, một dự án mã nguồn mở, và giữ nguyên các thông báo bản quyền của tác giả và người đóng góp. Phần mềm được cấp phép theo Giấy phép Công cộng GNU Affero v3.0 (AGPL-3.0).",
+  "This program comes with ABSOLUTELY NO WARRANTY. You may redistribute and modify it under the terms of the AGPL-3.0.": "Chương trình này được cung cấp HOÀN TOÀN KHÔNG CÓ BẢO HÀNH. Bạn có thể phân phối lại và sửa đổi theo các điều khoản của AGPL-3.0.",
+  "Source code of this version": "Mã nguồn của phiên bản này",
+  "Upstream project": "Dự án gốc",
+  "GNU AGPL-3.0 license text": "Văn bản giấy phép GNU AGPL-3.0",
+  "About & licenses": "Giới thiệu và giấy phép"
 }
