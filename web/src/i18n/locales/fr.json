@@ -2967,5 +2967,8 @@
   "All profiles": "Tous les profils",
   "Latest findings": "Dernières découvertes",
   "{count} findings": "{count} découvertes",
-  "{shown} of {total}": "{shown} sur {total}"
+  "{shown} of {total}": "{shown} sur {total}",
+  "Companies, their asset scope, and every asset agents found.": "Les entreprises, leur périmètre d'actifs et tous les actifs trouvés par les agents.",
+  "Search company name or scope": "Rechercher un nom d'entreprise ou un périmètre",
+  "No companies match the search.": "Aucune entreprise ne correspond à la recherche."
 }

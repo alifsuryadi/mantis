@@ -2967,5 +2967,8 @@
   "All profiles": "全部設定檔",
   "Latest findings": "最新發現",
   "{count} findings": "{count} 個發現",
-  "{shown} of {total}": "{shown} / {total}"
+  "{shown} of {total}": "{shown} / {total}",
+  "Companies, their asset scope, and every asset agents found.": "公司、其資產範圍，以及智慧體發現的所有資產。",
+  "Search company name or scope": "搜尋公司名稱或範圍",
+  "No companies match the search.": "沒有符合搜尋的公司。"
 }

@@ -2967,5 +2967,8 @@
   "All profiles": "Tất cả hồ sơ",
   "Latest findings": "Phát hiện mới nhất",
   "{count} findings": "{count} phát hiện",
-  "{shown} of {total}": "{shown} / {total}"
+  "{shown} of {total}": "{shown} / {total}",
+  "Companies, their asset scope, and every asset agents found.": "Các công ty, phạm vi tài sản của họ và mọi tài sản mà agent tìm thấy.",
+  "Search company name or scope": "Tìm theo tên công ty hoặc phạm vi",
+  "No companies match the search.": "Không có công ty nào khớp với tìm kiếm."
 }

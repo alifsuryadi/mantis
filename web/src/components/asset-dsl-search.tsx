@@ -270,12 +270,17 @@ export function AssetDslSearch({
   loading,
   error,
   count,
+  className,
+  inputClassName,
 }: {
   query: string;
   onChange: (v: string) => void;
   loading: boolean;
   error: string;
   count?: number;
+  // Extra classes for the wrapper and the input, for pages that want a larger box.
+  className?: string;
+  inputClassName?: string;
 }) {
   const inputRef = React.useRef<HTMLInputElement>(null);
   const [suggestions, setSuggestions] = React.useState<DslSuggestion[]>([]);
@@ -337,7 +342,7 @@ export function AssetDslSearch({
   const cursorPos = () => inputRef.current?.selectionStart ?? query.length;
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className={cn("flex flex-col gap-1", className)}>
       <div className="relative max-w-lg">
         <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -349,7 +354,7 @@ export function AssetDslSearch({
           onFocus={() => refresh(query, cursorPos())}
           onClick={() => refresh(query, cursorPos())}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
-          className="h-8 pl-8 font-mono text-xs"
+          className={cn("h-8 pl-8 font-mono text-xs", inputClassName)}
         />
         {open && suggestions.length > 0 && (
           <div className="absolute top-full left-0 z-50 mt-1 w-max min-w-full max-w-sm rounded-md border bg-popover py-1 shadow-md">

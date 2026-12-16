@@ -2967,5 +2967,8 @@
   "All profiles": "Tüm profiller",
   "Latest findings": "Son bulgular",
   "{count} findings": "{count} bulgu",
-  "{shown} of {total}": "{total} içinden {shown}"
+  "{shown} of {total}": "{total} içinden {shown}",
+  "Companies, their asset scope, and every asset agents found.": "Şirketler, varlık kapsamları ve ajanların bulduğu tüm varlıklar.",
+  "Search company name or scope": "Şirket adı veya kapsam ara",
+  "No companies match the search.": "Aramayla eşleşen şirket yok."
 }
