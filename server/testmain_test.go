@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 

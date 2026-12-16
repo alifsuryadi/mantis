@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // DialGate exposes the pinned-dial fixture of target_dial_test.go to the tests

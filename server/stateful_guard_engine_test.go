@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 func TestEngineStatefulGuardFlagAndPlannerContext(t *testing.T) {

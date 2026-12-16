@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // An executor can write in a shared run directory while a restore walks it.

@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 // A blank api_key on a profile save keeps the stored key. For every format,

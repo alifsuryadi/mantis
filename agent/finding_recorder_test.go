@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/evidence"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/evidence"
 )
 
 type failingFindingRecorder struct{}

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmpool"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmpool"
 )
 
 func TestHealthSyncLoopWritesLatest(t *testing.T) {

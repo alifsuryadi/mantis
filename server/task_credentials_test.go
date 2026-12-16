@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Task credentials (#3): declared at creation, listed/upserted/deleted via the

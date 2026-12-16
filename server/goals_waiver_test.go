@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // TestWaiveGoalSettlesOpenGoalAndKeepsRecord verifies the store-level waiver:

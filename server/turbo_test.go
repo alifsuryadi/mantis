@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 // M. POST /api/tasks takes turbo; omitted means on. It never changes the gate.

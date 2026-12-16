@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 const bbotConfinedSecret = "TOPSECRET-bbot-ingest"

@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/llmpolicy"
+	"github.com/alifsuryadi/mantis/llmpolicy"
 )
 
 func TestPreviewLLMPolicy(t *testing.T) {

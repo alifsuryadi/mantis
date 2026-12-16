@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/report"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/report"
 )
 
 // The task report summarises the task's own assets, not every asset in the

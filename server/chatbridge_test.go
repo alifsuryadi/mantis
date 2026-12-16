@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/chatbridge"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/chatbridge"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // fakeBridgeTransport is an in-memory chat app. The runner tests use their

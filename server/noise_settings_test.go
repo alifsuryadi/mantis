@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/mantis/egress"
 )
 
 func TestNoiseProfileSettingHTTP(t *testing.T) {

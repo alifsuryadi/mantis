@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 func TestArtifactSpecUsesContainerWorkdirInSandbox(t *testing.T) {

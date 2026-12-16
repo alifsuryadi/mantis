@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 // open is a profile that does not limit, for the tests of one lever.

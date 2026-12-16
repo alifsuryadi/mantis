@@ -3,8 +3,8 @@ package db_test
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 // The judge writer (package intercept) and the decision_source readers (package

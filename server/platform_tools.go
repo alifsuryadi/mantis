@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // Platform operation tools (for the built-in Auto agent): create/edit skills,

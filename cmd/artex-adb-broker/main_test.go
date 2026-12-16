@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 type testADBServer struct {

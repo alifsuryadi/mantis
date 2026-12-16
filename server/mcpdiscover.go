@@ -6,11 +6,11 @@ import (
 	"log"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/mcphttp"
 	"github.com/alifsuryadi/nalar/mcp"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/mcphttp"
 )
 
 // mcpClient is the shared surface of a connected MCP server (stdio, Streamable HTTP,

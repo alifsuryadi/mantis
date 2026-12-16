@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // Deleting a conversation removes the spill directory of its chat session only: the

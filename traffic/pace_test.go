@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/internal/testnet"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/internal/testnet"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 )
 

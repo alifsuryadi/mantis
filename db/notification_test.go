@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 // Every case in this file connects to a real PostgreSQL (skipped when unavailable).

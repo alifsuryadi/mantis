@@ -13,11 +13,11 @@ import (
 	"strconv"
 	"unicode/utf8"
 
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/evidence"
+	"github.com/alifsuryadi/mantis/server/perm"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/evidence"
-	"github.com/alifsuryadi/telisik/server/perm"
 )
 
 func (s *Server) evidenceStore() *evidence.Store {

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // The tests below run Turbo mode against PostgreSQL: the real store, the real

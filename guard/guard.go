@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/hook"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // AuditEntry records one gated tool call.
@@ -351,7 +351,7 @@ func TargetBlockMessage(res intercept.TargetResult) string {
 		}
 		reason = "target " + target + ": " + reason
 	}
-	return "[Telisik platform control, not target defense] " + res.Code + ": " + reason + ". " + targetGuidance[res.Code]
+	return "[Mantis platform control, not target defense] " + res.Code + ": " + reason + ". " + targetGuidance[res.Code]
 }
 
 // systemBlockMessage frames an intercept block as an ARTEX platform-governance
@@ -367,7 +367,7 @@ func TargetBlockMessage(res intercept.TargetResult) string {
 // Audit/history rows keep the raw reason (see Interceptor.Log); only the
 // model-facing tool_result carries this framing.
 func systemBlockMessage(reason string) string {
-	return "[Telisik platform control, not target defense] This call was intercepted by the platform. " +
+	return "[Mantis platform control, not target defense] This call was intercepted by the platform. " +
 		"Reason: " + capBlockReason(reason) + ". This operation is forbidden."
 }
 

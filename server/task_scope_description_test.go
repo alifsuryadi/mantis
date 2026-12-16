@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // PG: on an existing database whose add_task_scope row still holds the old

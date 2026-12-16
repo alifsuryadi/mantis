@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Initialize an explicitly configured fresh database before taking the same

@@ -10,10 +10,10 @@ import (
 	"testing/synctest"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
+	pgdb "github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmrec"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/agent"
-	pgdb "github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmrec"
 )
 
 func testBudgetLedger(t *testing.T, e *Engine, id string) *agent.BudgetLedger {

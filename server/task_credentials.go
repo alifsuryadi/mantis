@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 // Task credential HTTP handlers (#3). The agent-side write path is the

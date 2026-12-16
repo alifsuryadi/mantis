@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 func TestValidateArgvRuleReq(t *testing.T) {

@@ -3,7 +3,7 @@ package agent
 import (
 	"strings"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // constraintBlock renders this task's operation constraints (task_constraints) as a

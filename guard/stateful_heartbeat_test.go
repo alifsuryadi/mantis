@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/hook"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 func TestGuardPrePostHooksRefreshStatefulLeaseHeartbeat(t *testing.T) {

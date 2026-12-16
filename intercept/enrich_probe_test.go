@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/enrich"
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/enrich"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 // F13: the HTTP probe of the enrich engine connects through the pinned dialer.

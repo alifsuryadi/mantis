@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 func startEchoServer(t *testing.T, network, addr string) (net.Listener, *atomic.Int32) {

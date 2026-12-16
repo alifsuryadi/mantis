@@ -16,9 +16,9 @@ import (
 	"sync"
 	"sync/atomic"
 
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // SandboxRunner is the minimal execution interface the agent package needs from

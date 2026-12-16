@@ -11,9 +11,9 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/alifsuryadi/mantis/db"
 	acperm "github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // scanMaxFileBytes caps the scanner output file read by ingest_scan_output.

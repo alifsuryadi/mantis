@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // errStreamAbandoned marks a stream whose consumer stopped reading before

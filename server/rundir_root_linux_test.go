@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
-	pgdb "github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/agent"
+	pgdb "github.com/alifsuryadi/mantis/db"
 )
 
 // Root tests of the run-directory layout: no agent working directory is an ancestor

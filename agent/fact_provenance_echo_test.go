@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // echoTestIntent is an intent with a goal, a ToolSet that runs it, and helpers

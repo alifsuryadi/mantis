@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Telisik itself is licensed under the GNU Affero General Public License v3.0
+Mantis itself is licensed under the GNU Affero General Public License v3.0
 (see [LICENSE](LICENSE)). It includes or links the components below, each under
 its own license.
 

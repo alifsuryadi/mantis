@@ -11,7 +11,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // LockDownPrivateDataDirs keeps the traffic index, transcripts and noa

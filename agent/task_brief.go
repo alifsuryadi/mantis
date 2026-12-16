@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // TaskBrief is a compact coordination snapshot giving a worker immediate visibility

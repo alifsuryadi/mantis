@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/mantis/egress"
 )
 
 // remoteAddrConn reports a chosen remote address so negotiateAuth can be driven

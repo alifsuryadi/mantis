@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // Environment of the agent processes. When a process crosses from the server's

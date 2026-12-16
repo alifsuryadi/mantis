@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alifsuryadi/telisik/traffic/hookvm"
-	"github.com/alifsuryadi/telisik/traffic/rewrite"
+	"github.com/alifsuryadi/mantis/traffic/hookvm"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 )
 
 // Opt-in kill switch for constrained Go tampering hooks (P4.2).

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // The snapshot must be serializable and must not add fields. Password masking

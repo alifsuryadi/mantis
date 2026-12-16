@@ -5,13 +5,13 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/agentcore"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/permission"
 	"github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/guard"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // Exercise the actual SDK event -> hook -> execution -> result path. No real

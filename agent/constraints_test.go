@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 func TestConstraintBlockEmpty(t *testing.T) {

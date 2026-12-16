@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // GET /api/traffic names the proxy agents use. With capture off that is the

@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // WorkerFullOverviewEnv restores the legacy full-graph worker launch overview

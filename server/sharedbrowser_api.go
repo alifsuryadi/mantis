@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/server/perm"
+	"github.com/alifsuryadi/mantis/server/perm"
 )
 
 // Shared browser API (Function → Browser in the web UI).

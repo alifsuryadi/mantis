@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 const (

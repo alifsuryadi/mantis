@@ -11,14 +11,14 @@ import (
 	"sync"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/agentcore"
 	"github.com/alifsuryadi/nalar/harness"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // Planner is the event-driven LLM planner (docs §4.3): each time the asset or

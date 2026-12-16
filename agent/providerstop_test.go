@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/llmrec"
 	"github.com/alifsuryadi/nalar/harness"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/llmrec"
 )
 
 // stopProvider ends every streamed call with the given stop reason and no content,

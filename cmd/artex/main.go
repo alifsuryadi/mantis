@@ -22,13 +22,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/config"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/internal/vedascatalog"
-	"github.com/alifsuryadi/telisik/sandbox"
-	"github.com/alifsuryadi/telisik/server"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/config"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/internal/vedascatalog"
+	"github.com/alifsuryadi/mantis/sandbox"
+	"github.com/alifsuryadi/mantis/server"
 )
 
 // configSnapshot is the single startup log line describing the effective
@@ -341,7 +341,7 @@ func run() int {
 	}
 
 	go func() {
-		slog.Info("Telisik backend listening", "version", version, "addr", *addr, "data", *dataDir, "workers", mgr.Workers())
+		slog.Info("Mantis backend listening", "version", version, "addr", *addr, "data", *dataDir, "workers", mgr.Workers())
 		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("serve: %v", err)
 		}

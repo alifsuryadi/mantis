@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 // The tests below cover the review points raised on the hostname-pin fix

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/llmrec"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/llmrec"
 )
 
 // End-to-end through a real norma provider: the Capture rides the context into

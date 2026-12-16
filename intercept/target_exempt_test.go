@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // An operator may exempt a private unicast IP literal, never a loopback,

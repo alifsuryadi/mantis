@@ -7,8 +7,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 func TestChaosConcurrentDoubleCancel(t *testing.T) {

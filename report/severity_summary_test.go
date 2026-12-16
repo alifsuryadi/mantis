@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // RecordFindingTx accepts the model's severity as free text. The export already

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 // This file is the channel configuration and event layer for IM delivery. Claiming

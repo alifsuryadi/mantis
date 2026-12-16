@@ -18,7 +18,7 @@ import (
 	"github.com/google/uuid"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
 
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 // fakeDirectLeg stands in for a sandbox egress proxy's direct leg: it accepts

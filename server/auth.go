@@ -27,8 +27,8 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/alifsuryadi/telisik/config"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/config"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 const (

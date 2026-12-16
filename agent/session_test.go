@@ -11,9 +11,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // sessionProbe is a provider that answers every call with one text turn and

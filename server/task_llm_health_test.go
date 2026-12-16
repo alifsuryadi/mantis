@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/llmpool"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/llmpool"
 )
 
 // healthHooks runs one logical call on p and reports every physical attempt to

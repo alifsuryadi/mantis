@@ -3,7 +3,7 @@ package intercept
 import (
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 const customToolApproval = `^(?:create_custom_tool|update_custom_tool)$`

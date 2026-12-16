@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/llm"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/guard"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // Step 1.9: the WebFetch tool of every agent kind checks each redirect hop

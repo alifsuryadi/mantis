@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 type reviewCaptureProvider struct{ request llm.CompletionRequest }

@@ -13,9 +13,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/traffic"
-	"github.com/alifsuryadi/telisik/traffic/rewrite"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/traffic"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 )
 
 const rewriteAPI = "/api/traffic/rewrite-rules"

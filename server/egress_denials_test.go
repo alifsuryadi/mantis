@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/sandbox"
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/sandbox"
 )
 
 func TestEgressDenialsKeepsLastDecisionAndMarksGrants(t *testing.T) {

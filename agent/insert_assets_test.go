@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // testDB opens a DB connection, skipping if PG is unavailable.

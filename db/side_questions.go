@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/alifsuryadi/telisik/sidequestion"
+	"github.com/alifsuryadi/mantis/sidequestion"
 	"github.com/google/uuid"
 )
 

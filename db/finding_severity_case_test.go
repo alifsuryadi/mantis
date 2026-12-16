@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/notify"
+	"github.com/alifsuryadi/mantis/notify"
 )
 
 // A model can write the severity of report_finding as "High" or " critical ".

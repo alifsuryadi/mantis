@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 func TestTaskPauseReportsLocalCleanupFailure(t *testing.T) {

@@ -12,8 +12,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/archivestore"
-	pgdb "github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/archivestore"
+	pgdb "github.com/alifsuryadi/mantis/db"
 )
 
 // Recreate persisted states at operation boundaries, then run the same recovery

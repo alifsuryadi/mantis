@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	pgdb "github.com/alifsuryadi/telisik/db"
+	pgdb "github.com/alifsuryadi/mantis/db"
 	"github.com/klauspost/compress/zstd"
 )
 

@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 func TestTaskBriefAndCompetingMutatingIntentRejection(t *testing.T) {

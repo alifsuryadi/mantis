@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/agent"
 	"github.com/alifsuryadi/nalar/llm"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/agent"
 )
 
 func readRecordedPIDs(path string) []int {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/llmpolicy"
+	"github.com/alifsuryadi/mantis/llmpolicy"
 )
 
 // ---------- LLM profiles ----------

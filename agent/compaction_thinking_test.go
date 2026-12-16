@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 func sampleCompactionInputs() (*coldGraph, block, map[int64]*db.Node) {

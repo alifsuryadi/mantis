@@ -12,12 +12,12 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/llmrec"
+	"github.com/alifsuryadi/mantis/sandbox"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/guard"
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/llmrec"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // judgeWorkerLane is the usage-ledger "worker" label for intercept fallback-judge

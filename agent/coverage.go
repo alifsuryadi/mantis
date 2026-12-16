@@ -3,7 +3,7 @@ package agent
 import (
 	"log/slog"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // coverageOn reports whether asset-coverage tools stay available for this task.

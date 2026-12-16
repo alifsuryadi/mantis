@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/golang-jwt/jwt/v5"
 )
 

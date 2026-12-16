@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"net/url"
 
+	"github.com/alifsuryadi/mantis/egress"
+	"github.com/alifsuryadi/mantis/intercept"
+	"github.com/alifsuryadi/mantis/sandbox"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/egress"
-	"github.com/alifsuryadi/telisik/intercept"
-	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // withWebFetch returns tools plus the WebFetch tool of an agent session. Every

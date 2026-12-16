@@ -20,8 +20,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/traffic"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/traffic"
 )
 
 // isolationProbeArg is the argv marker of the self-test probe:

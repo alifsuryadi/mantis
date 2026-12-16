@@ -10,14 +10,14 @@ import (
 	"strings"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/guard"
+	"github.com/alifsuryadi/mantis/intercept"
 	"github.com/alifsuryadi/nalar/agentcore"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/permission"
 	actool "github.com/alifsuryadi/nalar/tool"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/guard"
-	"github.com/alifsuryadi/telisik/intercept"
 )
 
 // ChatAgent is the generic, task-independent conversational runner behind the chat

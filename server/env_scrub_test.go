@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // A child process spawned after startup must not see the startup secrets, while

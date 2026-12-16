@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
+	"github.com/alifsuryadi/mantis/agent"
 )
 
 // triageClient builds the advisory triage client from the configured profile, or

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 	_ "modernc.org/sqlite"
 )
 

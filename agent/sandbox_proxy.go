@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/mantis/intercept"
 )
 
 type sandboxProxyEntry struct {

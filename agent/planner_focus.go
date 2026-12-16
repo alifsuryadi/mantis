@@ -3,8 +3,8 @@ package agent
 import (
 	"context"
 	"encoding/json"
+	"github.com/alifsuryadi/mantis/db"
 	actool "github.com/alifsuryadi/nalar/tool"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 func compactPlanningContinuation(n *db.Node) map[string]any {

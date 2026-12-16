@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 // ContextTelemetryEnv switches per-call context size telemetry into llm_context.

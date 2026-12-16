@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Input bundles what the report needs.

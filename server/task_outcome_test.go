@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 func TestTaskOutcomeCard(t *testing.T) {

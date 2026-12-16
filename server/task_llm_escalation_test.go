@@ -6,8 +6,8 @@ import (
 	"iter"
 	"testing"
 
+	"github.com/alifsuryadi/mantis/db"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/db"
 )
 
 type failingProvider struct{ err error }

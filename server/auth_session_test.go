@@ -18,7 +18,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // signJWT and signJWTVersion issue a legacy token: no jti, as releases before
@@ -1094,8 +1094,8 @@ func TestLoginChecksUsersRow(t *testing.T) {
 	if w := loginAs(s, "Émile", "emile-pass-1"); w.Code != 200 {
 		t.Errorf("name as stored: status=%d, want 200", w.Code)
 	}
-	if w := loginAs(s, "ARTEX", "anything-1"); w.Code != 403 {
-		t.Errorf("ARTEX before the first-time setup: status=%d, want 403", w.Code)
+	if w := loginAs(s, adminUsername, "anything-1"); w.Code != 403 {
+		t.Errorf("admin before the first-time setup: status=%d, want 403", w.Code)
 	}
 }
 

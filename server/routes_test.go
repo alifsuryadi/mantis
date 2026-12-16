@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alifsuryadi/telisik/server/perm"
+	"github.com/alifsuryadi/mantis/server/perm"
 )
 
 // The routes requireAuth serves without a session. They must be exactly the

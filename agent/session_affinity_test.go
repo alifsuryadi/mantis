@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/llmpolicy"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/llmpolicy"
 )
 
 type affinityRT func(*http.Request) (*http.Response, error)

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/agent"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/agent"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // Scheduler drives P3 triggers: on each tick it fires due interval triggers and

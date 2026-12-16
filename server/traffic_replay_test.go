@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/internal/testnet"
-	"github.com/alifsuryadi/telisik/traffic"
-	"github.com/alifsuryadi/telisik/traffic/rewrite"
+	"github.com/alifsuryadi/mantis/internal/testnet"
+	"github.com/alifsuryadi/mantis/traffic"
+	"github.com/alifsuryadi/mantis/traffic/rewrite"
 )
 
 // replayServer wires a Server like ingestServer. With traffic off,

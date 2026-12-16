@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alifsuryadi/telisik/chatbridge"
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/chatbridge"
+	"github.com/alifsuryadi/mantis/db"
 )
 
 // HTTP API of the inbound chat bridges. Mounted behind requireAuth like the

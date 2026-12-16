@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"iter"
 
+	"github.com/alifsuryadi/mantis/sidequestion"
 	"github.com/alifsuryadi/nalar/llm"
-	"github.com/alifsuryadi/telisik/sidequestion"
 )
 
 // noaRequestOverhead covers request framing the input estimate does not count.

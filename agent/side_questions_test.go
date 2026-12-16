@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alifsuryadi/mantis/db"
+	"github.com/alifsuryadi/mantis/sidequestion"
 	"github.com/alifsuryadi/nalar/llm"
 	"github.com/alifsuryadi/nalar/transcript"
-	"github.com/alifsuryadi/telisik/db"
-	"github.com/alifsuryadi/telisik/sidequestion"
 )
 
 type sideAgentProvider struct {

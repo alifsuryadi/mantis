@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/alifsuryadi/telisik/internal/managementnet"
+	"github.com/alifsuryadi/mantis/internal/managementnet"
 )
 
 // EnvADBAllowEndpoints is the task egress proxy's list of exact ip:port ADB

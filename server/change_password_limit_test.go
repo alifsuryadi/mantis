@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/mantis/db"
 	"golang.org/x/crypto/bcrypt"
 )
 
