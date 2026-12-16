@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/intercept"
 )
 
 func TestGateConstantDetectionAndIntentGuard(t *testing.T) {

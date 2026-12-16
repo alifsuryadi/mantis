@@ -13,15 +13,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/egress"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/alifsuryadi/telisik/config"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/egress"
+	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/telisik/traffic"
 )
 
 const (
-	assessmentTestUA = "ARTEX-Assessment/1.0 (engagement=FS-17)"
+	assessmentTestUA = "Telisik-Assessment/1.0 (engagement=FS-17)"
 	goTestUA         = "Go-http-client/1.1"
 	legacyTestUA     = "LegacyFixture/1.2"
 )
@@ -72,7 +72,7 @@ func TestAssessmentHTTPToolUserAgent(t *testing.T) {
 		want    string
 	}{
 		{name: "tagged task, noise off", ctx: tagged, want: assessmentTestUA},
-		{name: "configured without reference", ctx: base, want: "ARTEX-Assessment/1.0"},
+		{name: "configured without reference", ctx: base, want: "Telisik-Assessment/1.0"},
 		{name: "unconfigured task after tagged task", ctx: untagged, want: goTestUA},
 		{name: "unscoped editor test", ctx: context.Background(), want: goTestUA},
 		{name: "conversation ID equals configured task ID", ctx: conversation, want: goTestUA},

@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/chatbridge"
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/chatbridge"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 // The inbound chat bridge (issue #5): one long-poll loop per registered

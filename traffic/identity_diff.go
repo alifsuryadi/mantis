@@ -12,8 +12,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Autumn-27/norma/permission"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/nalar/permission"
+	actool "github.com/alifsuryadi/nalar/tool"
 	"github.com/andybalholm/brotli"
 )
 

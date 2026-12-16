@@ -24,8 +24,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/nalar/llm"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 type majorFakeState struct {

@@ -16,9 +16,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/sandbox"
-	actool "github.com/Autumn-27/norma/tool"
+	actool "github.com/alifsuryadi/nalar/tool"
+	"github.com/alifsuryadi/telisik/intercept"
+	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // SandboxRunner is the minimal execution interface the agent package needs from

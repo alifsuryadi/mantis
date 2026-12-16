@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/llmpool"
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/nalar/harness"
+	"github.com/alifsuryadi/nalar/llm"
+	"github.com/alifsuryadi/telisik/llmpool"
 )
 
 type fakeProvider struct {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/sandbox"
+	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 type countingRunner struct{ execs int }

@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	actool "github.com/Autumn-27/norma/tool"
+	actool "github.com/alifsuryadi/nalar/tool"
 )
 
 func TestFindingWorkflowStripsExecutionAndProbingToolsFromReporter(t *testing.T) {

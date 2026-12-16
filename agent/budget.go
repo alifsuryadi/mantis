@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Autumn-27/norma/harness"
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/nalar/harness"
+	"github.com/alifsuryadi/nalar/llm"
 )
 
 // Hierarchical run budgets (off by default). Levels: task -> intent (one worker

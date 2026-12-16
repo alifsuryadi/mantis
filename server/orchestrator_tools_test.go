@@ -10,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/norma/llm"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/nalar/llm"
+	actool "github.com/alifsuryadi/nalar/tool"
+	"github.com/alifsuryadi/telisik/agent"
 )
 
 type captureToolsLLM struct {

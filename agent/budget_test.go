@@ -8,7 +8,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/nalar/llm"
 )
 
 // spend records n tokens as one task-level call; finishWorker records one

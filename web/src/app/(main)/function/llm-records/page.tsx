@@ -11,10 +11,11 @@ import {
   RadioIcon,
   SearchIcon,
   Trash2Icon,
-  XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { CONSOLE_TABLE_CLASS, TABLE_SCROLL_CLASS } from "@/components/console-ui";
+import { PageTitle } from "@/components/page-title";
 import { ScrollToEndArea } from "@/components/scroll-to-bottom-button";
 import {
   AlertDialog,
@@ -26,11 +27,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useRecordHistory } from "@/hooks/use-record-history";
@@ -98,6 +100,26 @@ function CopyButton({ text }: { text: string }) {
 }
 
 const PAGE_SIZES = [25, 50, 100];
+// Select value standing for "no task filter" (Select items cannot use an empty value).
+const ALL_TASKS = "__all__";
+const HEADER_BUTTON_CLASS = "h-9 rounded-[10px] px-3.5 font-bold text-[13px]";
+
+// CallStatusPill shows whether a model call succeeded, as a coloured pill with a dot.
+function CallStatusPill({ ok }: { ok: boolean }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-[3px] font-semibold text-[12px]",
+        ok
+          ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
+          : "bg-red-500/12 text-red-700 dark:text-red-300",
+      )}
+    >
+      <span className={cn("size-1.5 rounded-full", ok ? "bg-emerald-500" : "bg-red-500")} />
+      {ok ? t("OK") : t("Error")}
+    </span>
+  );
+}
 
 export default function LLMRecordsPage() {
   const [state, dispatch] = React.useReducer(llmRecordsPageReducer, initialLLMRecordsPageState);
@@ -300,7 +322,7 @@ export default function LLMRecordsPage() {
   function renderDetailBody(text: string, highlightError = false) {
     if (detailLoading) {
       return (
-        <div className="flex items-center gap-2 p-3 text-muted-foreground text-xs">
+        <div className="flex items-center gap-2 p-4 text-muted-foreground text-xs">
           <Loader2Icon className="size-3.5 animate-spin" />
           {t("Loading…")}
         </div>
@@ -308,7 +330,7 @@ export default function LLMRecordsPage() {
     }
     if (detailError) {
       return (
-        <div role="alert" className="p-3 text-destructive text-xs">
+        <div role="alert" className="p-4 text-destructive text-xs">
           {t("Failed to load details: {error}", { error: detailError })}
         </div>
       );
@@ -316,7 +338,7 @@ export default function LLMRecordsPage() {
     return (
       <pre
         className={cn(
-          "p-3 font-mono text-xs break-all whitespace-pre-wrap",
+          "p-4 font-mono text-[12.5px] break-all whitespace-pre-wrap",
           highlightError && "text-red-600 dark:text-red-400",
         )}
       >
@@ -326,280 +348,286 @@ export default function LLMRecordsPage() {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-4 md:gap-5">
       {/* Header */}
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <RadioIcon className="h-5 w-5 text-muted-foreground" />
-          <h1 className="text-xl font-semibold tracking-tight">{t("LLM recording")}</h1>
-          <Badge variant="secondary">{total}</Badge>
+      <div className="flex flex-wrap items-end justify-between gap-3.5">
+        <div className="min-w-0">
+          <PageTitle>{t("LLM recording")}</PageTitle>
+          <p className="mt-2 max-w-3xl text-[14.5px] text-muted-foreground">
+            {t("Every model call agents made, for review and audit.")}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Recording on/off — off means no LLM calls are recorded */}
+          <label
+            htmlFor="llm-rec-toggle"
+            className="flex h-9 cursor-pointer select-none items-center gap-2.5 rounded-[10px] border bg-card px-3 font-semibold text-[13px] shadow-xs"
+          >
+            <span className={recEnabled ? "text-foreground" : "text-muted-foreground"}>
+              {recEnabled ? t("Recording") : t("Recording off")}
+            </span>
+            <Switch
+              id="llm-rec-toggle"
+              checked={recEnabled}
+              onCheckedChange={toggleRecording}
+              disabled={recBusy || settingsLoading}
+            />
+          </label>
+          <Button
+            variant="outline"
+            className={HEADER_BUTTON_CLASS}
+            disabled={!canDelete}
+            title={pickedTask ? undefined : t("Pick a task in the filter first")}
+            onClick={() => dispatch({ type: "deleteDialogOpenChanged", open: true })}
+          >
+            <Trash2Icon />
+            {t("Delete task conversations")}
+          </Button>
         </div>
       </div>
 
-      {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative max-w-sm flex-1">
-          <SearchIcon className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+      {/* On md+ the card fills the screen and the table scrolls inside it; below md the card grows with
+          its content and the table scrolls up to 70% of the screen. */}
+      <Card className="flex flex-col gap-0 py-0 md:h-[calc(100vh-16.5rem)] md:min-h-[24rem]">
+        {/* Filters */}
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5 border-b px-4 py-3.5 *:data-[slot=select-trigger]:h-9! *:data-[slot=select-trigger]:rounded-[10px] *:data-[slot=select-trigger]:text-[13px]">
+          <InputGroup className="h-10 w-full rounded-[11px] sm:max-w-[260px]">
+            <InputGroupInput
+              type="search"
+              placeholder={t("Search Session ID...")}
+              aria-label={t("Search Session ID...")}
+              value={session}
+              onChange={(e) => dispatch({ type: "sessionChanged", session: e.target.value })}
+            />
+            <InputGroupAddon>
+              <SearchIcon aria-hidden="true" />
+            </InputGroupAddon>
+          </InputGroup>
           <Input
-            placeholder={t("Search Session ID...")}
-            value={session}
-            onChange={(e) => dispatch({ type: "sessionChanged", session: e.target.value })}
-            className="h-8 pl-8"
+            placeholder={t("Model")}
+            aria-label={t("Model")}
+            title={t("Exact model name")}
+            className="h-9 w-full rounded-[10px] font-mono text-[13px] sm:w-48"
+            value={model}
+            onChange={(e) => dispatch({ type: "modelFilterChanged", model: e.target.value })}
           />
-        </div>
-        <Input
-          placeholder={t("Model")}
-          className="h-8 w-48"
-          value={model}
-          onChange={(e) => dispatch({ type: "modelFilterChanged", model: e.target.value })}
-        />
-        <Select value={pickedTask} onValueChange={(task) => dispatch({ type: "taskFilterChanged", task })}>
-          <SelectTrigger size="sm" className="w-56">
-            <SelectValue placeholder={t("Select a task…")} />
-          </SelectTrigger>
-          <SelectContent>
-            {tasks.length === 0 ? (
-              <SelectItem value="__none__" disabled>
-                {t("No task records yet")}
-              </SelectItem>
-            ) : (
-              tasks.map((t) => (
-                <SelectItem key={t.task_id} value={t.task_id}>
-                  <span className="font-mono">#{t.task_id}</span>
-                  <span className="ml-2 text-muted-foreground"> ({t.count})</span>
-                </SelectItem>
-              ))
-            )}
-          </SelectContent>
-        </Select>
-        <Button
-          variant="destructive"
-          size="sm"
-          className="h-8"
-          disabled={!canDelete}
-          title={pickedTask ? undefined : t("Select a task above first")}
-          onClick={() => dispatch({ type: "deleteDialogOpenChanged", open: true })}
-        >
-          <Trash2Icon className="size-3.5" />
-          {t("Delete task conversations")}
-        </Button>
-        <Select
-          value={String(size)}
-          onValueChange={(v) => dispatch({ type: "pagination/sizeChanged", size: Number(v) })}
-        >
-          <SelectTrigger size="sm" className="w-28">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {PAGE_SIZES.map((n) => (
-              <SelectItem key={n} value={String(n)}>
-                {t("{count} / page", { count: n })}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
-        {/* Recording on/off — off means no LLM calls are recorded */}
-        <div className="flex items-center gap-2 rounded-md border px-2.5 py-1">
-          <Switch
-            id="llm-rec-toggle"
-            size="sm"
-            checked={recEnabled}
-            onCheckedChange={toggleRecording}
-            disabled={recBusy || settingsLoading}
-          />
-          <label
-            htmlFor="llm-rec-toggle"
-            className={cn(
-              "cursor-pointer text-xs font-medium select-none",
-              recEnabled ? "text-foreground" : "text-muted-foreground",
-            )}
+          <Select
+            value={pickedTask || ALL_TASKS}
+            onValueChange={(task) => dispatch({ type: "taskFilterChanged", task: task === ALL_TASKS ? "" : task })}
           >
-            {recEnabled ? t("Recording") : t("Off")}
-          </label>
+            <SelectTrigger size="sm" className="w-full sm:w-48" aria-label={t("Task")}>
+              <SelectValue>{pickedTask ? `#${pickedTask}` : t("All tasks")}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_TASKS}>{t("All tasks")}</SelectItem>
+              {tasks.map((task) => (
+                <SelectItem key={task.task_id} value={task.task_id}>
+                  <span className="font-mono">#{task.task_id}</span>
+                  <span className="ml-2 text-muted-foreground"> ({task.count})</span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <span className="text-[13px] text-muted-foreground tabular-nums">
+            {t("{shown} of {total}", { shown: records.length, total })}
+          </span>
         </div>
 
-        <div className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
+        {/* History table */}
+        <div className={cn(TABLE_SCROLL_CLASS, "max-md:max-h-[70vh]")}>
+          <Table className={cn(CONSOLE_TABLE_CLASS, "min-w-[60rem]")}>
+            <TableHeader className="sticky top-0 z-10">
+              <TableRow>
+                <TableHead className="w-36">{t("Time")}</TableHead>
+                <TableHead className="w-20">{t("Task")}</TableHead>
+                <TableHead className="w-28">{t("Worker")}</TableHead>
+                <TableHead className="w-32">{t("Profile")}</TableHead>
+                <TableHead>{t("Model")}</TableHead>
+                <TableHead className="w-24">{t("Latency")}</TableHead>
+                <TableHead className="w-32">{t("Tokens")}</TableHead>
+                <TableHead className="w-24">{t("Status")}</TableHead>
+                <TableHead className="w-10" aria-hidden="true" />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {records.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={9} className="py-14 text-center text-muted-foreground text-sm">
+                    {emptyTableContent()}
+                  </TableCell>
+                </TableRow>
+              ) : (
+                records.map((rec) => (
+                  <TableRow
+                    key={rec.id}
+                    className={cn("cursor-pointer", selected?.id === rec.id && "bg-primary/8!")}
+                    onClick={() => selectRecord(rec)}
+                  >
+                    <TableCell className="whitespace-nowrap text-[13px] text-muted-foreground tabular-nums">
+                      {formatShortDateTime(rec.ts)}
+                    </TableCell>
+                    <TableCell className="font-mono text-[13px] text-muted-foreground">
+                      {rec.task_id ? `#${rec.task_id}` : "-"}
+                    </TableCell>
+                    <TableCell className="max-w-0 truncate font-mono text-[13px]" title={rec.worker}>
+                      {rec.worker || "-"}
+                    </TableCell>
+                    <TableCell className="max-w-0 truncate text-[13px]" title={rec.profile_name}>
+                      {rec.profile_name || "-"}
+                    </TableCell>
+                    <TableCell className="max-w-0 truncate font-mono text-[13px]" title={rec.model}>
+                      {rec.model || "-"}
+                    </TableCell>
+                    <TableCell
+                      className={cn(
+                        "whitespace-nowrap text-[13px] tabular-nums",
+                        rec.latency_ms > 30000 && "font-semibold text-amber-600 dark:text-amber-400",
+                      )}
+                    >
+                      {fmtLatency(rec.latency_ms)}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap font-mono text-[12.5px] text-muted-foreground tabular-nums">
+                      {formatTokens(rec.input_tokens)} / {formatTokens(rec.output_tokens)}
+                    </TableCell>
+                    <TableCell>
+                      <CallStatusPill ok={rec.status === "ok"} />
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      <ChevronRightIcon className="size-4" />
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
+
+        {/* Paging */}
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5 border-t px-4 py-2.5 text-[13px] text-muted-foreground">
+          <Select
+            value={String(size)}
+            onValueChange={(v) => dispatch({ type: "pagination/sizeChanged", size: Number(v) })}
+          >
+            <SelectTrigger size="sm" className="h-8 w-28 rounded-[9px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {PAGE_SIZES.map((n) => (
+                <SelectItem key={n} value={String(n)}>
+                  {t("{count} / page", { count: n })}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <span className="tabular-nums">
             {rangeStart}–{rangeEnd} / {total}
           </span>
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8"
-            disabled={page <= 0}
-            onClick={() => dispatch({ type: "pagination/pageChanged", page: page - 1 })}
-          >
-            <ChevronLeftIcon />
-          </Button>
-          <span className="tabular-nums">
-            {page + 1} / {totalPages}
-          </span>
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8"
-            disabled={page + 1 >= totalPages}
-            onClick={() => dispatch({ type: "pagination/pageChanged", page: Math.min(totalPages - 1, page + 1) })}
-          >
-            <ChevronRightIcon />
-          </Button>
-        </div>
-      </div>
-
-      {/* History table + inline detail (Burp-style split) */}
-      <div className="flex h-[calc(100vh-13rem)] min-h-0 flex-col gap-3">
-        <Card className="flex min-h-0 flex-1 flex-col overflow-hidden py-0">
-          <div className="min-h-0 flex-1 overflow-auto">
-            <Table>
-              <TableHeader className="sticky top-0 z-10 bg-card">
-                <TableRow>
-                  <TableHead className="w-[130px]">{t("Time")}</TableHead>
-                  <TableHead className="w-[60px]">{t("Task")}</TableHead>
-                  <TableHead className="w-[90px]">{t("Worker")}</TableHead>
-                  <TableHead className="w-[100px]">{t("Profile")}</TableHead>
-                  <TableHead className="w-[140px]">{t("Model")}</TableHead>
-                  <TableHead className="w-[70px]">{t("Latency")}</TableHead>
-                  <TableHead className="w-[90px]">{t("Tokens")}</TableHead>
-                  <TableHead className="w-[60px]">{t("Status")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {records.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={8} className="py-12 text-center text-sm text-muted-foreground">
-                      {emptyTableContent()}
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  records.map((rec) => (
-                    <TableRow
-                      key={rec.id}
-                      className={cn("cursor-pointer", selected?.id === rec.id && "bg-accent hover:bg-accent")}
-                      onClick={() => selectRecord(rec)}
-                    >
-                      <TableCell className="text-xs text-muted-foreground tabular-nums">
-                        {formatShortDateTime(rec.ts)}
-                      </TableCell>
-                      <TableCell className="text-xs font-mono text-muted-foreground">
-                        {rec.task_id ? `#${rec.task_id}` : "-"}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="text-xs font-mono">
-                          {rec.worker || "-"}
-                        </Badge>
-                      </TableCell>
-                      <TableCell>
-                        <span className="text-xs">{rec.profile_name || "-"}</span>
-                      </TableCell>
-                      <TableCell>
-                        <span className="text-xs font-mono">{rec.model || "-"}</span>
-                      </TableCell>
-                      <TableCell>
-                        <span className={cn("text-xs", rec.latency_ms > 30000 && "text-amber-500")}>
-                          {fmtLatency(rec.latency_ms)}
-                        </span>
-                      </TableCell>
-                      <TableCell>
-                        <span className="text-xs">
-                          {formatTokens(rec.input_tokens)} / {formatTokens(rec.output_tokens)}
-                        </span>
-                      </TableCell>
-                      <TableCell>
-                        {rec.status === "ok" ? (
-                          <Badge variant="secondary" className="text-xs text-emerald-600">
-                            {t("OK")}
-                          </Badge>
-                        ) : (
-                          <Badge variant="destructive" className="text-xs">
-                            {t("Error")}
-                          </Badge>
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+          <div className="ml-auto flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-8 rounded-[9px]"
+              disabled={page <= 0}
+              aria-label={t("Previous page")}
+              onClick={() => dispatch({ type: "pagination/pageChanged", page: page - 1 })}
+            >
+              <ChevronLeftIcon />
+            </Button>
+            <span className="tabular-nums">
+              {page + 1} / {totalPages}
+            </span>
+            <Button
+              variant="outline"
+              size="icon"
+              className="size-8 rounded-[9px]"
+              disabled={page + 1 >= totalPages}
+              aria-label={t("Next page")}
+              onClick={() => dispatch({ type: "pagination/pageChanged", page: Math.min(totalPages - 1, page + 1) })}
+            >
+              <ChevronRightIcon />
+            </Button>
           </div>
-        </Card>
+        </div>
+      </Card>
 
-        {/* Inline detail panel */}
-        {selected && (
-          <Card className="flex h-[42%] min-h-0 flex-col overflow-hidden py-0">
-            {/* Detail header */}
-            <div className="flex items-center gap-2 border-b px-3 py-2">
-              <Badge variant="outline" className="text-xs font-mono">
-                #{selected.id}
-              </Badge>
-              <Badge variant="outline" className="text-xs font-mono">
-                {selected.profile_name || "-"}
-              </Badge>
-              <Badge variant="outline" className="text-xs font-mono">
-                {selected.model || "-"}
-              </Badge>
-              {selected.task_id && (
-                <Badge variant="outline" className="text-xs font-mono">
-                  {t("Task #{id}", { id: selected.task_id })}
-                </Badge>
-              )}
-              <span className="text-xs text-muted-foreground">{formatShortDateTime(selected.ts)}</span>
-              <span className={cn("text-xs", selected.latency_ms > 30000 && "text-amber-500")}>
-                {fmtLatency(selected.latency_ms)}
-              </span>
-              {selected.status === "ok" ? (
-                <Badge variant="secondary" className="text-xs text-emerald-600">
-                  {t("OK")}
-                </Badge>
-              ) : (
-                <Badge variant="destructive" className="text-xs">
-                  {t("Error")}
-                </Badge>
-              )}
-              {/* Raw view toggle. Old records have no raw data; disable it rather than silently
-                  falling back, to avoid looking like "raw matches parsed". */}
-              <Button
-                variant={showRaw ? "secondary" : "ghost"}
-                size="sm"
-                className="ml-auto h-7 shrink-0 text-xs"
-                disabled={!hasRaw}
-                title={
-                  hasRaw
-                    ? t("View the raw HTTP actually exchanged with the provider")
-                    : t("This record was captured before the feature launched; no raw data")
-                }
-                onClick={() => dispatch({ type: "rawViewToggled" })}
-              >
-                {t("Raw")}
-              </Button>
-              <Button variant="ghost" size="icon" className="size-7 shrink-0" onClick={() => selectRecord(null)}>
-                <XIcon />
-              </Button>
-            </div>
-            {/* Request / Response split */}
-            <div className="grid min-h-0 flex-1 grid-cols-2 divide-x">
-              <div className="flex min-h-0 min-w-0 flex-col">
-                <div className="flex items-center gap-2 border-b py-0.5 pr-1.5 pl-3 text-[11px] font-medium text-muted-foreground">
-                  <span>{showRaw ? t("Request · raw") : t("Request")}</span>
-                  <CopyButton text={reqText || ""} />
+      {/* Call detail: request and response, parsed or as the raw HTTP exchange */}
+      <Sheet open={selected !== null} onOpenChange={(open) => !open && selectRecord(null)}>
+        <SheetContent className="w-full! max-w-none! gap-0 p-0 sm:w-[52rem]! sm:max-w-[52rem]!">
+          {selected && (
+            <>
+              <SheetHeader className="border-b px-5 py-4">
+                <SheetTitle className="flex items-center gap-2 pr-8">
+                  <RadioIcon className="size-4 flex-none text-primary" />
+                  <span className="truncate font-mono">{selected.session_id || `#${selected.id}`}</span>
+                </SheetTitle>
+                <SheetDescription>{formatShortDateTime(selected.ts)}</SheetDescription>
+                <div className="flex flex-wrap items-center gap-2 pt-2 text-[12.5px]">
+                  <CallStatusPill ok={selected.status === "ok"} />
+                  {selected.task_id && (
+                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono">
+                      {t("Task #{id}", { id: selected.task_id })}
+                    </span>
+                  )}
+                  {selected.worker && (
+                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono">{selected.worker}</span>
+                  )}
+                  <span className="rounded-md bg-muted px-2 py-0.5">{selected.profile_name || "-"}</span>
+                  <span className="rounded-md bg-muted px-2 py-0.5 font-mono">{selected.model || "-"}</span>
+                  <span
+                    className={cn(
+                      "rounded-md bg-muted px-2 py-0.5 tabular-nums",
+                      selected.latency_ms > 30000 && "text-amber-600 dark:text-amber-400",
+                    )}
+                  >
+                    {fmtLatency(selected.latency_ms)}
+                  </span>
+                  <span className="rounded-md bg-muted px-2 py-0.5 font-mono tabular-nums">
+                    {formatTokens(selected.input_tokens)} / {formatTokens(selected.output_tokens)}
+                  </span>
+                  {/* Raw view toggle. Old records have no raw data; disable it rather than silently
+                      falling back, to avoid looking like "raw matches parsed". */}
+                  <Button
+                    variant={showRaw ? "default" : "outline"}
+                    size="sm"
+                    className="ml-auto h-7 rounded-[8px] px-2.5 font-semibold text-[12px]"
+                    disabled={!hasRaw}
+                    aria-pressed={showRaw}
+                    title={
+                      hasRaw
+                        ? t("View the raw HTTP actually exchanged with the provider")
+                        : t("This record was captured before the feature launched; no raw data")
+                    }
+                    onClick={() => dispatch({ type: "rawViewToggled" })}
+                  >
+                    {t("Raw")}
+                  </Button>
                 </div>
-                <ScrollToEndArea contentKey={reqText} className="min-h-0 flex-1">
-                  {renderDetailBody(reqText ?? "")}
-                </ScrollToEndArea>
+              </SheetHeader>
+              {/* Request / Response */}
+              <div className="grid min-h-0 flex-1 grid-rows-2 gap-4 p-5">
+                <section className="flex min-h-0 min-w-0 flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-bold text-[13px]">{showRaw ? t("Request · raw") : t("Request")}</h3>
+                    <CopyButton text={reqText || ""} />
+                  </div>
+                  <ScrollToEndArea contentKey={reqText} className="min-h-0 flex-1 rounded-[10px] bg-muted/60">
+                    {renderDetailBody(reqText ?? "")}
+                  </ScrollToEndArea>
+                </section>
+                <section className="flex min-h-0 min-w-0 flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-bold text-[13px]">{showRaw ? t("Response · raw (SSE)") : t("Response")}</h3>
+                    <CopyButton text={respText || ""} />
+                  </div>
+                  <ScrollToEndArea contentKey={respText} className="min-h-0 flex-1 rounded-[10px] bg-muted/60">
+                    {renderDetailBody(respText ?? "", selected.status !== "ok")}
+                  </ScrollToEndArea>
+                </section>
               </div>
-              <div className="flex min-h-0 min-w-0 flex-col">
-                <div className="flex items-center gap-2 border-b py-0.5 pr-1.5 pl-3 text-[11px] font-medium text-muted-foreground">
-                  <span>{showRaw ? t("Response · raw (SSE)") : t("Response")}</span>
-                  <CopyButton text={respText || ""} />
-                </div>
-                <ScrollToEndArea contentKey={respText} className="min-h-0 flex-1">
-                  {renderDetailBody(respText ?? "", selected.status !== "ok")}
-                </ScrollToEndArea>
-              </div>
-            </div>
-          </Card>
-        )}
-      </div>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
 
       <AlertDialog open={deleteOpen} onOpenChange={(open) => dispatch({ type: "deleteDialogOpenChanged", open })}>
         <AlertDialogContent>

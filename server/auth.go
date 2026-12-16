@@ -27,8 +27,8 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/config"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 const (
@@ -340,7 +340,7 @@ var legacyTokenLog sync.Once
 // here forces them to sign in again (#790, question 4); once jwtTTL has
 // passed after the upgrade, this can go.
 func legacyTokenOK(c *sessionClaims) bool {
-	if c.Subject != artexUsername || c.IssuedAt == nil || c.ExpiresAt == nil ||
+	if c.Subject != adminUsername || c.IssuedAt == nil || c.ExpiresAt == nil ||
 		!c.IssuedAt.Before(legacyIssuedBefore) || c.ExpiresAt.Sub(c.IssuedAt.Time) > jwtTTL {
 		return false
 	}
@@ -350,9 +350,10 @@ func legacyTokenOK(c *sessionClaims) bool {
 	return true
 }
 
-// artexUsername is the break-glass account that migration 0029 seeds: the
-// first-time setup sets its password, and /api/auth/status reports on it.
-const artexUsername = "ARTEX"
+// adminUsername is the break-glass account that migration 0029 seeds (as
+// ARTEX, renamed to admin by migration 0039): the first-time setup sets its
+// password, and /api/auth/status reports on it.
+const adminUsername = "admin"
 
 // sessionStore is the part of *db.DB that backs session tokens. A field on
 // Server so tests can run login without PostgreSQL.
@@ -814,7 +815,7 @@ func (s *Server) authStatus(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 503, errDataSourceUnavailable)
 		return
 	}
-	u, err := pg.GetUserByUsername(artexUsername)
+	u, err := pg.GetUserByUsername(adminUsername)
 	if err != nil {
 		writeErr(w, 503, errDataSourceUnavailable)
 		return
@@ -843,7 +844,7 @@ func (s *Server) initSetupToken() {
 		hash, _, err = s.m.pg.GetSetting(s.passwordHashKey())
 		if err == nil && hash == "" {
 			var u *db.User
-			if u, err = s.m.pg.GetUserByUsername(artexUsername); u != nil {
+			if u, err = s.m.pg.GetUserByUsername(adminUsername); u != nil {
 				hash = u.PasswordHash
 			}
 		}
@@ -893,12 +894,12 @@ func (s *Server) loadPasswordVersion() {
 	var err error
 	for attempt := 1; attempt <= 3; attempt++ {
 		var moved bool
-		if moved, err = s.m.pg.MovePasswordSetting(s.passwordHashKey(), s.passwordVersionKey(), s.legacyRefusedKey(), artexUsername); moved {
-			log.Printf("[auth] the %s password moved from the setting %s to the users table", artexUsername, s.passwordHashKey())
+		if moved, err = s.m.pg.MovePasswordSetting(s.passwordHashKey(), s.passwordVersionKey(), s.legacyRefusedKey(), adminUsername); moved {
+			log.Printf("[auth] the %s password moved from the setting %s to the users table", adminUsername, s.passwordHashKey())
 		} else if errors.Is(err, db.ErrUserInvalid) {
 			// No ARTEX row to move the hash onto: keep the setting and go on, so
 			// other users can still sign in. ARTEX itself cannot sign in then.
-			log.Printf("[auth] the setting %s holds a password but there is no local %s user; it is kept: %v", s.passwordHashKey(), artexUsername, err)
+			log.Printf("[auth] the setting %s holds a password but there is no local %s user; it is kept: %v", s.passwordHashKey(), adminUsername, err)
 			err = nil
 		}
 		if err == nil {
@@ -908,7 +909,7 @@ func (s *Server) loadPasswordVersion() {
 			refused, _, err = s.m.pg.GetSetting(s.legacyRefusedKey())
 		}
 		if err == nil {
-			artex, err = s.m.pg.GetUserByUsername(artexUsername)
+			artex, err = s.m.pg.GetUserByUsername(adminUsername)
 		}
 		if err == nil {
 			break
@@ -958,7 +959,7 @@ func (s *Server) authInit(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 503, errDataSourceUnavailable)
 		return
 	}
-	existing, err := pg.GetUserByUsername(artexUsername)
+	existing, err := pg.GetUserByUsername(adminUsername)
 	if err != nil {
 		writeErr(w, 503, errDataSourceUnavailable)
 		return
@@ -994,7 +995,7 @@ func (s *Server) authInit(w http.ResponseWriter, r *http.Request) {
 	// above is only a fast-fail path. bcrypt runs tens of milliseconds, another
 	// request may set the password meanwhile, and the read itself can fail
 	// under an outage.
-	version, inserted, err := pg.InsertPassword(artexUsername, string(hash), s.passwordVersionKey())
+	version, inserted, err := pg.InsertPassword(adminUsername, string(hash), s.passwordVersionKey())
 	if err != nil {
 		log.Printf("[auth] saving the password failed: %v", err)
 		writeErr(w, 500, "Save failed")
@@ -1009,9 +1010,9 @@ func (s *Server) authInit(w http.ResponseWriter, r *http.Request) {
 	s.setupMu.Unlock()
 	s.applyPasswordVersion(version)
 	s.sessCache.revokedAll()
-	u, err := pg.GetUserByUsername(artexUsername)
+	u, err := pg.GetUserByUsername(adminUsername)
 	if err == nil && u == nil {
-		err = errors.New("user " + artexUsername + " is missing")
+		err = errors.New("user " + adminUsername + " is missing")
 	}
 	if err != nil {
 		issueSessionFailed(w, err)
@@ -1219,7 +1220,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		hash = u.PasswordHash
 	}
 	match := bcrypt.CompareHashAndPassword([]byte(hash), []byte(req.Password)) == nil
-	if u != nil && u.PasswordHash == "" && strings.EqualFold(u.Username, artexUsername) {
+	if u != nil && u.PasswordHash == "" && strings.EqualFold(u.Username, adminUsername) {
 		writeErr(w, 403, "Password not initialized; set a password first")
 		return
 	}

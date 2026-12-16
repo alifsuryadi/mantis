@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/alifsuryadi/telisik/traffic"
 )
 
 func TestTrafficHARExportMatchesCompanyView(t *testing.T) {

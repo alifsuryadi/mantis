@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/Autumn-27/norma/llm"
+	"github.com/alifsuryadi/nalar/llm"
 )
 
 func TestOpenAIResponsesExtraBodyOnWire(t *testing.T) {

@@ -2,14 +2,23 @@
 
 import * as React from "react";
 
+import { CrosshairIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
+import { cn } from "@/lib/utils";
+
+import {
+  FIELD_BUTTON_CLASS,
+  FIELD_INPUT_CLASS,
+  FIELD_ROW_CLASS,
+  FieldLabel,
+  Hint,
+  SettingsSection,
+} from "./_components/section";
 
 export function SSRFVerificationCard() {
   const [url, setURL] = React.useState("");
@@ -47,58 +56,63 @@ export function SSRFVerificationCard() {
     }
   };
   return (
-    <Card data-testid="ssrf-verification-settings">
-      <CardHeader>
-        <CardTitle>{t("SSRF verification")}</CardTitle>
-        <CardDescription>
+    <SettingsSection
+      sectionKey="ssrf"
+      icon={CrosshairIcon}
+      data-testid="ssrf-verification-settings"
+      title={t("SSRF verification")}
+      description={
+        <p>
           {t(
             "Use the exact HTTP(S) verification URL required by your SRC program. This global setting applies to new agent runs, including tasks for other programs. Clear it to restore default behavior.",
           )}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        <Label htmlFor="ssrf-verification-url">{t("Verification URL")}</Label>
-        <Input
-          id="ssrf-verification-url"
-          type="url"
-          value={url}
-          maxLength={2048}
-          placeholder="https://verify.example/ssrf"
-          disabled={busy || saved === null}
-          autoComplete="off"
-          spellCheck={false}
-          onChange={(e) => setURL(e.target.value)}
-        />
-        <p className="text-xs text-muted-foreground">
-          {t(
-            "The complete URL is shared with agents; do not include credentials. Saving does not contact the URL or verify SSRF. This guides agents, not network access controls.",
-          )}
         </p>
-        <p className="text-xs text-muted-foreground">
-          {t(
-            "LLM recording may retain this URL in request history. Clearing this setting does not delete past recordings.",
-          )}
-        </p>
-        {error && (
-          <p role="alert" className="break-words text-sm text-destructive">
-            {error}
-          </p>
-        )}
-        <div className="flex gap-2">
-          <Button size="sm" onClick={save} disabled={busy || saved === null || url === saved}>
-            {t("Save")}
-          </Button>
+      }
+    >
+      <div className="grid gap-1.5">
+        <FieldLabel htmlFor="ssrf-verification-url">{t("Verification URL")}</FieldLabel>
+        <div className={FIELD_ROW_CLASS}>
+          <Input
+            id="ssrf-verification-url"
+            type="url"
+            className={cn(FIELD_INPUT_CLASS, "font-mono")}
+            value={url}
+            maxLength={2048}
+            placeholder="https://verify.example/ssrf"
+            disabled={busy || saved === null}
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(e) => setURL(e.target.value)}
+          />
           {saved === null ? (
-            <Button size="sm" variant="outline" onClick={load} disabled={busy}>
+            <Button variant="outline" className={FIELD_BUTTON_CLASS} onClick={load} disabled={busy}>
               {t("Reload")}
             </Button>
           ) : (
-            <Button size="sm" variant="outline" onClick={() => setURL("")} disabled={busy || !url}>
+            <Button variant="outline" className={FIELD_BUTTON_CLASS} onClick={() => setURL("")} disabled={busy || !url}>
               {t("Clear")}
             </Button>
           )}
+          <Button className={FIELD_BUTTON_CLASS} onClick={save} disabled={busy || saved === null || url === saved}>
+            {t("Save")}
+          </Button>
         </div>
-      </CardContent>
-    </Card>
+        <Hint>
+          {t(
+            "The complete URL is shared with agents; do not include credentials. Saving does not contact the URL or verify SSRF. This guides agents, not network access controls.",
+          )}
+        </Hint>
+        <Hint>
+          {t(
+            "LLM recording may retain this URL in request history. Clearing this setting does not delete past recordings.",
+          )}
+        </Hint>
+      </div>
+      {error && (
+        <p role="alert" className="break-words text-destructive text-sm">
+          {error}
+        </p>
+      )}
+    </SettingsSection>
   );
 }

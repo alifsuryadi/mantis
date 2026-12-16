@@ -38,6 +38,7 @@ import {
   SlidersHorizontalIcon,
   StarIcon,
   TagsIcon,
+  TargetIcon,
   Trash2Icon,
   TrashIcon,
   Undo2Icon,
@@ -46,6 +47,14 @@ import {
 import { toast } from "sonner";
 
 import { AssetInterceptRulesEditor } from "@/components/asset-intercept-rules-editor";
+import {
+  CONSOLE_TABLE_CLASS,
+  LINE_TAB_CLASS,
+  LINE_TABS_LIST_CLASS,
+  StatCards,
+  TabCount,
+} from "@/components/console-ui";
+import { PageTitle } from "@/components/page-title";
 import { StatusBadge } from "@/components/status-badge";
 import { TablePagination } from "@/components/table-pagination";
 import { TaskLLMProfileChain } from "@/components/task-llm-profile-chain";
@@ -300,7 +309,28 @@ export default function TasksPage() {
     initTasksPageState(Math.floor(Date.now() / 1000)),
   );
   const { tasks, nowSec, selectedIds } = state;
+  // The archive total for the Archived card and tab; refreshed whenever the current list changes size,
+  // which is what archiving or restoring a task does.
+  const [archivedTotal, setArchivedTotal] = React.useState<number | null>(null);
+  const [archiveRefresh, setArchiveRefresh] = React.useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the list size, the tab and archiveRefresh are refresh triggers, not inputs.
+  React.useEffect(() => {
+    let live = true;
+    api
+      .taskArchives({ page: 1, size: 1 })
+      .then((page) => {
+        if (live) setArchivedTotal(page.total);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [tasks.length, activeTab, archiveRefresh]);
   const { items: categories, loaded: categoriesLoaded } = state.categories;
+  const categoryNames = React.useMemo(
+    () => new Map(categories.map((category) => [category.id, category.name])),
+    [categories],
+  );
   const { query, status: statusFilter, category: categoryFilter, hydrated: filtersHydrated } = state.filters;
   const { page, size: pageSize } = state.pagination;
   const batchControlling = bulkControlling(state.bulk);
@@ -785,244 +815,292 @@ export default function TasksPage() {
   );
 
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
-      <TabsList className="mx-4 lg:mx-6">
-        <TabsTrigger value="current">{t("Current tasks")}</TabsTrigger>
-        <TabsTrigger value="archived">{t("Archived")}</TabsTrigger>
-      </TabsList>
-      <TabsContent value="current">
-        <Card>
-          <CardContent className="flex flex-col gap-4 px-0 pt-6">
-            <div className="flex flex-wrap items-center gap-2 px-4 lg:px-6">
-              <div className="relative w-full sm:max-w-xs">
-                <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  placeholder={t("Search description / goal / ID")}
-                  value={query}
-                  onChange={(e) => dispatch({ type: "filtersChanged", patch: { query: e.target.value } })}
-                  className="pl-8"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => dispatch({ type: "filtersChanged", patch: { query: "" } })}
-                    aria-label={t("Clear search")}
-                    className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  >
-                    <XIcon className="size-4" />
-                  </button>
-                )}
-              </div>
-              <Select
-                value={statusFilter}
-                onValueChange={(v) => dispatch({ type: "filtersChanged", patch: { status: v as TaskStatus | "all" } })}
-              >
-                <SelectTrigger className="w-36">
-                  <SelectValue placeholder={t("Status")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="all">{t("All statuses")}</SelectItem>
-                    {STATUS_OPTIONS.map((s) => (
-                      <SelectItem key={s.value} value={s.value}>
-                        {s.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              <Select
-                value={categoryFilter}
-                onValueChange={(category) => dispatch({ type: "filtersChanged", patch: { category } })}
-              >
-                <SelectTrigger className="w-40">
-                  <SelectValue placeholder={t("Task category")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="all">{t("All categories")}</SelectItem>
-                    <SelectItem value={UNCATEGORIZED_VALUE}>{t("Uncategorized")}</SelectItem>
-                    {categories.map((category) => (
-                      <SelectItem key={category.id} value={String(category.id)}>
-                        {category.name}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              <span className="text-muted-foreground text-xs tabular-nums">
-                {t("{shown}/{total} tasks", { shown: filtered.length, total: tasks.length })}
-              </span>
-              {selectedIds.size > 0 && (
-                <>
-                  <span className="text-xs tabular-nums">{t("{count} selected", { count: selectedIds.size })}</span>
-                  <Button size="sm" variant="ghost" onClick={() => dispatch({ type: "selection/cleared" })}>
-                    {t("Clear selection")}
-                  </Button>
-                  {pausableTaskIDs.length > 0 && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={batchControlling !== null}
-                      onClick={() => void controlSelectedTasks("pause", pausableTaskIDs)}
-                    >
-                      {batchControlling === "pause" ? (
-                        <Spinner data-icon="inline-start" />
-                      ) : (
-                        <PauseIcon data-icon="inline-start" />
-                      )}
-                      {t("Pause {count}", { count: pausableTaskIDs.length })}
-                    </Button>
-                  )}
-                  {resumableTaskIDs.length > 0 && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={batchControlling !== null}
-                      onClick={() => void controlSelectedTasks("resume", resumableTaskIDs)}
-                    >
-                      {batchControlling === "resume" ? (
-                        <Spinner data-icon="inline-start" />
-                      ) : (
-                        <PlayIcon data-icon="inline-start" />
-                      )}
-                      {t("Resume {count}", { count: resumableTaskIDs.length })}
-                    </Button>
-                  )}
-                  {archivableTaskIDs.length > 0 && (
-                    <ArchiveConfirmDialog
-                      count={archivableTaskIDs.length}
-                      onConfirm={archiveSelectedTasks}
-                      trigger={
-                        <Button size="sm" variant="outline">
-                          <ArchiveIcon data-icon="inline-start" />
-                          {t("Archive {count}", { count: archivableTaskIDs.length })}
-                        </Button>
-                      }
-                    />
-                  )}
-                  <MoveTasksCategoryDialog
-                    categories={categories}
-                    count={selectedIds.size}
-                    moving={movingCategory}
-                    onMove={moveSelectedTasksCategory}
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-3.5 pt-1 pb-1.5">
+        <div>
+          <PageTitle>{t("Tasks")}</PageTitle>
+          <p className="mt-2 max-w-[640px] text-[14.5px] text-muted-foreground">
+            {t("Plan, run and track each engagement")}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <ConcurrencySettingsDialog />
+          <CategoryManagementSheet
+            categories={categories}
+            tasks={tasks}
+            onChanged={refreshCategoriesAndTasks}
+            onTaskMoved={applyTaskCategoryMove}
+          />
+        </div>
+      </div>
+      <TaskStatCards tasks={tasks} archived={archivedTotal} />
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
+        <TabsList variant="line" className={LINE_TABS_LIST_CLASS}>
+          <TabsTrigger value="current" className={LINE_TAB_CLASS}>
+            <TargetIcon />
+            {t("Current tasks")}
+            <TabCount value={tasks.length} />
+          </TabsTrigger>
+          <TabsTrigger value="archived" className={LINE_TAB_CLASS}>
+            <ArchiveIcon />
+            {t("Archived")}
+            <TabCount value={archivedTotal} />
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="current">
+          <Card className="gap-0 overflow-hidden py-0">
+            <CardContent className="flex flex-col px-0">
+              <div className="flex flex-wrap items-center gap-2.5 border-b px-4 py-3.5 *:data-[slot=select-trigger]:h-10! *:data-[slot=select-trigger]:rounded-[11px]">
+                <div className="relative w-full sm:max-w-[300px]">
+                  <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    placeholder={t("Search description / goal / ID")}
+                    value={query}
+                    onChange={(e) => dispatch({ type: "filtersChanged", patch: { query: e.target.value } })}
+                    className="h-10 rounded-[11px] pl-9"
                   />
-                  <BulkDeleteTasksDialog ids={[...selectedIds]} onDelete={deleteTasks} />
-                </>
-              )}
-              <ConcurrencySettingsDialog />
-              <CategoryManagementSheet
-                categories={categories}
-                tasks={tasks}
-                onChanged={refreshCategoriesAndTasks}
-                onTaskMoved={applyTaskCategoryMove}
-              />
-              <CreateTaskSheet
-                tasks={tasks}
-                categories={categories}
-                onCreated={refreshCategoriesAndTasks}
-                onCategoriesChanged={refreshCategoriesAndTasks}
-              />
-            </div>
-
-            {tasks.length === 0 ? (
-              <div className="mx-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm lg:mx-6">
-                {t('No tasks yet. Click "New task" at the top right to start.')}
-              </div>
-            ) : filtered.length === 0 ? (
-              <div className="mx-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm lg:mx-6">
-                {t("No matching tasks.")}
-              </div>
-            ) : (
-              <Table className="**:data-[slot='table-cell']:px-4 **:data-[slot='table-head']:px-4">
-                <TableHeader className="[&_tr]:border-t">
-                  <TableRow>
-                    <TableHead className="w-10">
-                      <Checkbox
-                        checked={headerChecked}
-                        onCheckedChange={(checked) => toggleSelectedPage(checked === true)}
-                        aria-label={t("Select all tasks on this page")}
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={() => dispatch({ type: "filtersChanged", patch: { query: "" } })}
+                      aria-label={t("Clear search")}
+                      className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    >
+                      <XIcon className="size-4" />
+                    </button>
+                  )}
+                </div>
+                <Select
+                  value={statusFilter}
+                  onValueChange={(v) =>
+                    dispatch({ type: "filtersChanged", patch: { status: v as TaskStatus | "all" } })
+                  }
+                >
+                  <SelectTrigger className="w-36">
+                    <SelectValue placeholder={t("Status")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="all">{t("All statuses")}</SelectItem>
+                      {STATUS_OPTIONS.map((s) => (
+                        <SelectItem key={s.value} value={s.value}>
+                          {s.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                <Select
+                  value={categoryFilter}
+                  onValueChange={(category) => dispatch({ type: "filtersChanged", patch: { category } })}
+                >
+                  <SelectTrigger className="w-40">
+                    <SelectValue placeholder={t("Task category")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="all">{t("All categories")}</SelectItem>
+                      <SelectItem value={UNCATEGORIZED_VALUE}>{t("Uncategorized")}</SelectItem>
+                      {categories.map((category) => (
+                        <SelectItem key={category.id} value={String(category.id)}>
+                          {category.name}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                <span className="text-muted-foreground text-xs tabular-nums">
+                  {t("{shown}/{total} tasks", { shown: filtered.length, total: tasks.length })}
+                </span>
+                {selectedIds.size > 0 && (
+                  <>
+                    <span className="text-xs tabular-nums">{t("{count} selected", { count: selectedIds.size })}</span>
+                    <Button size="sm" variant="ghost" onClick={() => dispatch({ type: "selection/cleared" })}>
+                      {t("Clear selection")}
+                    </Button>
+                    {pausableTaskIDs.length > 0 && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={batchControlling !== null}
+                        onClick={() => void controlSelectedTasks("pause", pausableTaskIDs)}
+                      >
+                        {batchControlling === "pause" ? (
+                          <Spinner data-icon="inline-start" />
+                        ) : (
+                          <PauseIcon data-icon="inline-start" />
+                        )}
+                        {t("Pause {count}", { count: pausableTaskIDs.length })}
+                      </Button>
+                    )}
+                    {resumableTaskIDs.length > 0 && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={batchControlling !== null}
+                        onClick={() => void controlSelectedTasks("resume", resumableTaskIDs)}
+                      >
+                        {batchControlling === "resume" ? (
+                          <Spinner data-icon="inline-start" />
+                        ) : (
+                          <PlayIcon data-icon="inline-start" />
+                        )}
+                        {t("Resume {count}", { count: resumableTaskIDs.length })}
+                      </Button>
+                    )}
+                    {archivableTaskIDs.length > 0 && (
+                      <ArchiveConfirmDialog
+                        count={archivableTaskIDs.length}
+                        onConfirm={archiveSelectedTasks}
+                        trigger={
+                          <Button size="sm" variant="outline">
+                            <ArchiveIcon data-icon="inline-start" />
+                            {t("Archive {count}", { count: archivableTaskIDs.length })}
+                          </Button>
+                        }
                       />
-                    </TableHead>
-                    <SortableTaskHead
-                      field="id"
-                      label="ID"
-                      activeField={sortField}
-                      direction={sortDirection}
-                      className="font-mono"
-                      onSort={sortTasksBy}
+                    )}
+                    <MoveTasksCategoryDialog
+                      categories={categories}
+                      count={selectedIds.size}
+                      moving={movingCategory}
+                      onMove={moveSelectedTasksCategory}
                     />
-                    <TableHead>{t("Name")}</TableHead>
-                    <TableHead>{t("Description")}</TableHead>
-                    <TableHead>{t("Goal")}</TableHead>
-                    <SortableTaskHead
-                      field="status"
-                      label={t("Status")}
-                      activeField={sortField}
-                      direction={sortDirection}
-                      onSort={sortTasksBy}
-                    />
-                    <TableHead className="text-center">{t("Goal progress")}</TableHead>
-                    <TableHead className="text-center" title={t("Critical / High / Medium / Low")}>
-                      {t("Findings")} <span className="font-normal text-muted-foreground">{t("C/H/M/L")}</span>
-                    </TableHead>
-                    <TableHead className="text-center">{t("Running workers")}</TableHead>
-                    <SortableTaskHead
-                      field="created"
-                      label={t("Created at")}
-                      activeField={sortField}
-                      direction={sortDirection}
-                      align="right"
-                      onSort={sortTasksBy}
-                    />
-                    <SortableTaskHead
-                      field="duration"
-                      label={t("Duration")}
-                      activeField={sortField}
-                      direction={sortDirection}
-                      align="right"
-                      onSort={sortTasksBy}
-                    />
-                    <TableHead className="text-right">{t("Token")}</TableHead>
-                    <TableHead className="sticky right-0 z-10 bg-card text-right shadow-[-1px_0_0_0_hsl(var(--border))]">
-                      {t("Actions")}
-                    </TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {paginated.map((task) => (
-                    <TaskRow
-                      key={task.id}
-                      task={task}
-                      // only running tasks consume nowSec; other rows get 0 — with unchanged props, memo blocks the per-second tick's
-                      // whole-table re-render and only the running rows advance their duration.
-                      nowSec={task.status === "running" ? nowSec : 0}
-                      onDelete={deleteTask}
-                      onControl={controlTask}
-                      onRename={renameTask}
-                      onTogglePinned={toggleTaskPinned}
-                      onArchive={queueTaskArchive}
-                      selected={selectedIds.has(task.id)}
-                      onSelectedChange={toggleSelected}
-                    />
-                  ))}
-                </TableBody>
-              </Table>
-            )}
-            <TablePagination
-              page={page}
-              pageSize={pageSize}
-              total={filtered.length}
-              onPageChange={(nextPage) => dispatch({ type: "pagination/pageChanged", page: nextPage })}
-              onPageSizeChange={(nextPageSize) => dispatch({ type: "pagination/sizeChanged", size: nextPageSize })}
-            />
-          </CardContent>
-        </Card>
-      </TabsContent>
-      <TabsContent value="archived">
-        <TaskArchivesPanel onChanged={load} />
-      </TabsContent>
-    </Tabs>
+                    <BulkDeleteTasksDialog ids={[...selectedIds]} onDelete={deleteTasks} />
+                  </>
+                )}
+                <div className="ml-auto flex">
+                  <CreateTaskSheet
+                    tasks={tasks}
+                    categories={categories}
+                    onCreated={refreshCategoriesAndTasks}
+                    onCategoriesChanged={refreshCategoriesAndTasks}
+                  />
+                </div>
+              </div>
+
+              {tasks.length === 0 ? (
+                <div className="m-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm">
+                  {t('No tasks yet. Click "New task" at the top right to start.')}
+                </div>
+              ) : filtered.length === 0 ? (
+                <div className="m-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm">
+                  {t("No matching tasks.")}
+                </div>
+              ) : (
+                <Table className={CONSOLE_TABLE_CLASS}>
+                  <TableHeader className="[&_tr]:border-t">
+                    <TableRow>
+                      <TableHead className="w-10">
+                        <Checkbox
+                          checked={headerChecked}
+                          onCheckedChange={(checked) => toggleSelectedPage(checked === true)}
+                          aria-label={t("Select all tasks on this page")}
+                        />
+                      </TableHead>
+                      <SortableTaskHead
+                        field="id"
+                        label="ID"
+                        activeField={sortField}
+                        direction={sortDirection}
+                        className="font-mono"
+                        onSort={sortTasksBy}
+                      />
+                      <TableHead>{t("Name")}</TableHead>
+                      <TableHead>{t("Description")}</TableHead>
+                      <TableHead>{t("Goal")}</TableHead>
+                      <SortableTaskHead
+                        field="status"
+                        label={t("Status")}
+                        activeField={sortField}
+                        direction={sortDirection}
+                        onSort={sortTasksBy}
+                      />
+                      <TableHead>{t("Goal progress")}</TableHead>
+                      <TableHead title={t("Critical / High / Medium / Low")}>
+                        {t("Findings")} {t("C/H/M/L")}
+                      </TableHead>
+                      <TableHead>{t("Running workers")}</TableHead>
+                      <SortableTaskHead
+                        field="created"
+                        label={t("Created at")}
+                        activeField={sortField}
+                        direction={sortDirection}
+                        align="right"
+                        onSort={sortTasksBy}
+                      />
+                      <SortableTaskHead
+                        field="duration"
+                        label={t("Duration")}
+                        activeField={sortField}
+                        direction={sortDirection}
+                        align="right"
+                        onSort={sortTasksBy}
+                      />
+                      <TableHead className="text-right">{t("Token")}</TableHead>
+                      <TableHead className="sticky right-0 z-10 bg-card text-right shadow-[-1px_0_0_0_hsl(var(--border))]">
+                        {t("Actions")}
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {paginated.map((task) => (
+                      <TaskRow
+                        key={task.id}
+                        task={task}
+                        // only running tasks consume nowSec; other rows get 0 — with unchanged props, memo blocks the per-second tick's
+                        // whole-table re-render and only the running rows advance their duration.
+                        nowSec={task.status === "running" ? nowSec : 0}
+                        onDelete={deleteTask}
+                        onControl={controlTask}
+                        onRename={renameTask}
+                        onTogglePinned={toggleTaskPinned}
+                        onArchive={queueTaskArchive}
+                        selected={selectedIds.has(task.id)}
+                        onSelectedChange={toggleSelected}
+                        categoryName={task.category_id == null ? undefined : categoryNames.get(task.category_id)}
+                      />
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
+              <TablePagination
+                page={page}
+                pageSize={pageSize}
+                total={filtered.length}
+                onPageChange={(nextPage) => dispatch({ type: "pagination/pageChanged", page: nextPage })}
+                onPageSizeChange={(nextPageSize) => dispatch({ type: "pagination/sizeChanged", size: nextPageSize })}
+              />
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="archived">
+          <TaskArchivesPanel
+            onChanged={() => {
+              setArchiveRefresh((n) => n + 1);
+              load();
+            }}
+          />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+// The five figures above the task list. `archived` is null until the archive count has loaded.
+function TaskStatCards({ tasks, archived }: { tasks: Task[]; archived: number | null }) {
+  const count = (status: TaskStatus) => tasks.filter((task) => task.status === status).length;
+  return (
+    <StatCards
+      label={t("Tasks")}
+      items={[
+        { label: t("Total tasks"), value: tasks.length },
+        { label: t("Running"), value: count("running") },
+        { label: t("Paused"), value: count("paused") },
+        { label: t("Completed"), value: count("done") },
+        { label: t("Archived"), value: archived },
+      ]}
+    />
   );
 }
 
@@ -1194,6 +1272,7 @@ const TaskRow = React.memo(function TaskRow({
   onArchive,
   selected,
   onSelectedChange,
+  categoryName,
 }: {
   task: Task;
   nowSec: number;
@@ -1204,9 +1283,10 @@ const TaskRow = React.memo(function TaskRow({
   onArchive: (task: Task) => Promise<void>;
   selected: boolean;
   onSelectedChange: (id: string, checked: boolean) => void;
+  categoryName?: string;
 }) {
   return (
-    <TableRow className="group border-border/60" data-state={selected ? "selected" : undefined}>
+    <TableRow className="group" data-state={selected ? "selected" : undefined}>
       <TableCell>
         <Checkbox
           checked={selected}
@@ -1215,59 +1295,47 @@ const TaskRow = React.memo(function TaskRow({
         />
       </TableCell>
       <TableCell>
-        <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{task.id}</code>
+        <span className="font-mono text-[13px] text-muted-foreground">{task.id}</span>
       </TableCell>
-      <TableCell className="font-medium">
-        <div className="flex max-w-xs items-center gap-2">
+      <TableCell>
+        <div className="flex max-w-xs items-center gap-2 font-bold">
           <TaskNameEditor task={task} onRename={onRename} />
           {task.active && <StarIcon className="size-4 shrink-0 fill-amber-400 text-amber-400" />}
           {taskIsPinned(task) && <PinIcon className="size-4 shrink-0 text-primary" aria-label={t("Pinned")} />}
         </div>
+        {categoryName ? <div className="mt-0.5 text-[13px] text-muted-foreground">{categoryName}</div> : null}
       </TableCell>
-      <TableCell className="max-w-40 text-muted-foreground">
+      <TableCell className="whitespace-normal">
         <Link
           href={`/function/tasks/detail?id=${encodeURIComponent(task.id)}`}
-          className="block truncate rounded-sm hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="line-clamp-2 min-w-[200px] max-w-[260px] rounded-sm text-[13px] text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           title={task.description}
         >
           {task.description}
         </Link>
       </TableCell>
-      <TableCell className="max-w-40 truncate text-muted-foreground" title={task.goal}>
-        {task.goal}
+      <TableCell className="whitespace-normal">
+        <span className="line-clamp-2 min-w-[200px] max-w-[260px] text-[13px] text-muted-foreground" title={task.goal}>
+          {task.goal}
+        </span>
       </TableCell>
       <TableCell>
-        <StatusBadge domain="task" value={task.status} dot />
+        <StatusBadge
+          domain="task"
+          value={task.status}
+          dot
+          className="rounded-full border-0 px-2.5 py-[3px] font-semibold text-[12.5px]"
+        />
       </TableCell>
-      <TableCell className="text-center text-muted-foreground text-xs tabular-nums">
-        {typeof task.goals_total === "number" && task.goals_total > 0 ? (
-          `${task.goals_met}/${task.goals_total}`
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        )}
+      <TableCell>
+        <GoalProgress met={task.goals_met} total={task.goals_total} />
       </TableCell>
-      <TableCell className="text-center text-xs tabular-nums">
-        {(() => {
-          const f = task.findings;
-          const total = f ? f.critical + f.high + f.medium + f.low : 0;
-          if (!f || total === 0) return <span className="text-muted-foreground">0</span>;
-          const seg = (n: number, cls: string) => <span className={n > 0 ? cls : "text-muted-foreground"}>{n}</span>;
-          return (
-            <span className="whitespace-nowrap font-medium" title={t("Critical / High / Medium / Low")}>
-              {seg(f.critical, "text-rose-600 dark:text-rose-400")}
-              <span className="text-muted-foreground">/</span>
-              {seg(f.high, "text-red-600 dark:text-red-400")}
-              <span className="text-muted-foreground">/</span>
-              {seg(f.medium, "text-amber-600 dark:text-amber-400")}
-              <span className="text-muted-foreground">/</span>
-              {seg(f.low, "text-slate-600 dark:text-slate-400")}
-            </span>
-          );
-        })()}
+      <TableCell>
+        <FindingCounts findings={task.findings} />
       </TableCell>
-      <TableCell className="text-center text-xs tabular-nums">
+      <TableCell className="tabular-nums">
         {task.in_flight && task.in_flight > 0 ? (
-          <span className="font-medium text-foreground">{task.in_flight}</span>
+          <span className="font-semibold">{task.in_flight}</span>
         ) : (
           <span className="text-muted-foreground">0</span>
         )}
@@ -1332,6 +1400,54 @@ const TaskRow = React.memo(function TaskRow({
     </TableRow>
   );
 });
+
+// The task table in the console design: soft header band, roomier cells, hover tint on rows.
+
+// "met/total" with a 90px track: green once every goal is met, navy while some are open.
+function GoalProgress({ met, total }: { met?: number; total?: number }) {
+  if (typeof total !== "number" || total <= 0) return <span className="text-muted-foreground">—</span>;
+  const done = Math.min(met ?? 0, total);
+  return (
+    <div className="flex items-center gap-2.5">
+      <div className="h-1.5 w-[90px] overflow-hidden rounded-full bg-muted">
+        <div
+          className={cn(
+            "h-full rounded-full",
+            done === total ? "bg-emerald-600 dark:bg-emerald-500" : "bg-sidebar dark:bg-slate-400",
+          )}
+          style={{ width: `${(done / total) * 100}%` }}
+        />
+      </div>
+      <span className="text-[13px] text-muted-foreground tabular-nums">
+        {done}/{total}
+      </span>
+    </div>
+  );
+}
+
+// Critical / high / medium / low as bold coloured figures; zeros fade.
+function FindingCounts({ findings }: { findings?: Task["findings"] }) {
+  const values: [number, string][] = [
+    [findings?.critical ?? 0, "text-red-600 dark:text-red-400"],
+    [findings?.high ?? 0, "text-orange-600 dark:text-orange-400"],
+    [findings?.medium ?? 0, "text-amber-600 dark:text-amber-400"],
+    [findings?.low ?? 0, "text-slate-700 dark:text-slate-300"],
+  ];
+  return (
+    <span
+      className="inline-flex items-center gap-[3px] text-[13px] tabular-nums"
+      title={t("Critical / High / Medium / Low")}
+    >
+      {values.map(([value, tone], index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: the four severities are fixed positions.
+        <React.Fragment key={index}>
+          {index > 0 ? <i className="text-border not-italic">/</i> : null}
+          <b className={cn("font-extrabold", tone, value === 0 && "opacity-35")}>{value}</b>
+        </React.Fragment>
+      ))}
+    </span>
+  );
+}
 
 function TaskNameEditor({ task, onRename }: { task: Task; onRename: (task: Task, name: string) => Promise<void> }) {
   const [editing, setEditing] = React.useState(false);
@@ -3306,7 +3422,7 @@ function CreateTaskSheet({
   return (
     <Sheet open={open} onOpenChange={(nextOpen) => dispatch({ type: "openChanged", open: nextOpen })}>
       <SheetTrigger asChild>
-        <Button size="sm">
+        <Button className="h-9 rounded-[10px] px-3.5 font-bold text-[13px] shadow-[0_10px_22px_-12px_rgb(244_114_30/0.9)]">
           <PlusIcon /> {t("New task")}
         </Button>
       </SheetTrigger>

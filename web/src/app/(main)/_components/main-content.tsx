@@ -6,13 +6,14 @@ import { usePathname } from "next/navigation";
 
 import { X } from "lucide-react";
 
-import { Separator } from "@/components/ui/separator";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
 import { getLocalStorageValue, setLocalStorageValue } from "@/lib/local-storage.client";
 import { cn } from "@/lib/utils";
 
+import { ApprovalsBell, PageBreadcrumb } from "./header-items";
 import { SearchDialog } from "./sidebar/search-dialog";
 import { TargetGatePostureBanner } from "./target-gate-posture-banner";
 
@@ -69,7 +70,7 @@ export function MainContent({ children }: { children: ReactNode }) {
   const updateBanner = latest ? (
     <div className="flex shrink-0 items-center justify-center gap-2 border-b bg-muted/50 px-4 py-1 text-xs">
       <a href={RELEASES_URL} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
-        {t("ARTEX {version} is available. See the release notes.", { version: latest })}
+        {t("Mantis {version} is available. See the release notes.", { version: latest })}
       </a>
       <button
         type="button"
@@ -103,23 +104,23 @@ export function MainContent({ children }: { children: ReactNode }) {
       {updateBanner}
       <header
         className={cn(
-          "flex h-12 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12",
-          "[html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-50 [html[data-navbar-style=sticky]_&]:overflow-hidden [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:bg-background/50 [html[data-navbar-style=sticky]_&]:backdrop-blur-md",
+          "flex h-15 shrink-0 items-center border-b",
+          "[html[data-navbar-style=sticky]_&]:sticky [html[data-navbar-style=sticky]_&]:top-0 [html[data-navbar-style=sticky]_&]:z-30 [html[data-navbar-style=sticky]_&]:rounded-t-[inherit] [html[data-navbar-style=sticky]_&]:bg-background/80 [html[data-navbar-style=sticky]_&]:backdrop-blur-md",
         )}
       >
-        <div className="flex w-full items-center justify-between px-4 lg:px-6">
-          <div className="flex items-center gap-1 lg:gap-2">
-            <SidebarTrigger className="-ml-1" />
-            <Separator
-              orientation="vertical"
-              className="mx-2 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center"
-            />
+        <div className="flex w-full items-center gap-2.5 px-[clamp(14px,3vw,28px)]">
+          <SidebarTrigger className="-ml-1 size-10 rounded-[11px] text-muted-foreground" />
+          <PageBreadcrumb />
+          <div className="ml-auto flex items-center gap-1.5">
             <SearchDialog />
+            <ApprovalsBell />
+            <ThemeToggle className="size-10 rounded-[11px] text-muted-foreground" />
           </div>
         </div>
       </header>
-      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0">
-        {children}
+      {/* Padded pages sit in a centred column; pages that opt out of the padding (chat) stay edge to edge. */}
+      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-[clamp(16px,3vw,28px)] has-data-[content-padding=false]:p-0">
+        <div className="mx-auto w-full max-w-[1440px] has-data-[content-padding=false]:max-w-none">{children}</div>
       </div>
     </>
   );

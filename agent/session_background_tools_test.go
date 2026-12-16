@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/sandbox"
-	"github.com/Autumn-27/norma/agentcore"
-	actool "github.com/Autumn-27/norma/tool"
+	"github.com/alifsuryadi/nalar/agentcore"
+	actool "github.com/alifsuryadi/nalar/tool"
+	"github.com/alifsuryadi/telisik/db"
+	"github.com/alifsuryadi/telisik/sandbox"
 )
 
 // Norma's background-task tools run commands in the panel process, outside

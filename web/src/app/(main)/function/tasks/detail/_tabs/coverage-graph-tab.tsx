@@ -15,6 +15,7 @@ import { api } from "@/lib/api";
 import { statusMeta } from "@/lib/status";
 import type { CoverageAssetRef, CoverageAssetRefs, CoverageGraphEdge, CoverageGraphNode } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 import { coverageGraphReducer, initCoverageGraphState } from "../_state/coverage-graph.reducer";
 
@@ -233,17 +234,46 @@ function toG6Nodes(renderNodes: RenderNode[]): G6NodeDatum[] {
 // Callback parameters use unknown to satisfy the G6 signature; nd() casts back to our top-level shape internally.
 const nd = (d: unknown) => d as G6NodeDatum;
 
+// Canvas colors per theme mode: G6 paints on a canvas, so it cannot read the CSS tokens itself.
+const GRAPH_PALETTE = {
+  light: {
+    background: "#f9f4ef",
+    fold: "#f3ebe3",
+    outOfScope: "#eadfd4",
+    untested: "#a69c91",
+    dashedStroke: "#a69c91",
+    testedStroke: "#4d6080",
+    stroke: "#5f687b",
+    label: "#3b465c",
+    labelBackground: "rgba(255,255,255,0.8)",
+    edge: "#e2d2c2",
+  },
+  dark: {
+    background: "#161c29",
+    fold: "#212a3b",
+    outOfScope: "#2b3447",
+    untested: "#66748c",
+    dashedStroke: "#55627a",
+    testedStroke: "#93a8cc",
+    stroke: "#a0a9bb",
+    label: "#d5cfc8",
+    labelBackground: "rgba(17,22,33,0.78)",
+    edge: "#2b3447",
+  },
+} as const;
+type GraphPalette = (typeof GRAPH_PALETTE)[keyof typeof GRAPH_PALETTE];
+
 // Tested = solid highlight; in scope but untested = gray; out of scope / folded = lighter gray + dashed stroke.
-function nodeFill(d: G6NodeDatum): string {
-  if (d.fold) return "#f1f5f9";
-  if (!d.inScope) return "#e2e8f0";
+function nodeFill(d: G6NodeDatum, p: GraphPalette): string {
+  if (d.fold) return p.fold;
+  if (!d.inScope) return p.outOfScope;
   if (d.tested) return kindMeta[d.kind].hex;
-  return "#94a3b8";
+  return p.untested;
 }
-function nodeStroke(d: G6NodeDatum): string {
-  if (d.fold || !d.inScope) return "#94a3b8";
-  if (d.tested) return "#0f766e";
-  return "#64748b";
+function nodeStroke(d: G6NodeDatum, p: GraphPalette): string {
+  if (d.fold || !d.inScope) return p.dashedStroke;
+  if (d.tested) return p.testedStroke;
+  return p.stroke;
 }
 
 // ---------------------------------------------------------------------------
@@ -530,7 +560,9 @@ function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; covera
     });
   }, []);
 
-  // Build the graph (once). Dynamic import avoids the window dependency during SSR/static export.
+  const palette = GRAPH_PALETTE[usePreferencesStore((s) => s.resolvedThemeMode)];
+
+  // Build the graph (once per theme mode). Dynamic import avoids the window dependency during SSR/static export.
   React.useEffect(() => {
     let destroyed = false;
     let graph: G6Graph | null = null;
@@ -541,12 +573,12 @@ function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; covera
         container: containerRef.current,
         autoResize: true,
         autoFit: "view",
-        background: "#f0f2f7",
+        background: palette.background,
         node: {
           style: {
             size: (d: unknown) => nd(d).size,
-            fill: (d: unknown) => nodeFill(nd(d)),
-            stroke: (d: unknown) => nodeStroke(nd(d)),
+            fill: (d: unknown) => nodeFill(nd(d), palette),
+            stroke: (d: unknown) => nodeStroke(nd(d), palette),
             lineWidth: (d: unknown) => (nd(d).fold || !nd(d).inScope ? 1 : 1.5),
             lineDash: (d: unknown) => (nd(d).fold || !nd(d).inScope ? [3, 3] : [0]),
             iconSrc: (d: unknown) => (nd(d).fold ? FOLD_ICON : KIND_ICON[nd(d).kind]),
@@ -555,15 +587,15 @@ function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; covera
             labelText: (d: unknown) => nd(d).lbl,
             labelFontSize: 10,
             labelPlacement: "bottom",
-            labelFill: "#475569",
+            labelFill: palette.label,
             labelBackground: true,
-            labelBackgroundFill: "rgba(255,255,255,0.75)",
+            labelBackgroundFill: palette.labelBackground,
             labelBackgroundRadius: 3,
             labelPadding: [1, 3],
           },
         },
         edge: {
-          style: { stroke: "#cbd5e1", lineWidth: 1, endArrow: false },
+          style: { stroke: palette.edge, lineWidth: 1, endArrow: false },
         },
         layout: {
           type: "d3-force",
@@ -606,7 +638,8 @@ function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; covera
       graph?.destroy();
       graphRef.current = null;
     };
-  }, [applyData]);
+    // Rebuilt when the theme mode flips: the canvas colors are fixed at construction.
+  }, [applyData, palette]);
 
   // Visible set changed → re-feed data + layout. sig is only a re-layout trigger (applyData reads gDataRef).
   // biome-ignore lint/correctness/useExhaustiveDependencies: sig is a deliberate re-layout trigger dependency

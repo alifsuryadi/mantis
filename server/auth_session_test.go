@@ -18,7 +18,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/alifsuryadi/telisik/db"
 )
 
 // signJWT and signJWTVersion issue a legacy token: no jti, as releases before
@@ -39,7 +39,7 @@ func signLegacyJWT(key []byte, version int64, iat, exp *jwt.NumericDate) (string
 		RegisteredClaims: jwt.RegisteredClaims{
 			Issuer:    jwtIssuer,
 			Audience:  jwt.ClaimStrings{jwtAudience},
-			Subject:   artexUsername,
+			Subject:   adminUsername,
 			ExpiresAt: exp,
 			IssuedAt:  iat,
 		},
@@ -62,7 +62,7 @@ type memSessions struct {
 
 func newMemSessions() *memSessions {
 	return &memSessions{rows: map[string]*db.UserSession{},
-		users: map[string]*db.User{"artex": {ID: 1, Username: artexUsername, Source: db.UserSourceLocal, IsBreakGlass: true}}}
+		users: map[string]*db.User{"admin": {ID: 1, Username: adminUsername, Source: db.UserSourceLocal, IsBreakGlass: true}}}
 }
 
 // addUser adds a local user with a bcrypt.MinCost hash of password, or no
@@ -212,7 +212,7 @@ func sessionTestServer(t *testing.T) (*Server, func() string) {
 	}
 	login := func() string {
 		t.Helper()
-		r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"ARTEX","password":"correct-horse-1"}`))
+		r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"admin","password":"correct-horse-1"}`))
 		r.Header.Set("User-Agent", "session-test")
 		r.RemoteAddr = "192.0.2.7:1234"
 		w := httptest.NewRecorder()
@@ -237,21 +237,21 @@ func sessionTestServer(t *testing.T) (*Server, func() string) {
 func clearArtexPassword(t *testing.T, m *Manager) func() {
 	t.Helper()
 	var prev *string
-	if err := m.pg.QueryRow(`SELECT password_hash FROM users WHERE lower(username)=lower($1)`, artexUsername).Scan(&prev); err != nil {
+	if err := m.pg.QueryRow(`SELECT password_hash FROM users WHERE lower(username)=lower($1)`, adminUsername).Scan(&prev); err != nil {
 		t.Fatalf("ARTEX user: %v", err)
 	}
-	if _, err := m.pg.Exec(`UPDATE users SET password_hash=NULL WHERE lower(username)=lower($1)`, artexUsername); err != nil {
+	if _, err := m.pg.Exec(`UPDATE users SET password_hash=NULL WHERE lower(username)=lower($1)`, adminUsername); err != nil {
 		t.Fatal(err)
 	}
 	return func() {
-		_, _ = m.pg.Exec(`UPDATE users SET password_hash=$2 WHERE lower(username)=lower($1)`, artexUsername, prev)
+		_, _ = m.pg.Exec(`UPDATE users SET password_hash=$2 WHERE lower(username)=lower($1)`, adminUsername, prev)
 	}
 }
 
 // artexUser returns the ARTEX user from s's session store.
 func artexUser(t *testing.T, s *Server) *db.User {
 	t.Helper()
-	u, err := s.sessionStore().GetUserByUsername(artexUsername)
+	u, err := s.sessionStore().GetUserByUsername(adminUsername)
 	if err != nil || u == nil {
 		t.Fatalf("ARTEX user: %v, %v", u, err)
 	}
@@ -294,7 +294,7 @@ func TestLoginCreatesSessionRow(t *testing.T) {
 	if !row.ExpiresAt.Equal(claims.ExpiresAt.Time) || row.UserAgent != "session-test" || row.ClientIP != "192.0.2.7" {
 		t.Errorf("row = %+v, want expiry %v, the user agent and the client IP", row, claims.ExpiresAt.Time)
 	}
-	if u, _ := s.m.pg.GetUserByUsername(artexUsername); u == nil || row.UserID != u.ID {
+	if u, _ := s.m.pg.GetUserByUsername(adminUsername); u == nil || row.UserID != u.ID {
 		t.Errorf("row user = %d, want the ARTEX user", row.UserID)
 	}
 	if got := protectedStatus(s, tok); got != 200 {
@@ -324,7 +324,7 @@ func TestRevokedOrExpiredSessionIsRejected(t *testing.T) {
 
 	// A well-signed token whose jti has no row.
 	exp := time.Now().Add(time.Hour)
-	forged, err := signSessionJWT(s.jwtKey, s.pwdVersion.Load(), "no-such-session", artexUsername, exp)
+	forged, err := signSessionJWT(s.jwtKey, s.pwdVersion.Load(), "no-such-session", adminUsername, exp)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -417,7 +417,7 @@ func TestLoginRacingPasswordChangeGetsOldVersion(t *testing.T) {
 		t.Fatal(err)
 	}
 	store := newMemSessions()
-	store.users["artex"].PasswordHash = string(hash)
+	store.users["admin"].PasswordHash = string(hash)
 	s := &Server{jwtKey: []byte("0123456789abcdef0123456789abcdef"), loginLimit: newLoginLimiter(time.Now), sessions: store}
 	s.applyPasswordVersion(1)
 	store.onUser = func(string) {
@@ -426,7 +426,7 @@ func TestLoginRacingPasswordChangeGetsOldVersion(t *testing.T) {
 		s.sessCache.revokedAll()
 	}
 	w := httptest.NewRecorder()
-	s.login(w, httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"ARTEX","password":"correct-horse-1"}`)))
+	s.login(w, httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"admin","password":"correct-horse-1"}`)))
 	if w.Code != 200 {
 		t.Fatalf("login status=%d body=%s", w.Code, w.Body.String())
 	}
@@ -464,7 +464,7 @@ func TestSessionStoreErrorFailsClosed(t *testing.T) {
 	if _, err := s.issueSession(httptest.NewRequest("POST", "/api/auth/login", nil), artex, 0); err == nil {
 		t.Error("a session was issued while the store failed")
 	}
-	if w := loginAs(s, artexUsername, "anything-1"); w.Code != 503 {
+	if w := loginAs(s, adminUsername, "anything-1"); w.Code != 503 {
 		t.Errorf("login on store error: status %d, want 503", w.Code)
 	}
 	// No store at all: a jti token is rejected.
@@ -581,7 +581,7 @@ func TestLogoutDuringCheckNotCached(t *testing.T) {
 	if _, touches := store.counts(); touches != 1 {
 		t.Fatalf("touches = %d, want 1: the second check must not touch", touches)
 	}
-	if _, ok := s.sessCache.fresh(jti, artexUsername, time.Now()); ok {
+	if _, ok := s.sessCache.fresh(jti, adminUsername, time.Now()); ok {
 		t.Fatal("a session revoked during the check was cached")
 	}
 	if s.sessionOK(tok) {
@@ -612,7 +612,7 @@ func TestSessionRevokedBeforeTouchRejected(t *testing.T) {
 	if _, touches := store.counts(); touches != 1 {
 		t.Fatalf("touches = %d, want 1", touches)
 	}
-	if _, ok := s.sessCache.fresh(jti, artexUsername, time.Now()); ok {
+	if _, ok := s.sessCache.fresh(jti, adminUsername, time.Now()); ok {
 		t.Error("a session revoked before the touch was cached")
 	}
 }
@@ -696,7 +696,7 @@ func TestLegacyTokenShape(t *testing.T) {
 	}
 	// A session token without exp is refused too.
 	noExp, err := jwt.NewWithClaims(jwt.SigningMethodHS256, sessionClaims{RegisteredClaims: jwt.RegisteredClaims{
-		Issuer: jwtIssuer, Audience: jwt.ClaimStrings{jwtAudience}, Subject: artexUsername, ID: "sid",
+		Issuer: jwtIssuer, Audience: jwt.ClaimStrings{jwtAudience}, Subject: adminUsername, ID: "sid",
 	}}).SignedString(s.jwtKey)
 	if err != nil {
 		t.Fatal(err)
@@ -714,7 +714,7 @@ func TestInitCreatesSessionAndRevokesOldOnes(t *testing.T) {
 		db.SkipPGUnavailable(t, err)
 	}
 	t.Cleanup(func() { _ = m.Close() })
-	u, err := m.pg.GetUserByUsername(artexUsername)
+	u, err := m.pg.GetUserByUsername(adminUsername)
 	if err != nil || u == nil {
 		t.Fatalf("ARTEX user: %v, %v", u, err)
 	}
@@ -816,7 +816,7 @@ func TestStreamLogsStopsAfterLogout(t *testing.T) {
 // answers 403.
 func TestDisabledUserSessionRejected(t *testing.T) {
 	s, login := sessionTestServer(t)
-	artex, err := s.m.pg.GetUserByUsername(artexUsername)
+	artex, err := s.m.pg.GetUserByUsername(adminUsername)
 	if err != nil || artex == nil {
 		t.Fatalf("ARTEX user: %v, %v", artex, err)
 	}
@@ -862,7 +862,7 @@ func TestDisabledUserSessionRejected(t *testing.T) {
 		t.Errorf("disabled elsewhere, after sessionRecheck: status %d, want 401", got)
 	}
 
-	r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"ARTEX","password":"correct-horse-1"}`))
+	r := httptest.NewRequest("POST", "/api/auth/login", strings.NewReader(`{"username":"admin","password":"correct-horse-1"}`))
 	r.RemoteAddr = "192.0.2.8:1234"
 	w := httptest.NewRecorder()
 	s.authLogin(w, r)
@@ -885,7 +885,7 @@ func TestSetupAgainKeepsVersionIncreasing(t *testing.T) {
 	if got := protectedStatus(s, old); got != 200 {
 		t.Fatalf("legacy token before the reset: status %d", got)
 	}
-	if _, err := s.m.pg.Exec(`UPDATE users SET password_hash=NULL WHERE lower(username)=lower($1)`, artexUsername); err != nil {
+	if _, err := s.m.pg.Exec(`UPDATE users SET password_hash=NULL WHERE lower(username)=lower($1)`, adminUsername); err != nil {
 		t.Fatal(err)
 	}
 	s.setupToken = "setup-ok"
@@ -941,8 +941,8 @@ func TestRequireAuthPassesPrincipal(t *testing.T) {
 		who = s.approver(r)
 	}))
 	h.ServeHTTP(httptest.NewRecorder(), requestWithToken("POST", "/api/tasks/1/x", tok))
-	if p.SessionID != tokenJTI(t, s, tok) || p.UserID != 1 || who != artexUsername {
-		t.Errorf("principal=%+v approver=%q, want the token's session, user 1 and %q", p, who, artexUsername)
+	if p.SessionID != tokenJTI(t, s, tok) || p.UserID != 1 || who != adminUsername {
+		t.Errorf("principal=%+v approver=%q, want the token's session, user 1 and %q", p, who, adminUsername)
 	}
 	if got := s.approver(requestWithToken("POST", "/api/tasks/1/x", tok)); got != "" {
 		t.Errorf("approver without requireAuth = %q, want none", got)
@@ -1135,7 +1135,7 @@ func TestSessionRowUserMustMatchSubject(t *testing.T) {
 		t.Fatalf("own token: status %d", got)
 	}
 	jti := tokenJTI(t, s, tok)
-	for _, sub := range []string{artexUsername, "alice"} {
+	for _, sub := range []string{adminUsername, "alice"} {
 		forged, err := signSessionJWT(s.jwtKey, 0, jti, sub, time.Now().Add(time.Hour))
 		if err != nil {
 			t.Fatal(err)
@@ -1157,7 +1157,7 @@ func TestLegacyTokenNeedsEnabledArtex(t *testing.T) {
 		db.SkipPGUnavailable(t, err)
 	}
 	t.Cleanup(func() { _ = m.Close() })
-	artex, err := m.pg.GetUserByUsername(artexUsername)
+	artex, err := m.pg.GetUserByUsername(adminUsername)
 	if err != nil || artex == nil {
 		t.Fatalf("ARTEX user: %v, %v", artex, err)
 	}
@@ -1178,14 +1178,14 @@ func TestLegacyTokenNeedsEnabledArtex(t *testing.T) {
 		t.Fatalf("legacy token: status %d", got)
 	}
 	// Disabled by another process, then read at the next start.
-	if _, err := m.pg.Exec(`UPDATE users SET disabled_at=now() WHERE lower(username)=lower($1)`, artexUsername); err != nil {
+	if _, err := m.pg.Exec(`UPDATE users SET disabled_at=now() WHERE lower(username)=lower($1)`, adminUsername); err != nil {
 		t.Fatal(err)
 	}
 	s.loadPasswordVersion()
 	if got := protectedStatus(s, tok); got != 401 {
 		t.Errorf("legacy token while ARTEX is disabled: status %d, want 401", got)
 	}
-	if _, err := m.pg.Exec(`UPDATE users SET disabled_at=NULL WHERE lower(username)=lower($1)`, artexUsername); err != nil {
+	if _, err := m.pg.Exec(`UPDATE users SET disabled_at=NULL WHERE lower(username)=lower($1)`, adminUsername); err != nil {
 		t.Fatal(err)
 	}
 	s.loadPasswordVersion()
@@ -1277,7 +1277,7 @@ func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
 	if got := protectedStatus(s, old); got != 200 {
 		t.Errorf("token from before the upgrade: status %d, want 200", got)
 	}
-	if w := loginAs(s, artexUsername, "old-password-1"); w.Code != 200 {
+	if w := loginAs(s, adminUsername, "old-password-1"); w.Code != 200 {
 		t.Errorf("old password after the upgrade: status=%d body=%s", w.Code, w.Body.String())
 	}
 	for _, name := range []string{"x' OR lower(username)='artex' --", "AR\x00TEX", strings.Repeat("A", db.UsernameMaxChars+1)} {
@@ -1295,10 +1295,10 @@ func TestUpgradeMovesPasswordFromSetting(t *testing.T) {
 		t.Fatal(err)
 	}
 	s.loadPasswordVersion() // next start
-	if w := loginAs(s, artexUsername, "reset-password-1"); w.Code != 200 {
+	if w := loginAs(s, adminUsername, "reset-password-1"); w.Code != 200 {
 		t.Errorf("password from the setting at the next start: status=%d", w.Code)
 	}
-	if w := loginAs(s, artexUsername, "old-password-1"); w.Code != 401 {
+	if w := loginAs(s, adminUsername, "old-password-1"); w.Code != 401 {
 		t.Errorf("replaced password: status=%d, want 401", w.Code)
 	}
 }
@@ -1334,7 +1334,7 @@ func TestChangePasswordChangesOwnUser(t *testing.T) {
 	if w := loginAs(s, name, "alice-pass-2"); w.Code != 200 {
 		t.Errorf("alice with the new password: status=%d", w.Code)
 	}
-	if w := loginAs(s, artexUsername, "correct-horse-1"); w.Code != 200 {
+	if w := loginAs(s, adminUsername, "correct-horse-1"); w.Code != 200 {
 		t.Errorf("ARTEX with its unchanged password: status=%d", w.Code)
 	}
 }
@@ -1396,7 +1396,7 @@ func TestMoveOverNewerPasswordRevokesItsSessions(t *testing.T) {
 
 	// Before the restart the setting is not read: the old password still
 	// signs in, and the script's does not.
-	w := loginAs(s, artexUsername, "correct-horse-1")
+	w := loginAs(s, adminUsername, "correct-horse-1")
 	if w.Code != 200 {
 		t.Fatalf("old password before restart: %d %s", w.Code, w.Body.String())
 	}
@@ -1407,7 +1407,7 @@ func TestMoveOverNewerPasswordRevokesItsSessions(t *testing.T) {
 	if cw.Code != 200 {
 		t.Fatalf("change-password: %d %s", cw.Code, cw.Body.String())
 	}
-	w = loginAs(s, artexUsername, "ui-password-123")
+	w = loginAs(s, adminUsername, "ui-password-123")
 	if w.Code != 200 {
 		t.Fatalf("login with the console password: %d %s", w.Code, w.Body.String())
 	}
@@ -1415,8 +1415,8 @@ func TestMoveOverNewerPasswordRevokesItsSessions(t *testing.T) {
 
 	s.loadPasswordVersion() // restart
 
-	uiLogin := loginAs(s, artexUsername, "ui-password-123").Code
-	scriptLogin := loginAs(s, artexUsername, "script-pass-12").Code
+	uiLogin := loginAs(s, adminUsername, "ui-password-123").Code
+	scriptLogin := loginAs(s, adminUsername, "script-pass-12").Code
 	survives := protectedStatus(s, newest)
 	t.Logf("after restart: console password -> %d, older script password -> %d, session from the console password -> %d", uiLogin, scriptLogin, survives)
 	if scriptLogin != 200 || uiLogin != 401 || survives != 401 {
@@ -1440,7 +1440,7 @@ func TestEmptyHashCountsAsNoPassword(t *testing.T) {
 	t.Cleanup(func() {
 		_, _ = m.pg.Exec(`DELETE FROM settings WHERE key=$1 OR key=$2`, s.authHashKey, s.authVersionKey)
 	})
-	if _, err := m.pg.Exec(`UPDATE users SET password_hash='' WHERE lower(username)=lower($1)`, artexUsername); err != nil {
+	if _, err := m.pg.Exec(`UPDATE users SET password_hash='' WHERE lower(username)=lower($1)`, adminUsername); err != nil {
 		t.Fatal(err)
 	}
 	prevOut := setupTokenOut
@@ -1455,7 +1455,7 @@ func TestEmptyHashCountsAsNoPassword(t *testing.T) {
 	s.setupMu.Unlock()
 	iw := httptest.NewRecorder()
 	s.authInit(iw, httptest.NewRequest("POST", "/api/auth/init", strings.NewReader(`{"password":"correct-horse-1","setup_token":"`+tok+`"}`)))
-	lw := loginAs(s, artexUsername, "correct-horse-1")
+	lw := loginAs(s, adminUsername, "correct-horse-1")
 	t.Logf("status=%d %s; setup token issued=%v; setup=%d %s; login=%d %s",
 		sw.Code, strings.TrimSpace(sw.Body.String()), tok != "", iw.Code, strings.TrimSpace(iw.Body.String()), lw.Code, strings.TrimSpace(lw.Body.String()))
 	if !strings.Contains(sw.Body.String(), `"initialized":false`) || iw.Code != 200 || lw.Code != 200 {
@@ -1471,7 +1471,7 @@ func TestLeftoverSettingWithoutArtexKeepsOtherLogins(t *testing.T) {
 		db.SkipPGUnavailable(t, err)
 	}
 	t.Cleanup(func() { _ = m.Close() })
-	artex, err := m.pg.GetUserByUsername(artexUsername)
+	artex, err := m.pg.GetUserByUsername(adminUsername)
 	if err != nil || artex == nil {
 		t.Fatalf("ARTEX user: %v, %v", artex, err)
 	}
@@ -1542,7 +1542,7 @@ func TestRollbackSetupKeepsKilledTokensDead(t *testing.T) {
 	if got := protectedStatus(s, legacy); got != 401 {
 		t.Errorf("a token a password change revoked is accepted again after a rollback setup: status %d, want 401", got)
 	}
-	if got := loginAs(s, artexUsername, "rollback-setup-1").Code; got != 200 {
+	if got := loginAs(s, adminUsername, "rollback-setup-1").Code; got != 200 {
 		t.Errorf("login with the password of the rollback setup: %d, want 200", got)
 	}
 }
@@ -1571,7 +1571,7 @@ func TestRollbackSetupRefusesTokensFromBefore(t *testing.T) {
 	if got := protectedStatus(s, legacy2); got != 200 {
 		t.Fatalf("legacy token at version 2: status %d", got)
 	}
-	change(tokenOf(t, loginAs(s, artexUsername, "second-pass-12")), "second-pass-12", "third-pass-123") // version 3
+	change(tokenOf(t, loginAs(s, adminUsername, "second-pass-12")), "second-pass-12", "third-pass-123") // version 3
 	if got := protectedStatus(s, legacy2); got != 401 {
 		t.Fatalf("legacy token after the second password change: status %d, want 401", got)
 	}
@@ -1596,7 +1596,7 @@ func TestRollbackSetupRefusesTokensFromBefore(t *testing.T) {
 	if got := protectedStatus(s, fresh); got != 401 {
 		t.Errorf("a token without a session row at the current version: status %d after the rollback setup, want 401", got)
 	}
-	if got := loginAs(s, artexUsername, "rollback-setup-1").Code; got != 200 {
+	if got := loginAs(s, adminUsername, "rollback-setup-1").Code; got != 200 {
 		t.Errorf("login with the password of the rollback setup: %d, want 200", got)
 	}
 	s.loadPasswordVersion() // the refusal holds at the next start too
