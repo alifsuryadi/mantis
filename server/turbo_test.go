@@ -47,7 +47,7 @@ func TestCreateTaskAcceptsTurbo(t *testing.T) {
 		}
 		want := "[]"
 		if tc.want {
-			want = fmt.Sprintf(`[{"after": true, "before": false, "task_id": %s, "client_ip": "192.0.2.1", "changed_by": "ARTEX"}]`, id)
+			want = fmt.Sprintf(`[{"after": true, "before": false, "task_id": %s, "client_ip": "192.0.2.1", "changed_by": "admin"}]`, id)
 		}
 		if activity != want {
 			t.Fatalf("create %q: activity %s, want %s", tc.field, activity, want)
@@ -122,8 +122,8 @@ func TestDecideEndpointIgnoresActorFields(t *testing.T) {
 	}
 	row, err := g.m.pg.GetInterceptDetail(id)
 	if err != nil || row == nil || row.Status != "allowed" || row.DecidedBy != "human" || row.Audit == nil ||
-		row.Audit.Approver != "ARTEX" || row.Audit.ApproverAddr != "192.0.2.1" {
-		t.Fatalf("row = %+v audit=%+v, %v; want human, ARTEX, 192.0.2.1", row, row.Audit, err)
+		row.Audit.Approver != "admin" || row.Audit.ApproverAddr != "192.0.2.1" {
+		t.Fatalf("row = %+v audit=%+v, %v; want human, admin, 192.0.2.1", row, row.Audit, err)
 	}
 }
 

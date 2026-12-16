@@ -39,15 +39,15 @@ func rerunUsersMigration(t *testing.T, d *DB, dsn string) *DB {
 
 func mustBreakGlass(t *testing.T, d *DB) *User {
 	t.Helper()
-	u, err := d.GetUserByUsername("ARTEX")
+	u, err := d.GetUserByUsername("admin")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if u == nil {
-		t.Fatal("ARTEX user missing after migration")
+		t.Fatal("admin user missing after migration")
 	}
 	if !u.IsBreakGlass || u.Source != UserSourceLocal || u.DisabledAt != nil {
-		t.Fatalf("ARTEX user = %+v, want an enabled local break-glass account", u)
+		t.Fatalf("admin user = %+v, want an enabled local break-glass account", u)
 	}
 	return u
 }
@@ -61,8 +61,9 @@ func countUsers(t *testing.T, d *DB) int {
 	return n
 }
 
-// A fresh install has no password yet: the seed creates ARTEX without a hash,
-// and running the migration again neither fails nor adds a second row.
+// A fresh install has no password yet: the seed creates ARTEX without a hash and
+// 0039 renames it to admin. Running the migrations again neither fails nor adds
+// a second row: 0039 drops the unused ARTEX row 0029 seeds again.
 func TestUsersMigrationFreshInstall(t *testing.T) {
 	dsn, d := openScratch(t, "users_fresh")
 	if u := mustBreakGlass(t, d); u.PasswordHash != "" {
@@ -76,8 +77,31 @@ func TestUsersMigrationFreshInstall(t *testing.T) {
 }
 
 // An upgrade seeds ARTEX without copying the password hash: login still reads
-// the setting, which stays as it was. A rerun leaves an existing ARTEX row (in
-// any letter case) unchanged.
+// the setting, which stays as it was. A rerun does not seed over an existing
+// ARTEX row (in any letter case); 0039 renames that row to admin and keeps its
+// password.
+// 0039 stops when an ARTEX account that is in use sits next to a different
+// user named admin, instead of dropping it or renaming over admin.
+func TestAdminAccountMigrationRefusesTwoAccounts(t *testing.T) {
+	dsn, d := openScratch(t, "admin_conflict")
+	if _, err := d.Exec(`INSERT INTO users (username, display_name, source, is_break_glass, password_hash)
+VALUES ('ARTEX', 'ARTEX', 'local', FALSE, 'in-use')`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := d.Exec(`DELETE FROM schema_migrations WHERE version >= 39`); err != nil {
+		t.Fatal(err)
+	}
+	d.Close()
+	d2, err := Open(dsn)
+	if err == nil {
+		d2.Close()
+		t.Fatal("Open succeeded; want 0039 to refuse an ARTEX account beside admin")
+	}
+	if !strings.Contains(err.Error(), "a user named admin already exists") {
+		t.Fatalf("Open error = %v; want the admin conflict", err)
+	}
+}
+
 func TestUsersMigrationUpgradeKeepsPasswordInSetting(t *testing.T) {
 	dsn, d := openScratch(t, "users_upgrade")
 	// Simulate a database from before 0029 that already has a password.
@@ -105,8 +129,8 @@ func TestUsersMigrationUpgradeKeepsPasswordInSetting(t *testing.T) {
 		t.Fatalf("users after rerun = %d, want 1", n)
 	}
 	u := mustBreakGlass(t, d)
-	if u.Username != "artex" || u.PasswordHash != "kept" {
-		t.Fatalf("rerun changed the existing user: %+v", u)
+	if u.Username != "admin" || u.PasswordHash != "kept" {
+		t.Fatalf("rerun: user = %+v, want the existing row renamed to admin with its password", u)
 	}
 }
 
@@ -153,7 +177,7 @@ func TestUsersStore(t *testing.T) {
 	}
 
 	t.Run("username is unique case-insensitively", func(t *testing.T) {
-		for _, name := range []string{"alice", "ALICE", "artex"} {
+		for _, name := range []string{"alice", "ALICE", "ADMIN"} {
 			if _, err := d.CreateUser(NewUser{Username: name}); !errors.Is(err, ErrUsernameTaken) {
 				t.Errorf("CreateUser(%q) err = %v, want ErrUsernameTaken", name, err)
 			}
