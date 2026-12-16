@@ -2977,5 +2977,8 @@
   "Filters apply as you type.": "輸入時即套用篩選。",
   "Go": "前往",
   "The shared browser is not running": "共享瀏覽器未執行",
-  "Browser tabs": "瀏覽器分頁"
+  "Browser tabs": "瀏覽器分頁",
+  "Executions": "執行次數",
+  "Every tool call agents made, with input, output and status.": "代理發出的每一次工具呼叫，包含輸入、輸出與狀態。",
+  "No tool executions match the filters.": "沒有符合篩選條件的工具執行紀錄。"
 }

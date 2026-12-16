@@ -2977,5 +2977,8 @@
   "Filters apply as you type.": "输入时即应用筛选。",
   "Go": "前往",
   "The shared browser is not running": "共享浏览器未运行",
-  "Browser tabs": "浏览器标签页"
+  "Browser tabs": "浏览器标签页",
+  "Executions": "执行次数",
+  "Every tool call agents made, with input, output and status.": "智能体发起的每一次工具调用，包含输入、输出和状态。",
+  "No tool executions match the filters.": "没有符合筛选条件的工具执行记录。"
 }

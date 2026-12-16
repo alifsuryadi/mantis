@@ -2977,5 +2977,8 @@
   "Filters apply as you type.": "Os filtros são aplicados enquanto você digita.",
   "Go": "Ir",
   "The shared browser is not running": "O navegador compartilhado não está em execução",
-  "Browser tabs": "Abas do navegador"
+  "Browser tabs": "Abas do navegador",
+  "Executions": "Execuções",
+  "Every tool call agents made, with input, output and status.": "Cada chamada de ferramenta feita pelos agentes, com entrada, saída e status.",
+  "No tool executions match the filters.": "Nenhuma execução de ferramenta corresponde aos filtros."
 }

@@ -2977,5 +2977,8 @@
   "Filters apply as you type.": "Filtreler siz yazarken uygulanır.",
   "Go": "Git",
   "The shared browser is not running": "Paylaşılan tarayıcı çalışmıyor",
-  "Browser tabs": "Tarayıcı sekmeleri"
+  "Browser tabs": "Tarayıcı sekmeleri",
+  "Executions": "Çalıştırmalar",
+  "Every tool call agents made, with input, output and status.": "Ajanların yaptığı her araç çağrısı; girdi, çıktı ve durumuyla.",
+  "No tool executions match the filters.": "Filtrelerle eşleşen araç çalıştırması yok."
 }

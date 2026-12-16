@@ -2977,5 +2977,8 @@
   "Filters apply as you type.": "Bộ lọc được áp dụng ngay khi bạn gõ.",
   "Go": "Đi",
   "The shared browser is not running": "Trình duyệt dùng chung chưa chạy",
-  "Browser tabs": "Các tab trình duyệt"
+  "Browser tabs": "Các tab trình duyệt",
+  "Executions": "Lượt thực thi",
+  "Every tool call agents made, with input, output and status.": "Mọi lệnh gọi công cụ do agent thực hiện, kèm đầu vào, đầu ra và trạng thái.",
+  "No tool executions match the filters.": "Không có lượt thực thi công cụ nào khớp bộ lọc."
 }
