@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-16
+
+First release of **Mantis**, PT Visionet Data Internasional's build of ARTEX (based on upstream main after v0.7.2, commit 62841c20). See NOTICE for the full list of modifications.
+
+### Changed
+
+- **The product is named Mantis.** User-visible text, documentation, prompts, the browser extension, the Helm chart (`deploy/helm/mantis`), the Go module (`github.com/alifsuryadi/mantis`) and the repository use the Mantis name. The assessment User-Agent is now `Mantis-Assessment/1.0`. Environment variables (`ARTEX_*`), the database name, browser storage keys, `X-ARTEX-*` headers, local image names (`artex:local`) and binary names are unchanged, so existing installations keep working.
+- **The built-in login account is `admin`.** Migration 0039 renames the `ARTEX` account to `admin` and keeps its password; existing sessions sign in again. It stops with an error if a user named `admin` already exists.
+- **New console design.** Every page of the web console follows the VisioNet Mantis design: navy sidebar, cream light mode and deep blue night mode, Plus Jakarta Sans, page headers with stat cards, console tables and side drawers. Deleting an LLM profile now asks for confirmation.
+- **About & licenses.** The console footer reads "Mantis is a VisioNet product"; the AGPL-3.0 attribution to ARTEX and links to the source code moved to an About & licenses dialog (user menu and sign-in footer).
+- **Release images.** Releases publish `ghcr.io/alifsuryadi/mantis`, `mantis-runner`, `mantis-worker` and `mantis-egress-proxy` (`linux/amd64`, `linux/arm64`); `docker-compose.ghcr.yml` and the Helm chart point at them, and the opt-in update check follows this repository's releases.
+
+### Added
+
+- `docs/DEPLOY-VM.md`, a step-by-step guide (in Indonesian) for deploying Mantis on a Linux VM.
+
 ## [0.7.2] - 2026-12-14
 
 ### Security
