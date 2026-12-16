@@ -10,11 +10,11 @@ import {
   ClipboardListIcon,
   CopyIcon,
   RefreshCwIcon,
-  ShieldAlertIcon,
   XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { CONSOLE_TABLE_CLASS } from "@/components/console-ui";
 import { PageTitle } from "@/components/page-title";
 import { TablePagination } from "@/components/table-pagination";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -28,12 +28,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -105,6 +103,17 @@ function ApprovalOrigin({ row, detail = false }: { row: InterceptApprovalRow; de
   );
 }
 
+const PILL_CLASS =
+  "inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-[3px] font-semibold text-[12px]";
+
+// Pill colours of the approval statuses (light and dark): pending amber, allowed green, denied red, timed out slate.
+const STATUS_TONE: Record<string, { pill: string; dot: string }> = {
+  pending: { pill: "bg-amber-500/12 text-amber-700 dark:text-amber-300", dot: "bg-amber-500" },
+  allowed: { pill: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", dot: "bg-emerald-500" },
+  denied: { pill: "bg-red-500/12 text-red-700 dark:text-red-300", dot: "bg-red-500" },
+  timeout: { pill: "bg-slate-500/12 text-slate-700 dark:text-slate-300", dot: "bg-slate-500" },
+};
+
 function StatusBadge({ status }: { status: string }) {
   const labels: Record<string, string> = {
     pending: t("Pending approval"),
@@ -112,11 +121,13 @@ function StatusBadge({ status }: { status: string }) {
     denied: t("Denied"),
     timeout: t("Timed out"),
   };
-  let variant: "default" | "destructive" | "secondary" | "outline" = "outline";
-  if (status === "allowed") variant = "default";
-  if (status === "denied") variant = "destructive";
-  if (status === "pending") variant = "secondary";
-  return <Badge variant={variant}>{labels[status] ?? status}</Badge>;
+  const tone = STATUS_TONE[status] ?? STATUS_TONE.timeout;
+  return (
+    <span className={cn(PILL_CLASS, tone.pill)}>
+      <span className={cn("size-1.5 rounded-full", tone.dot)} />
+      {labels[status] ?? status}
+    </span>
+  );
 }
 
 const decidedByLabels: Record<string, string> = {
@@ -134,21 +145,21 @@ function DecidedByBadge({ row }: { row: InterceptApprovalRow }) {
   if (row.status === "pending") return <span className="text-muted-foreground">—</span>;
   if (!row.decided_by) {
     return (
-      <Badge variant="outline" className="text-muted-foreground">
+      <span className="rounded-md bg-muted px-1.5 py-0.5 font-medium text-[12px] text-muted-foreground">
         {t("Legacy")}
-      </Badge>
+      </span>
     );
   }
   // A Turbo decision was accepted automatically by the task's Turbo mode, not by a person: it gets its
   // own colour so it never reads as a human approval.
   if (row.decided_by === "turbo") {
     return (
-      <Badge variant="outline" className="border-amber-500/50 text-amber-700 dark:text-amber-300">
+      <span className="rounded-md bg-amber-500/12 px-1.5 py-0.5 font-semibold text-[12px] text-amber-700 dark:text-amber-300">
         {decidedByLabels.turbo}
-      </Badge>
+      </span>
     );
   }
-  return <Badge variant="outline">{decidedByLabels[row.decided_by] ?? row.decided_by}</Badge>;
+  return <span className="font-medium">{decidedByLabels[row.decided_by] ?? row.decided_by}</span>;
 }
 
 const riskLabels: Record<InterceptRisk["level"], string> = { low: t("Low"), medium: t("Medium"), high: t("High") };
@@ -156,13 +167,23 @@ const riskLabels: Record<InterceptRisk["level"], string> = { low: t("Low"), medi
 // RiskBadge shows the server's deterministic risk level of a pending request.
 function RiskBadge({ risk }: { risk?: InterceptRisk }) {
   if (!risk) return null;
-  let variant: "destructive" | "secondary" | "outline" = "outline";
-  if (risk.level === "high") variant = "destructive";
-  if (risk.level === "medium") variant = "secondary";
+  let tone = "bg-slate-500/12 text-slate-700 dark:text-slate-300";
+  let dot = "bg-slate-500";
+  if (risk.level === "high") {
+    tone = "bg-red-500/12 text-red-700 dark:text-red-300";
+    dot = "bg-red-500";
+  } else if (risk.level === "medium") {
+    tone = "bg-amber-500/12 text-amber-700 dark:text-amber-300";
+    dot = "bg-amber-500";
+  }
   return (
-    <Badge variant={variant} title={t("Risk score {score}/100", { score: risk.score })}>
+    <span
+      className={cn(PILL_CLASS, "px-2 py-px text-[11.5px]", tone)}
+      title={t("Risk score {score}/100", { score: risk.score })}
+    >
+      <span className={cn("size-1.5 rounded-full", dot)} />
       {riskLabels[risk.level] ?? risk.level}
-    </Badge>
+    </span>
   );
 }
 
@@ -171,15 +192,15 @@ function MatchCell({ row, showReason = true }: { row: InterceptApprovalRow; show
   return (
     <div className="flex min-w-0 flex-col gap-1">
       {source(row) === "model" ? (
-        <Badge variant="outline">
-          <BotIcon />
+        <span className="inline-flex items-center gap-1.5 self-start font-medium text-[13px]">
+          <BotIcon className="size-3.5 text-primary" />
           {t("Model decision")}
-        </Badge>
+        </span>
       ) : (
-        <span className="truncate">{row.rule_name || t("Rule not recorded or deleted")}</span>
+        <span className="truncate text-[13px]">{row.rule_name || t("Rule not recorded or deleted")}</span>
       )}
       {showReason ? (
-        <p className="truncate text-muted-foreground text-xs" title={reason}>
+        <p className="truncate text-[12px] text-muted-foreground" title={reason}>
           {reason || t("No reason recorded")}
         </p>
       ) : null}
@@ -199,14 +220,14 @@ function CodeBlock({ label, text, truncated = false }: { label: string; text: st
   return (
     <section className="flex min-w-0 flex-col gap-2" aria-label={label}>
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-medium text-muted-foreground text-xs">{label}</h3>
+        <h3 className="font-bold text-[12.5px]">{label}</h3>
         {text ? (
           <Button variant="ghost" size="icon-xs" aria-label={t("Copy {label}", { label })} onClick={() => void copy()}>
             <CopyIcon />
           </Button>
         ) : null}
       </div>
-      <pre className="max-h-80 min-w-0 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/60 p-3 font-mono text-xs leading-6 [overflow-wrap:anywhere]">
+      <pre className="max-h-80 min-w-0 overflow-auto whitespace-pre-wrap break-words rounded-[10px] bg-muted/60 p-3.5 font-mono text-[12.5px] leading-6 [overflow-wrap:anywhere]">
         {text || t("Not recorded")}
       </pre>
       {truncated ? (
@@ -364,15 +385,27 @@ function ModelReviewContext({ input }: { input: InterceptReviewInput }) {
 
 type Decide = (id: number, decision: "allowed" | "denied") => Promise<void>;
 
+const ACTION_BUTTON_CLASS = "h-9 rounded-[10px] px-3.5 font-bold text-[13px]";
+const PRIMARY_SHADOW = "shadow-[0_10px_22px_-12px_rgb(244_114_30/0.9)]";
+
 function DecisionActions({ row, busy, decide }: { row: InterceptApprovalRow; busy: boolean; decide: Decide }) {
   if (row.status !== "pending") return null;
   return (
     <div className="flex flex-wrap gap-2">
-      <Button size="sm" disabled={busy} onClick={() => void decide(row.id, "allowed")}>
+      <Button
+        className={cn(ACTION_BUTTON_CLASS, PRIMARY_SHADOW)}
+        disabled={busy}
+        onClick={() => void decide(row.id, "allowed")}
+      >
         <CheckIcon data-icon="inline-start" />
         {t("Allow")}
       </Button>
-      <Button size="sm" variant="destructive" disabled={busy} onClick={() => void decide(row.id, "denied")}>
+      <Button
+        variant="destructive"
+        className={ACTION_BUTTON_CLASS}
+        disabled={busy}
+        onClick={() => void decide(row.id, "denied")}
+      >
         <XIcon data-icon="inline-start" />
         {t("Deny")}
       </Button>
@@ -401,7 +434,12 @@ function AlwaysAllowAction({ id, prefix }: { id: number; prefix?: string }) {
   }
   return (
     <div className="flex flex-col gap-1">
-      <Button size="sm" variant="outline" className="self-start" disabled={busy} onClick={() => void create()}>
+      <Button
+        variant="outline"
+        className="h-9 self-start rounded-[10px] px-3.5 font-semibold text-[13px]"
+        disabled={busy}
+        onClick={() => void create()}
+      >
         {prefix ? t('Always allow "{prefix} *"', { prefix }) : t("Always allow")}
       </Button>
       <p className="text-muted-foreground text-xs">
@@ -472,7 +510,7 @@ export function ApprovalDetail({
 
   return (
     <div className="flex min-w-0 flex-col gap-4 p-3 sm:p-5">
-      <div className="grid min-w-0 gap-5 rounded-xl border bg-muted/20 p-4 lg:grid-cols-2">
+      <div className="grid min-w-0 gap-5 rounded-xl bg-card p-4 shadow-sm ring-1 ring-border/70 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-3">
           <CodeBlock
             label={t("{agent} · tool request", { agent: current.agent_name || current.conv_agent_key || t("Agent") })}
@@ -491,12 +529,13 @@ export function ApprovalDetail({
               </CollapsibleContent>
             </Collapsible>
           ) : null}
-          <p className="text-muted-foreground text-xs">
-            {t("Execution result:")} <span className="text-foreground">{detail ? execution : t("Loading…")}</span>
+          <p className="text-[12.5px] text-muted-foreground">
+            {t("Execution result:")}{" "}
+            <span className="font-medium text-foreground">{detail ? execution : t("Loading…")}</span>
           </p>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:border-l lg:pl-5">
-          <h3 className="font-medium text-muted-foreground text-xs">
+          <h3 className="font-bold text-[12.5px]">
             {current.status === "pending" ? t("Review status") : t("Approval decision")}
           </h3>
           <div className="flex flex-wrap items-center gap-2">
@@ -510,7 +549,7 @@ export function ApprovalDetail({
           {audit?.effective_action ? (
             <p className="text-sm">{t("Final action: {action}", { action: actionLabels[audit.effective_action] })}</p>
           ) : null}
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-xs">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-[12.5px]">
             <dt className="text-muted-foreground">{t("Source")}</dt>
             <dd className="break-words">
               <ApprovalOrigin row={current} detail />
@@ -770,11 +809,19 @@ function ApprovalTable({
     });
   }
   return (
-    <Table className="table-fixed" aria-label={label}>
+    <Table
+      className={cn(
+        CONSOLE_TABLE_CLASS,
+        // Below these widths the fixed columns would squeeze the flexible ones to nothing, so the table
+        // scrolls sideways inside its container instead.
+        "table-fixed md:min-w-[38rem] lg:min-w-[58rem] xl:min-w-[68rem] **:data-[slot='table-cell']:px-3 **:data-[slot='table-head']:px-3",
+      )}
+      aria-label={label}
+    >
       <TableHeader>
-        <TableRow>
+        <TableRow className="hover:bg-transparent">
           {selection ? (
-            <TableHead className="w-10">
+            <TableHead className="w-10 pr-0!">
               <Checkbox
                 aria-label={t("Select all pending approvals on this page")}
                 checked={allChecked}
@@ -783,7 +830,7 @@ function ApprovalTable({
               />
             </TableHead>
           ) : null}
-          <TableHead className="w-10">
+          <TableHead className="w-11 px-1.5!">
             <span className="sr-only">{t("Expand details")}</span>
           </TableHead>
           <TableHead className="hidden w-14 sm:table-cell">#</TableHead>
@@ -791,7 +838,7 @@ function ApprovalTable({
           <TableHead className="hidden md:table-cell">{t("Source")}</TableHead>
           <TableHead className="hidden lg:table-cell">{t("Matched rule")}</TableHead>
           <TableHead className="hidden xl:table-cell">{t("Arguments")}</TableHead>
-          <TableHead className="w-24">{t("Status")}</TableHead>
+          <TableHead className="w-[8.75rem]">{t("Status")}</TableHead>
           <TableHead className="hidden w-24 lg:table-cell">{t("Decided by")}</TableHead>
           <TableHead className="hidden w-36 lg:table-cell">{t("Requested at")}</TableHead>
           <TableHead className="hidden w-36 xl:table-cell">{t("Decided at")}</TableHead>
@@ -805,11 +852,11 @@ function ApprovalTable({
             <React.Fragment key={row.id}>
               <TableRow
                 data-state={open ? "selected" : undefined}
-                className="cursor-pointer"
+                className="cursor-pointer text-[13px] data-[state=selected]:bg-primary/8!"
                 onClick={() => toggle(row.id)}
               >
                 {selection ? (
-                  <TableCell onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="pr-0!" onClick={(e) => e.stopPropagation()}>
                     <Checkbox
                       aria-label={t("Select approval #{id}", { id: row.id })}
                       checked={selection.selected.has(row.id)}
@@ -818,10 +865,11 @@ function ApprovalTable({
                     />
                   </TableCell>
                 ) : null}
-                <TableCell>
+                <TableCell className="px-1.5!">
                   <Button
                     variant="ghost"
                     size="icon-sm"
+                    className="text-muted-foreground"
                     aria-label={
                       open ? t("Collapse approval #{id}", { id: row.id }) : t("Expand approval #{id}", { id: row.id })
                     }
@@ -835,10 +883,12 @@ function ApprovalTable({
                     {open ? <ChevronDownIcon /> : <ChevronRightIcon />}
                   </Button>
                 </TableCell>
-                <TableCell className="hidden text-muted-foreground sm:table-cell">{row.id}</TableCell>
+                <TableCell className="hidden font-mono text-muted-foreground tabular-nums sm:table-cell">
+                  {row.id}
+                </TableCell>
                 <TableCell>
                   <div className="flex min-w-0 flex-col items-start gap-1">
-                    <code className="block max-w-full truncate text-xs">{row.tool_name}</code>
+                    <code className="block max-w-full truncate font-bold font-mono text-[13px]">{row.tool_name}</code>
                     <RiskBadge risk={row.risk} />
                   </div>
                 </TableCell>
@@ -847,7 +897,7 @@ function ApprovalTable({
                     <span className="truncate" title={originLabel(row)}>
                       <ApprovalOrigin row={row} />
                     </span>
-                    <span className="truncate text-muted-foreground text-xs">
+                    <span className="truncate text-[12px] text-muted-foreground">
                       {row.agent_name || row.conv_agent_key}
                     </span>
                   </div>
@@ -856,7 +906,9 @@ function ApprovalTable({
                   <MatchCell row={row} />
                 </TableCell>
                 <TableCell className="hidden xl:table-cell">
-                  <code className="block truncate text-muted-foreground text-xs">{JSON.stringify(row.tool_input)}</code>
+                  <code className="inline-block max-w-full truncate rounded-md bg-muted px-2 py-0.5 align-middle font-mono text-[12px]">
+                    {JSON.stringify(row.tool_input)}
+                  </code>
                 </TableCell>
                 <TableCell>
                   <StatusBadge status={row.status} />
@@ -864,16 +916,16 @@ function ApprovalTable({
                 <TableCell className="hidden lg:table-cell">
                   <DecidedByBadge row={row} />
                 </TableCell>
-                <TableCell className="hidden text-muted-foreground text-xs lg:table-cell">
+                <TableCell className="hidden text-[12.5px] text-muted-foreground tabular-nums lg:table-cell">
                   {formatShortDateTime(row.created_at, { empty: "—" })}
                 </TableCell>
-                <TableCell className="hidden text-muted-foreground text-xs xl:table-cell">
+                <TableCell className="hidden text-[12.5px] text-muted-foreground tabular-nums xl:table-cell">
                   {formatShortDateTime(row.decided_at, { empty: "—" })}
                 </TableCell>
               </TableRow>
               {open ? (
-                <TableRow className="hover:bg-transparent has-aria-expanded:bg-transparent">
-                  <TableCell colSpan={columns} className="whitespace-normal p-0">
+                <TableRow className="bg-muted/35 hover:bg-muted/35! has-aria-expanded:bg-muted/35">
+                  <TableCell colSpan={columns} className="whitespace-normal p-0!">
                     <section id={panelID} aria-label={t("Approval details #{id}", { id: row.id })}>
                       <ApprovalDetail row={row} busy={busy} decide={decide} revision={revision} />
                     </section>
@@ -1065,113 +1117,45 @@ export function ApprovalRecords({ taskId }: { taskId?: string }) {
     }
   };
   const title = taskId ? t("Interception approval") : t("Approval records");
+  const filterSelectClass = "h-9! w-full rounded-[10px] text-[13px] sm:w-40";
   return (
-    <div className="flex min-w-0 flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+    <div className="flex min-w-0 flex-col gap-4 md:gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
           {/* Inside a task's detail page this is a tab, not the page, so it keeps the plain heading. */}
           {taskId ? (
-            <>
+            <div className="flex items-center gap-2">
               <ClipboardListIcon className="size-5 text-muted-foreground" />
               <h1 className="font-extrabold text-[1.875rem] leading-[1.08] tracking-[-0.03em]">{title}</h1>
-            </>
+            </div>
           ) : (
             <PageTitle>{title}</PageTitle>
           )}
-          {pending.length ? <Badge variant="secondary">{t("{count} pending", { count: pending.length })}</Badge> : null}
+          <p className="mt-2 max-w-3xl text-[14.5px] text-muted-foreground">
+            {t(
+              "Expand a record to view the tool request and approval decision, along with the context and execution result at the time.",
+            )}
+          </p>
+          {pending.length ? (
+            <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-primary/14 px-2.5 py-[3px] font-semibold text-[12px] text-primary">
+              <span className="relative flex size-[7px]">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex size-[7px] rounded-full bg-primary" />
+              </span>
+              {t("{count} pending", { count: pending.length })}
+            </span>
+          ) : null}
         </div>
-        <Button variant="outline" size="sm" onClick={() => void load(true)} disabled={loading || refreshing}>
+        <Button
+          variant="outline"
+          className="h-9 rounded-[10px] px-3.5 font-bold text-[13px]"
+          onClick={() => void load(true)}
+          disabled={loading || refreshing}
+        >
           <RefreshCwIcon data-icon="inline-start" className={cn(refreshing && "animate-spin")} />
           {t("Refresh")}
         </Button>
       </div>
-      <p className="text-muted-foreground text-sm">
-        {t(
-          "Expand a record to view the tool request and approval decision, along with the context and execution result at the time.",
-        )}
-      </p>
-      <FieldGroup className="flex-row flex-wrap items-end gap-3" aria-label={t("Approval record filters")}>
-        <Field className="w-full sm:w-40">
-          <FieldLabel htmlFor={`${filterID}-status`}>{t("Approval status")}</FieldLabel>
-          <Select
-            value={filter.status ?? "all"}
-            onValueChange={(value) =>
-              changeFilter({
-                ...filter,
-                status: value === "all" ? undefined : (value as InterceptApprovalFilter["status"]),
-              })
-            }
-          >
-            <SelectTrigger id={`${filterID}-status`}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="all">{t("All statuses")}</SelectItem>
-                <SelectItem value="denied">{t("Denied")}</SelectItem>
-                <SelectItem value="pending">{t("Pending approval")}</SelectItem>
-                <SelectItem value="allowed">{t("Allowed")}</SelectItem>
-                <SelectItem value="timeout">{t("Timed out")}</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </Field>
-        <Field className="w-full sm:w-40">
-          <FieldLabel htmlFor={`${filterID}-source`}>{t("Decision source")}</FieldLabel>
-          <Select
-            value={filter.decision_source ?? "all"}
-            onValueChange={(value) =>
-              changeFilter({
-                ...filter,
-                decision_source: value === "all" ? undefined : (value as InterceptApprovalFilter["decision_source"]),
-              })
-            }
-          >
-            <SelectTrigger id={`${filterID}-source`}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="all">{t("All sources")}</SelectItem>
-                <SelectItem value="model">{t("Model decision")}</SelectItem>
-                <SelectItem value="rule">{t("Rule decision")}</SelectItem>
-                <SelectItem value="unknown">{t("Unknown source")}</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </Field>
-        <Field className="w-full sm:w-40">
-          <FieldLabel htmlFor={`${filterID}-decided-by`}>{t("Decided by")}</FieldLabel>
-          <Select
-            value={filter.decided_by ?? "all"}
-            onValueChange={(value) =>
-              changeFilter({
-                ...filter,
-                decided_by: value === "all" ? undefined : (value as InterceptApprovalFilter["decided_by"]),
-              })
-            }
-          >
-            <SelectTrigger id={`${filterID}-decided-by`}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="all">{t("All actors")}</SelectItem>
-                <SelectItem value="model">{t("AI-decided")}</SelectItem>
-                <SelectItem value="human">{t("Human")}</SelectItem>
-                <SelectItem value="rule">{t("Rule")}</SelectItem>
-                <SelectItem value="system">{t("System")}</SelectItem>
-                <SelectItem value="turbo">{t("Turbo")}</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </Field>
-        {filtered ? (
-          <Button variant="ghost" size="sm" onClick={() => changeFilter({})}>
-            {t("Clear filters")}
-          </Button>
-        ) : null}
-      </FieldGroup>
       {error ? (
         <Alert variant="destructive">
           <AlertDescription>
@@ -1201,11 +1185,35 @@ export function ApprovalRecords({ taskId }: { taskId?: string }) {
         </Alert>
       ) : null}
       {pending.length ? (
-        <section className="overflow-hidden rounded-xl border">
-          <div className="flex items-center gap-2 border-b bg-muted/40 px-4 py-3 font-medium text-sm">
-            <ShieldAlertIcon className="size-4" />
-            {t("Pending ({count})", { count: pending.length })}
-            <span className="text-muted-foreground text-xs">{t("expand to allow or deny")}</span>
+        <section className="overflow-hidden rounded-xl border-l-4 border-l-primary bg-card shadow-sm ring-1 ring-border/70">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b px-4 py-3.5">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              <ClipboardListIcon className="size-4 text-primary" />
+              <span className="font-bold text-[14px]">{t("Pending ({count})", { count: pending.length })}</span>
+              <span className="text-[12.5px] text-muted-foreground">{t("expand to allow or deny")}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[12.5px] text-muted-foreground tabular-nums">
+                {t("{count} selected", { count: selectedRows.length })}
+              </span>
+              <Button
+                variant="outline"
+                className="h-8 rounded-[9px] px-3 font-bold text-[12.5px] text-destructive hover:text-destructive"
+                disabled={deciding || !selectedRows.length}
+                onClick={() => dispatch({ type: "batchChanged", patch: { decision: "denied" } })}
+              >
+                <XIcon data-icon="inline-start" />
+                {t("Deny selected")}
+              </Button>
+              <Button
+                className={cn("h-8 rounded-[9px] px-3 font-bold text-[12.5px]", PRIMARY_SHADOW)}
+                disabled={deciding || !selectedRows.length}
+                onClick={() => dispatch({ type: "batchChanged", patch: { decision: "allowed" } })}
+              >
+                <CheckIcon data-icon="inline-start" />
+                {t("Approve selected")}
+              </Button>
+            </div>
           </div>
           <ApprovalTable
             rows={pending}
@@ -1215,28 +1223,6 @@ export function ApprovalRecords({ taskId }: { taskId?: string }) {
             label={t("Pending approvals")}
             selection={selection}
           />
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-3 text-sm">
-            <span className="text-muted-foreground">{t("{count} selected", { count: selectedRows.length })}</span>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                size="sm"
-                disabled={deciding || !selectedRows.length}
-                onClick={() => dispatch({ type: "batchChanged", patch: { decision: "allowed" } })}
-              >
-                <CheckIcon data-icon="inline-start" />
-                {t("Approve selected")}
-              </Button>
-              <Button
-                size="sm"
-                variant="destructive"
-                disabled={deciding || !selectedRows.length}
-                onClick={() => dispatch({ type: "batchChanged", patch: { decision: "denied" } })}
-              >
-                <XIcon data-icon="inline-start" />
-                {t("Deny selected")}
-              </Button>
-            </div>
-          </div>
         </section>
       ) : null}
       <AlertDialog
@@ -1274,10 +1260,90 @@ export function ApprovalRecords({ taskId }: { taskId?: string }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <section className="overflow-hidden rounded-xl border">
-        <div className="border-b px-4 py-3 font-medium text-sm">
-          {filtered ? t("Filtered results ({total})", { total }) : t("All records ({total})", { total })}
-        </div>
+      <section className="overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-border/70">
+        <fieldset
+          className="flex min-w-0 flex-wrap items-center gap-2.5 border-b px-4 py-3.5"
+          aria-label={t("Approval record filters")}
+        >
+          <Select
+            value={filter.status ?? "all"}
+            onValueChange={(value) =>
+              changeFilter({
+                ...filter,
+                status: value === "all" ? undefined : (value as InterceptApprovalFilter["status"]),
+              })
+            }
+          >
+            <SelectTrigger id={`${filterID}-status`} aria-label={t("Approval status")} className={filterSelectClass}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">{t("All statuses")}</SelectItem>
+                <SelectItem value="denied">{t("Denied")}</SelectItem>
+                <SelectItem value="pending">{t("Pending approval")}</SelectItem>
+                <SelectItem value="allowed">{t("Allowed")}</SelectItem>
+                <SelectItem value="timeout">{t("Timed out")}</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <Select
+            value={filter.decision_source ?? "all"}
+            onValueChange={(value) =>
+              changeFilter({
+                ...filter,
+                decision_source: value === "all" ? undefined : (value as InterceptApprovalFilter["decision_source"]),
+              })
+            }
+          >
+            <SelectTrigger id={`${filterID}-source`} aria-label={t("Decision source")} className={filterSelectClass}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">{t("All sources")}</SelectItem>
+                <SelectItem value="model">{t("Model decision")}</SelectItem>
+                <SelectItem value="rule">{t("Rule decision")}</SelectItem>
+                <SelectItem value="unknown">{t("Unknown source")}</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <Select
+            value={filter.decided_by ?? "all"}
+            onValueChange={(value) =>
+              changeFilter({
+                ...filter,
+                decided_by: value === "all" ? undefined : (value as InterceptApprovalFilter["decided_by"]),
+              })
+            }
+          >
+            <SelectTrigger id={`${filterID}-decided-by`} aria-label={t("Decided by")} className={filterSelectClass}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">{t("All actors")}</SelectItem>
+                <SelectItem value="model">{t("AI-decided")}</SelectItem>
+                <SelectItem value="human">{t("Human")}</SelectItem>
+                <SelectItem value="rule">{t("Rule")}</SelectItem>
+                <SelectItem value="system">{t("System")}</SelectItem>
+                <SelectItem value="turbo">{t("Turbo")}</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          {filtered ? (
+            <Button
+              variant="ghost"
+              className="h-9 rounded-[10px] px-3 font-semibold text-[13px]"
+              onClick={() => changeFilter({})}
+            >
+              {t("Clear filters")}
+            </Button>
+          ) : null}
+          <span className="text-[13px] text-muted-foreground tabular-nums sm:ml-auto">
+            {filtered ? t("Filtered results ({total})", { total }) : t("All records ({total})", { total })}
+          </span>
+        </fieldset>
         {loading ? (
           <div className="flex flex-col gap-3 p-4">
             <Skeleton className="h-10 w-full" />

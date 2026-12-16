@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { DownloadIcon, WrapTextIcon } from "lucide-react";
+import { DownloadIcon, FileIcon, WrapTextIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { JsonBody, MarkupBody } from "@/components/http-code-block";
@@ -30,8 +30,12 @@ export function downloadFile(path: string) {
 
 function DownloadBar({ path }: { path: string }) {
   return (
-    <div className="flex justify-end border-t p-3">
-      <Button variant="outline" onClick={() => downloadFile(path)}>
+    <div className="flex justify-end border-t px-5 py-3">
+      <Button
+        variant="outline"
+        className="h-9 rounded-[10px] px-3 font-semibold text-[13px]"
+        onClick={() => downloadFile(path)}
+      >
         <DownloadIcon /> {t("Download")}
       </Button>
     </div>
@@ -41,9 +45,14 @@ function DownloadBar({ path }: { path: string }) {
 /** Shown in place of a preview: why there is none, and a download button. */
 export function WorkspaceNoPreview({ path, message }: { path: string; message: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
-      <p className="text-muted-foreground text-sm">{message}</p>
-      <Button variant="outline" onClick={() => downloadFile(path)}>
+    <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-muted/30 p-8 text-center">
+      <FileIcon className="size-8 text-primary/70" aria-hidden="true" />
+      <p className="max-w-sm text-muted-foreground text-sm">{message}</p>
+      <Button
+        variant="outline"
+        className="h-9 rounded-[10px] px-3 font-semibold text-[13px]"
+        onClick={() => downloadFile(path)}
+      >
         <DownloadIcon /> {t("Download file")}
       </Button>
     </div>

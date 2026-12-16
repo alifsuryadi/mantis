@@ -43,11 +43,11 @@ export function CachePolicyPreview({ input, enabled }: { input: LLMPolicyInput; 
   const notSent = t("Not sent (disabled).");
   return (
     <section
-      className="rounded-lg border bg-muted/30 p-3 text-sm"
+      className="rounded-xl border bg-muted/40 p-3.5 text-[13px]"
       aria-label={t("Provider & cache behavior")}
       aria-live="polite"
     >
-      <h3 className="font-medium">{t("Provider & cache behavior")}</h3>
+      <h3 className="font-semibold">{t("Provider & cache behavior")}</h3>
       <p className="mt-1 text-muted-foreground text-xs">
         {t("Preview of these settings; changes take effect after saving.")}
       </p>

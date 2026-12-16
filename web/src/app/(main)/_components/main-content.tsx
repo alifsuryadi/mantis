@@ -118,7 +118,7 @@ export function MainContent({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      {/* Padded pages sit in a centred column; pages that opt out of the padding (chat, skills) stay edge to edge. */}
+      {/* Padded pages sit in a centred column; pages that opt out of the padding (chat) stay edge to edge. */}
       <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-[clamp(16px,3vw,28px)] has-data-[content-padding=false]:p-0">
         <div className="mx-auto w-full max-w-[1440px] has-data-[content-padding=false]:max-w-none">{children}</div>
       </div>
